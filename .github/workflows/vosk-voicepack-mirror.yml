@@ -1,0 +1,56 @@
+name: Publish verified Vosk voice pack mirror
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vosk-voicepack-mirror.yml'
+permissions:
+  contents: write
+concurrency:
+  group: vosk-tts-ru-0.9-v1
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact original archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/vosk-mirror
+          cd build/vosk-mirror
+          url=https://alphacephei.com/vosk/models/vosk-model-tts-ru-0.9-multi.zip
+          file=vosk-model-tts-ru-0.9-multi.zip
+          size=782787154
+          # Four non-overlapping byte ranges, preserving upstream bytes verbatim.
+          chunk=$(((size + 3) / 4))
+          for i in 0 1 2 3; do
+            start=$((i * chunk)); end=$((start + chunk - 1)); ((end < size)) || end=$((size - 1))
+            (curl -fSsL --retry 4 --connect-timeout 30 --max-time 1500 --range "$start-$end" "$url" -o "part-$i"; test "$(wc -c < "part-$i")" -eq "$((end - start + 1))") &
+            pids[$i]=$!
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          cat part-0 part-1 part-2 part-3 > "$file"
+          rm part-0 part-1 part-2 part-3
+          printf '0aa332451ce46bfdbd620e74765fc16a4087988067c299969121ed0f8ed5bdf2  %s\n' "$file" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          test "$(wc -c < "$file")" -eq "$size"
+          unzip -tq "$file"
+          unzip -p "$file" vosk-model-tts-ru-0.9-multi/README.md | grep -F 'License: Apache 2.0'
+          unzip -p "$file" vosk-model-tts-ru-0.9-multi/bert/README.md | grep -F 'license: apache-2.0'
+          cp ../../licenses/Vosk-TTS-Apache-2.0.txt LICENSE-Apache-2.0.txt
+      - name: Publish immutable mirror
+        run: |
+          cd build/vosk-mirror
+          if gh release view vosk-tts-ru-0.9-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Mirror already exists; refusing overwrite'; exit 1
+          fi
+          gh release create vosk-tts-ru-0.9-v1 vosk-model-tts-ru-0.9-multi.zip SHA256SUMS LICENSE-Apache-2.0.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title 'Vosk TTS 0.9 Russian voice pack (upstream mirror)' \
+            --notes 'Byte-for-byte mirror of the original Apache-2.0 Vosk model from https://alphacephei.com/vosk/models/vosk-model-tts-ru-0.9-multi.zip. Includes all original notices and the Apache license. Upstream: https://github.com/alphacep/vosk-tts. No user recordings or modified model weights.'
