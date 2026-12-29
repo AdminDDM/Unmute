@@ -1,6 +1,7 @@
 """Run actual CPU inference in an installed pack, validate protocol and audio."""
 import json, os, pathlib, struct, subprocess, sys, time, wave
 
+if hasattr(sys.stdout,"reconfigure"):sys.stdout.reconfigure(encoding="utf-8",errors="backslashreplace")
 pack = pathlib.Path(sys.argv[1]).absolute()
 py = pack / ('python/python.exe' if os.name == 'nt' else 'python/bin/python3')
 cmd = [str(py if py.is_file() else pathlib.Path(sys.executable)), '-I', '-B', '-u', str(pack/'worker.py')]
