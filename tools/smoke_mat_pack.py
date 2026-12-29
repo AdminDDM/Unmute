@@ -4,11 +4,13 @@ import json, os, pathlib, struct, subprocess, sys, time, wave
 pack = pathlib.Path(sys.argv[1]).absolute()
 py = pack / ('python/python.exe' if os.name == 'nt' else 'python/bin/python3')
 cmd = [str(py if py.is_file() else pathlib.Path(sys.executable)), '-I', '-B', '-u', str(pack/'worker.py')]
-with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as p:
+# Only synthetic public test phrases; production suppresses all Python stderr.
+env = dict(os.environ, UNMUTE_MAT_SMOKE='1')
+with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env) as p:
     def response():
         head = p.stdout.read(8)
         if len(head) != 8:
-            raise RuntimeError('invalid response: ' + p.stderr.read().decode(errors='replace')[-1000:])
+            raise RuntimeError('invalid worker response; see traceback above')
         status, n = struct.unpack('!II', head)
         payload = p.stdout.read(n)
         assert len(payload) == n

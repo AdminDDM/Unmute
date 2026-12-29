@@ -128,6 +128,9 @@ def main():
             samples = resample_poly(wav, 147, 160).astype('<f4')
             send(0, samples.tobytes())
         except Exception as exc:
+            if os.environ.get('UNMUTE_MAT_SMOKE') == '1':
+                import traceback
+                traceback.print_exc(file=sys.stderr)
             send(1, ('Mat-TTS synthesis failed: ' + type(exc).__name__).encode('utf-8'))
 
 
@@ -135,5 +138,9 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as e:
-        send(1, ('Mat-TTS initialization failed: ' + type(e).__name__).encode('utf-8'))
+        if os.environ.get('UNMUTE_MAT_SMOKE') == '1':
+            import traceback
+            traceback.print_exc(file=sys.stderr)
+        missing = (' (' + e.name + ')') if isinstance(e, (ImportError, ModuleNotFoundError)) and e.name else ''
+        send(1, ('Mat-TTS initialization failed: ' + type(e).__name__ + missing).encode('utf-8'))
         raise SystemExit(1)

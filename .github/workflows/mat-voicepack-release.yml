@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/mat-voicepack-release.yml'
+      - 'packaging/mat/**'
+      - 'tools/build_mat_pack.py'
+      - 'tools/smoke_mat_pack.py'
 permissions:
   contents: read
 concurrency:

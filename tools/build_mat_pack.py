@@ -93,7 +93,7 @@ def install_packages(py,pack):
     pip=[str(py),'-m','pip','install','--disable-pip-version-check','--no-cache-dir','--no-compile','--target',str(pack/'site')]
     subprocess.run(pip+['--index-url','https://download.pytorch.org/whl/cpu','torch==2.8.0+cpu'],check=True)
     # Core deps are pinned to a stable, prebuilt cross-platform CPython 3.12 set.
-    subprocess.run(pip+['numpy==2.2.6','scipy==1.15.3','safetensors==0.6.2','soundfile==0.13.1','PyYAML==6.0.2','huggingface_hub==0.34.4'],check=True)
+    subprocess.run(pip+['numpy==2.2.6','scipy==1.15.3','safetensors==0.6.2','soundfile==0.13.1','PyYAML==6.0.2','huggingface_hub==0.34.4','onnxruntime==1.20.1'],check=True)
     subprocess.run(pip+['--no-deps','vocos==0.1.0'],check=True)
 
 
