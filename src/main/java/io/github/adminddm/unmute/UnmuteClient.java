@@ -27,7 +27,14 @@ public final class UnmuteClient implements ClientModInitializer {
  static volatile SpeechController controller;
  private static boolean setupShown;
  @Override public void onInitializeClient(){
-  settings=Settings.load(FILE);controller=new SpeechController(PACKS,()->settings);
+  settings=Settings.load(FILE);
+  if(settings.retiredSelection){
+   if(!selectedPack().ready()&&PACK.ready())settings.selectModel(VoiceModel.DIALOGS);
+   if(!selectedPack().ready())settings.setupDone=false;
+   save();
+  }
+  RetiredVoicePack.cleanAsync(FabricLoader.getInstance().getGameDir().resolve("unmute/voicepacks"));
+  controller=new SpeechController(PACKS,()->settings);
   ClientSendMessageEvents.CHAT.register(text->controller.submit(text,false));
   ClientSendMessageEvents.COMMAND.register(command->controller.submit(settings.commandText(command),false));
   ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->controller.worldActive(false));

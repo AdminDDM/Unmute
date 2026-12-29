@@ -13,7 +13,6 @@ final class EngineLoader {
     static synchronized SpeechEngine open(ModelPack pack) throws Exception {
         if (!pack.ready()) throw new IOException("Voice pack is not installed");
         pack.verifyModel();
-        if(pack.model()==VoiceModel.MAT)return new MatEngine(pack.directory());
         if (loader==null) {
             pack.verifyRuntime();
             loader=new EngineClassLoader(pack.runtime().toUri().toURL());

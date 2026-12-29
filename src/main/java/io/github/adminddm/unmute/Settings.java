@@ -10,6 +10,7 @@ import java.util.*;
 
 public final class Settings {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    transient boolean retiredSelection;
     boolean enabled = true, monitor = false, autoStress = true, normalize = true, preload = false, setupDone = false;
     int queueLimit = 3;
     float speed = .8f, volume = 0.9f, variation = .30f, pitch = 2f;
@@ -31,19 +32,29 @@ public final class Settings {
         return switch(model){
             case DIALOGS->new ModelProfile(.8f,.9f,.3f,true,true,2f);
             case VOSK->new ModelProfile(1.15f,.60f,.20f,true,true,.5f);
-            case MAT->new ModelProfile(1f,.9f,.3f,true,true,0f);
         };
     }
     static Settings load(Path file) {
         try {
             if(Files.isRegularFile(file)) {
                 JsonObject json=JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                boolean retired=json.has("model")&&json.get("model").isJsonPrimitive()&&"MAT".equalsIgnoreCase(json.get("model").getAsString());
+                boolean oldProfiles=false;
+                JsonObject profiles=json.has("modelProfiles")&&json.get("modelProfiles").isJsonObject()?json.getAsJsonObject("modelProfiles"):null;
+                if(profiles!=null){for(String key:List.copyOf(profiles.keySet()))if("MAT".equalsIgnoreCase(key)){profiles.remove(key);oldProfiles=true;}}
+                if(retired){
+                    // Switch to the recommended model, never apply Mat's former active sliders to it.
+                    json.addProperty("model","VOSK");
+                    JsonObject profile=profiles!=null&&profiles.has("VOSK")&&profiles.get("VOSK").isJsonObject()?profiles.getAsJsonObject("VOSK"):GSON.toJsonTree(defaults(VoiceModel.VOSK)).getAsJsonObject();
+                    for(var entry:profile.entrySet())if(Set.of("speed","volume","variation","normalize","autoStress","pitch").contains(entry.getKey()))json.add(entry.getKey(),entry.getValue());
+                }
                 Settings s=GSON.fromJson(json,Settings.class);
                 if(s!=null){
                     boolean legacy=json.has("speaker")||json.has("voiceProfiles")||json.has("emotion");
+                    s.retiredSelection=retired;
                     if(legacy)s.migrateLegacy(json);
                     s.validate();
-                    if(legacy)s.save(file); // discard obsolete selector and profiles
+                    if(legacy||oldProfiles&&!retired)s.save(file); // discard obsolete selector and profiles
                     return s;
                 }
             }

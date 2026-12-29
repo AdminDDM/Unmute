@@ -20,7 +20,7 @@ final class SpeechController implements AutoCloseable {
  SpeechController(VoicePacks packs,Supplier<Settings> settings){this.registry=packs;this.packs=packs::get;this.settings=settings;}
  SpeechController(ModelPack pack,Supplier<Settings> settings){this.registry=null;this.packs=ignored->pack;this.settings=settings;}
  private void releaseEngine(){if(engine!=null){try{engine.close();}catch(Exception|LinkageError e){UnmuteClient.LOG.warn("Error releasing voice model",e);}finally{engine=null;activeEngine=null;warmedEngine=null;}}}
- void selectModel(){clear();SpeechEngine current=engine;if(current instanceof MatEngine&&activeEngine!=settings.get().model())current.close();try{work.execute(()->{if(activeEngine!=settings.get().model())releaseEngine();});}catch(RejectedExecutionException ignored){}prewarm();}
+ void selectModel(){clear();try{work.execute(()->{if(activeEngine!=settings.get().model())releaseEngine();});}catch(RejectedExecutionException ignored){}prewarm();}
 
  void worldActive(boolean active){worldActive=active;if(active)prewarm();else{clear();if(settings.get().preload)try{work.execute(()->{if(!worldActive)releaseEngine();});}catch(RejectedExecutionException ignored){}}}
  private boolean canPreload(VoiceModel model){Settings s=settings.get();return worldActive&&s.enabled&&s.preload&&model==s.model()&&packs.apply(model).ready();}
@@ -42,7 +42,7 @@ final class SpeechController implements AutoCloseable {
   if(registry==null||!pack.beginRemove()){result.complete(false);return result;}
   // Mark the pack unavailable before clearing queues, so no new synthesis can start from it.
   if(settings.get().model()==model||activeEngine==model)clear();
-  SpeechEngine current=engine;if(current instanceof MatEngine&&activeEngine==model)current.close();
+  
   try{work.execute(()->{
     Throwable failure=null;
     try{if(activeEngine==model)releaseEngine();registry.remove(model);}
@@ -73,5 +73,5 @@ final class SpeechController implements AutoCloseable {
  synchronized short[] networkFrame(){if(previewPlaying||!eligible()||!route.connected())return null;VoiceQueue.Packet packet=queue.packet();if(packet==null)return null;if(packet.startPcm()!=null&&settings.get().monitor)local().play(packet.startPcm());return packet.frame();}
  synchronized LocalMonitor local(){if(monitor==null)monitor=new LocalMonitor();return monitor;}
  synchronized void clear(){queue.clear();LocalMonitor m=monitor;if(m!=null)m.clear();}
- public void close(){clear();SpeechEngine current=engine;if(current instanceof MatEngine)current.close();try{work.execute(this::releaseEngine);}catch(RejectedExecutionException ignored){}work.shutdown();LocalMonitor m=monitor;if(m!=null)m.close();}
+ public void close(){clear();try{work.execute(this::releaseEngine);}catch(RejectedExecutionException ignored){}work.shutdown();LocalMonitor m=monitor;if(m!=null)m.close();}
 }

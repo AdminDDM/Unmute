@@ -1,0 +1,40 @@
+PASS symlink target preserved
+PASS removed mat-tts-v3-v1-linux-x64
+PASS removed mat-tts-v3-v1-linux-x64.zip
+PASS removed mat-tts-v3-v1-linux-x64.zip.part
+PASS removed mat-tts-v3-v1-linux-x64.installing-123
+PASS removed mat-tts-v3-v1-linux-x64.installing-link
+PASS removed mat-tts-v3-v1-windows-x64
+PASS removed mat-tts-v3-v1-windows-x64.zip
+PASS removed mat-tts-v3-v1-windows-x64.zip.part
+PASS removed mat-tts-v3-v1-windows-x64.installing-123
+PASS removed mat-tts-v3-v1-windows-x64.installing-link
+PASS preserved dialogs-ru-v1/model
+PASS preserved vosk-model-tts-ru-0.9-multi/model
+PASS preserved runtime/onnxruntime-1.20.0.jar
+PASS preserved mat-tts-v3-v1-linux-x64-unrelated/file
+PASS preserved keep.txt
+PASS only two selectable models
+PASS old Mat selection migrated to Vosk
+PASS saved Vosk profile restored instead of Mat sliders
+PASS global settings preserved
+PASS saved Dialogs profile preserved
+PASS retired model not serialized
+PASS recommended defaults replace old Mat values
+PASS non-Mat selected settings unchanged
+PASS inactive Mat profile removed
+RETIREMENT_PASS 25
+Actual Vosk background preload 15.05s
+First actual speech after preload 0.496s
+ми                                                                                 -18.60 -> -19.33 dBFS
+мя                                                                                 -20.26 -> -19.34 dBFS
+бо                                                                                 -19.24 -> -19.33 dBFS
+ну бо                                                                              -17.58 -> -19.33 dBFS
+дурак                                                                              -21.52 -> -19.45 dBFS
+Оля, ты где?                                                                       -18.97 -> -19.33 dBFS
+Привет, как твои дела?                                                             -21.49 -> -19.37 dBFS
+Меня зовут Олинт, я админ ДДМ. Заходите играть на мой сервер.                      -22.95 -> -19.54 dBFS
+Сегодня мы будем тестировать мод, чтобы проверить насколько хорошо звучит озвучка. -21.05 -> -19.37 dBFS
+Actual voiced-level spread 5.38 -> 0.21 dB
+PASS loaded Vosk model and runtime removed
+PASS reinstall and native runtime reopened in same JVM

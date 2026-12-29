@@ -19,7 +19,6 @@ final class ModelPack {
     private final VoiceModel model;
     private final String version;
     private static final String VOSK_VERSION="vosk-model-tts-ru-0.9-multi";
-    private static final String MAT_VERSION="mat-tts-v3-v1";
     private static final String VOSK_URL="https://alphacephei.com/vosk/models/vosk-model-tts-ru-0.9-multi.zip";
     private static final String VOSK_MIRROR="https://github.com/AdminDDM/Unmute/releases/download/vosk-tts-ru-0.9-v1/vosk-model-tts-ru-0.9-multi.zip";
     private static final long VOSK_BYTES=782787154L;
@@ -40,26 +39,16 @@ final class ModelPack {
     ModelPack(Path root){this(root,VoiceModel.DIALOGS);}
     ModelPack(Path root,VoiceModel model){
       this(root,model,model==VoiceModel.DIALOGS?source("unmute.qa.modelUrl",PUBLIC_MODEL):
-        model==VoiceModel.VOSK?source("unmute.qa.voskUrl",VOSK_MIRROR):matAsset(model),
+        source("unmute.qa.voskUrl",VOSK_MIRROR),
         source("unmute.qa.runtimeUrl",MAVEN_RUNTIME));
-    }
-    private static URI matAsset(VoiceModel m){return source("unmute.qa.matUrl","https://github.com/AdminDDM/Unmute/releases/download/"+MAT_VERSION+"/mat-"+m.platform()+".zip");}
-    private static Properties matPins(){
-        Properties p=new Properties();
-        try(InputStream in=ModelPack.class.getResourceAsStream("/mat-assets.properties")){if(in!=null)p.load(in);}catch(IOException ignored){}
-        return p;
     }
     private static VerifiedDownload.Asset modelAsset(VoiceModel m,URI uri){
         if(m==VoiceModel.DIALOGS)return new VerifiedDownload.Asset(uri,MODEL_BYTES,MODEL_HASH);
-        if(m==VoiceModel.VOSK)return new VerifiedDownload.Asset(uri,VOSK_BYTES,VOSK_HASH,uri.equals(URI.create(VOSK_MIRROR))?List.of(URI.create(VOSK_URL)):List.of());
-        Properties pins=matPins();
-        String key=m.platform();String sha=pins.getProperty(key+".sha256","");
-        try{long n=Long.parseLong(pins.getProperty(key+".bytes","0"));if(n>0&&sha.matches("[a-f0-9]{64}"))return new VerifiedDownload.Asset(uri,n,sha);}catch(NumberFormatException ignored){}
-        return null;
+        return new VerifiedDownload.Asset(uri,VOSK_BYTES,VOSK_HASH,uri.equals(URI.create(VOSK_MIRROR))?List.of(URI.create(VOSK_URL)):List.of());
     }
     VoiceModel model(){return model;}
     long modelBytes(){return modelAsset==null?0:modelAsset.bytes();}
-    long runtimeBytes(){return model==VoiceModel.MAT?0:RUNTIME_BYTES;}
+    long runtimeBytes(){return RUNTIME_BYTES;}
     boolean downloadable(){return model.supported()&&modelAsset!=null;}
 
     // Loopback only; permits testing the real GUI with a fixture and no remote dependencies.
@@ -78,7 +67,7 @@ final class ModelPack {
     }
     private ModelPack(Path root,VoiceModel kind,URI uri,URI runtimeUri){
         this.model=kind;
-        version=switch(kind){case DIALOGS->VERSION;case VOSK->VOSK_VERSION;case MAT->MAT_VERSION+"-"+kind.platform();};
+        version=switch(kind){case DIALOGS->VERSION;case VOSK->VOSK_VERSION;};
         directory=root.resolve(version);runtime=root.resolve("runtime/onnxruntime-1.20.0.jar");
         modelAsset=modelAsset(kind,uri);
         runtimeAsset=new VerifiedDownload.Asset(runtimeUri,RUNTIME_BYTES,RUNTIME_HASH);
@@ -89,7 +78,7 @@ final class ModelPack {
     void endRemove(){removing.set(false);}
     private List<Path> managedPaths()throws IOException {
         Path root=directory.getParent();List<Path> paths=new ArrayList<>();
-        List<String> versions=model==VoiceModel.MAT?List.of(MAT_VERSION+"-linux-x64",MAT_VERSION+"-windows-x64"):List.of(version);
+        List<String> versions=List.of(version);
         for(String v:versions){
             paths.add(root.resolve(v));paths.add(root.resolve(v+".zip"));paths.add(root.resolve(v+".zip.part"));
         }
@@ -114,11 +103,10 @@ final class ModelPack {
         return switch(model){
           case DIALOGS->Files.isRegularFile(directory.resolve("dialogs-ru.onnx"))&&Files.isRegularFile(directory.resolve("sha256.txt"));
           case VOSK->Files.isRegularFile(directory.resolve("model.onnx"))&&Files.isRegularFile(directory.resolve("bert/model.onnx"));
-          case MAT->Files.isRegularFile(directory.resolve("worker.py"))&&Files.isRegularFile(directory.resolve("sha256.txt"));
         };
     }
     boolean ready(){
-        try{return model.supported()&&!removing()&&!invalid&&modelReady()&&(model==VoiceModel.MAT||Files.isRegularFile(runtime)&&Files.size(runtime)==RUNTIME_BYTES);}
+        try{return model.supported()&&!removing()&&!invalid&&modelReady()&&(Files.isRegularFile(runtime)&&Files.size(runtime)==RUNTIME_BYTES);}
         catch(IOException e){return false;}
     }
     void verifyRuntime()throws IOException {
@@ -130,7 +118,7 @@ final class ModelPack {
     synchronized void install(BiConsumer<String,Long> progress)throws Exception{
         Files.createDirectories(directory.getParent());
         if(!downloadable()||removing())throw new IOException("Pack is not available for installation");
-        if(model!=VoiceModel.MAT&&!VerifiedDownload.matches(runtime,runtimeAsset))
+        if(!VerifiedDownload.matches(runtime,runtimeAsset))
             VerifiedDownload.fetch(runtimeAsset,runtime,count->progress.accept("runtime",count));
         if(modelReady()){
             try{verifyFiles(directory);invalid=false;progress.accept("done",modelBytes());return;}
@@ -141,10 +129,9 @@ final class ModelPack {
         try{
             VerifiedDownload.fetch(modelAsset,archive,count->progress.accept("model",count));
             progress.accept("verify",0L);
-            unzip(archive,temp,model==VoiceModel.MAT?5_000_000_000L:1_000_000_000L);
+            unzip(archive,temp,1_000_000_000L);
             Path extracted=model==VoiceModel.VOSK?temp.resolve(VOSK_VERSION):temp;
             verifyFiles(extracted);
-            if(model==VoiceModel.MAT)markPythonExecutable(extracted);
             Files.writeString(extracted.resolve(".installed"),version);
             if(Files.exists(directory))deleteTree(directory);
             VerifiedDownload.move(extracted,directory);
@@ -192,15 +179,9 @@ final class ModelPack {
         try(var stream=Files.walk(dir)){
             if(!expected.equals(new HashSet<>(stream.filter(Files::isRegularFile).toList())))throw new IOException("Unexpected package files");
         }
-        if(!expected.contains(dir.resolve(model==VoiceModel.MAT?"worker.py":"dialogs-ru.onnx")))throw new IOException("Missing voice model");
+        if(!expected.contains(dir.resolve("dialogs-ru.onnx")))throw new IOException("Missing voice model");
     }
-    private static void markPythonExecutable(Path dir)throws IOException{
-        Path python=dir.resolve("python/bin/python3");
-        if(Files.isRegularFile(python)&&!python.toFile().setExecutable(true,true))throw new IOException("Cannot make packaged interpreter executable");
-        Path bin=dir.resolve("python/bin");
-        if(Files.isDirectory(bin))try(var files=Files.list(bin)){for(Path p:files.filter(Files::isRegularFile).toList())p.toFile().setExecutable(true,true);}
-    }
-    private static void deleteTree(Path path)throws IOException{
+    static void deleteTree(Path path)throws IOException{
         if(!Files.exists(path,LinkOption.NOFOLLOW_LINKS))return;
         List<Path> entries;try(var stream=Files.walk(path)){entries=stream.sorted(Comparator.reverseOrder()).toList();}
         for(Path p:entries)Files.deleteIfExists(p);

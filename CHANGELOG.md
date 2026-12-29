@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.10
+
+- Removed experimental Mat-TTS v3 and its portable runtime/download option.
+- Existing Mat installations are cleaned up in the background; the old selected model migrates to Vosk (or installed Dialogs if Vosk is absent) with its saved profile or recommended defaults. Dialogs and Vosk packages remain untouched.
+
 ## 0.1.0-alpha.9
 
 - Choose the speech language before selecting a model. Russian is currently available.
