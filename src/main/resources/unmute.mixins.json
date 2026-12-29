@@ -1,0 +1,1 @@
+{"required":true,"package":"io.github.adminddm.unmute.mixin","compatibilityLevel":"JAVA_25","plugin":"io.github.adminddm.unmute.mixin.OptionalMixins","client":["MicThreadMixin"],"injectors":{"defaultRequire":1}}

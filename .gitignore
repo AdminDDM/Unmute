@@ -1,0 +1,11 @@
+.gradle/
+.gradle-home/
+build/
+run/
+.venv/
+.tools/
+model-src/
+model-pack/
+*.log
+qa/*.wav
+qa/*.txt
