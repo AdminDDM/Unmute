@@ -9,3 +9,15 @@ model-pack/
 *.log
 qa/*.wav
 qa/*.txt
+config/
+logs/
+crash-reports/
+qa/failed-run*/
+qa/pass*/
+qa/harness/classes/
+qa/local-harness/classes/
+qa/*.jar
+qa/harness/*.jar
+qa/local-harness/*.jar
+qa/jet/*.class
+qa/jet/io/

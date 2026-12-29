@@ -1,0 +1,47 @@
+NUMBER: взял одна тысяча двести пятьдесят блоков!
+speaker=0 emotion=0 duration=2.80s synthesis=1.146s peak=27927
+speaker=0 emotion=1 duration=2.79s synthesis=0.140s peak=27697
+speaker=0 emotion=2 duration=2.82s synthesis=0.208s peak=27953
+speaker=0 emotion=3 duration=2.65s synthesis=0.178s peak=27764
+speaker=0 emotion=4 duration=2.81s synthesis=0.146s peak=27508
+speaker=0 emotion=5 duration=3.04s synthesis=0.208s peak=27447
+speaker=0 emotion=6 duration=2.73s synthesis=0.211s peak=27862
+speaker=0 emotion=7 duration=2.80s synthesis=0.203s peak=27951
+speaker=0 emotion=8 duration=2.94s synthesis=0.186s peak=27900
+speaker=0 emotion=9 duration=2.77s synthesis=0.141s peak=27459
+speaker=0 emotion=10 duration=2.90s synthesis=0.151s peak=27675
+speaker=0 emotion=11 duration=2.68s synthesis=0.178s peak=27663
+speaker=0 emotion=12 duration=2.96s synthesis=0.237s peak=27986
+speaker=1 emotion=0 duration=2.86s synthesis=0.220s peak=27882
+speaker=1 emotion=1 duration=2.86s synthesis=0.204s peak=27940
+speaker=1 emotion=2 duration=2.87s synthesis=0.213s peak=27913
+speaker=1 emotion=3 duration=2.87s synthesis=0.202s peak=27901
+speaker=1 emotion=4 duration=2.95s synthesis=0.341s peak=27930
+speaker=1 emotion=5 duration=2.95s synthesis=0.241s peak=27696
+speaker=1 emotion=6 duration=2.73s synthesis=0.198s peak=27811
+speaker=1 emotion=7 duration=2.90s synthesis=0.231s peak=27897
+speaker=1 emotion=8 duration=2.84s synthesis=0.229s peak=27962
+speaker=1 emotion=9 duration=2.96s synthesis=0.236s peak=27941
+speaker=1 emotion=10 duration=3.08s synthesis=0.238s peak=27668
+speaker=1 emotion=11 duration=2.59s synthesis=0.179s peak=27585
+speaker=1 emotion=12 duration=3.20s synthesis=0.156s peak=27768
+speaker=2 emotion=0 duration=2.93s synthesis=0.170s peak=28002
+speaker=2 emotion=1 duration=2.98s synthesis=0.242s peak=27917
+speaker=2 emotion=2 duration=2.97s synthesis=0.243s peak=27626
+speaker=2 emotion=3 duration=3.01s synthesis=0.228s peak=27803
+speaker=2 emotion=4 duration=3.02s synthesis=0.233s peak=27966
+speaker=2 emotion=5 duration=3.03s synthesis=0.238s peak=27955
+speaker=2 emotion=6 duration=2.89s synthesis=0.228s peak=27491
+speaker=2 emotion=7 duration=3.16s synthesis=0.248s peak=27824
+speaker=2 emotion=8 duration=3.09s synthesis=0.241s peak=27798
+speaker=2 emotion=9 duration=3.08s synthesis=0.244s peak=27473
+speaker=2 emotion=10 duration=3.07s synthesis=0.374s peak=27907
+speaker=2 emotion=11 duration=2.57s synthesis=0.224s peak=27836
+speaker=2 emotion=12 duration=3.33s synthesis=0.259s peak=27760
+length test: Я samples=4458
+length test: Да samples=12260
+length test: 3 samples=14489
+length test: Привет, я на вершине горы! samples=80805
+length test: Открываю замок ключом. На горе стоит замок. samples=126502
+PASS core: 39 voices/emotions, 5 length cases, command and queue checks
+exit 0 max_rss_KiB 674004 elapsed 11.82

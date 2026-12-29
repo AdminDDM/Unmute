@@ -16,7 +16,7 @@ final class UnmuteScreen extends Screen {
  private void btn(int x,int y,int w,Component label,Runnable action){addRenderableWidget(Button.builder(label,b->action.run()).bounds(x,y,w,20).build());}
  private Component bool(String label, boolean value){return c(label,c(value?"on":"off"));}
  private void slider(int x,int y,int w,String label,double lo,double hi,double val,DoubleConsumer consumer){addRenderableWidget(new AbstractSliderButton(x,y,w,20,Component.empty(),(val-lo)/(hi-lo)){
-  {updateMessage();} protected void updateMessage(){setMessage(c(label,String.format(Locale.ROOT,"%.2f",lo+value*(hi-lo))));}protected void applyValue(){consumer.accept(lo+value*(hi-lo));UnmuteClient.save();}});}
+  {updateMessage();} protected void updateMessage(){setMessage(c(label,String.format(Locale.ROOT,label.equals("queue")?"%.0f":"%.2f",lo+value*(hi-lo))));}protected void applyValue(){consumer.accept(lo+value*(hi-lo));UnmuteClient.save();}});}
  @Override protected void init(){int w=Math.min(152,(width-24)/2),left=width/2-w-3,right=width/2+3,y=34;
   btn(left,y,w,bool("enabled",s.enabled),()->{s.enabled=!s.enabled;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});
   btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=24;

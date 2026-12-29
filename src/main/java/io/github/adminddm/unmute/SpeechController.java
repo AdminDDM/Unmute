@@ -19,7 +19,7 @@ final class SpeechController implements AutoCloseable {
  SpeechController(ModelPack pack,Supplier<Settings> settings){this.pack=pack;this.settings=settings;}
  void setRoute(Route r){route=r;clear();}
  boolean eligible(){Settings s=settings.get();Route r=route;return s.enabled&&(!r.connected()?s.monitor:!r.disabled()&&r.muted());}
- void submit(String raw,boolean preview){Settings s=settings.get();if(raw.isBlank()||!pack.ready()||(!preview&&!eligible()))return;queue.add(raw,s.voice(),s.queueLimit,preview);schedule();}
+ void submit(String raw,boolean preview){Settings s=settings.get();if(raw.isBlank()||!pack.ready()||(!preview&&!eligible()))return;if(raw.codePointCount(0,raw.length())>256)raw=raw.substring(0,raw.offsetByCodePoints(0,256));queue.add(raw,s.voice(),s.queueLimit,preview);schedule();}
  void schedule(){if(scheduled.compareAndSet(false,true))work.execute(this::drain);}
  private void drain(){try{VoiceQueue.Job j;while((j=queue.next())!=null){if(!queue.valid(j)||(!j.preview()&&!eligible()))continue;
    if(engine==null)engine=new DialogsEngine(pack.directory());short[] pcm=engine.synthesize(j.text(),j.voice());if(pcm.length==0||!queue.valid(j)||(!j.preview()&&!eligible()))continue;

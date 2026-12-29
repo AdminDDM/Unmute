@@ -1,1 +1,36 @@
-{"schemaVersion":1,"id":"unmute","version":"0.1.0-alpha.1","name":"Unmute","description":"Speak through text with offline voices and Simple Voice Chat.","authors":["AdminDDM"],"environment":"client","entrypoints":{"client":["io.github.adminddm.unmute.UnmuteClient"],"voicechat":["io.github.adminddm.unmute.SvcBridge"],"modmenu":["io.github.adminddm.unmute.UnmuteModMenu"]},"depends":{"fabricloader":">=0.20.1","minecraft":"26.1.2","java":">=25","fabric-api":"*"},"suggests":{"voicechat":"*","modmenu":"*"},"mixins":["unmute.mixins.json"]}
+{
+  "schemaVersion": 1,
+  "id": "unmute",
+  "version": "0.1.0-alpha.1",
+  "name": "Unmute",
+  "description": "Speak through text with offline voices and Simple Voice Chat.",
+  "authors": [
+    "AdminDDM"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.adminddm.unmute.UnmuteClient"
+    ],
+    "voicechat": [
+      "io.github.adminddm.unmute.SvcBridge"
+    ],
+    "modmenu": [
+      "io.github.adminddm.unmute.UnmuteModMenu"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "voicechat": "*",
+    "modmenu": "*"
+  },
+  "mixins": [
+    "unmute.mixins.json"
+  ],
+  "icon": "assets/unmute/icon.png"
+}

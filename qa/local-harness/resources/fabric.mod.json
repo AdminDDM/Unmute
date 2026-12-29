@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"unmutelocalqa","name":"Unmute Local QA","version":"1.0","environment":"client","entrypoints":{"client":["io.github.adminddm.unmuteqa.LocalHarness"]},"depends":{"fabricloader":"*","fabric-api":"*","unmute":"*"}}

@@ -10,7 +10,7 @@ final class DialogsEngine implements AutoCloseable {
  private final OrtSession voice;
  private final Path path;
  private RussianAccent accent;
- DialogsEngine(Path path)throws OrtException{this.path=path;options.setIntraOpNumThreads(2);options.setInterOpNumThreads(1);options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT);voice=env.createSession(path.resolve("dialogs-ru.onnx").toString(),options);}
+ DialogsEngine(Path path)throws OrtException{this.path=path;env.setTelemetry(false);options.setIntraOpNumThreads(2);options.setInterOpNumThreads(1);options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT);voice=env.createSession(path.resolve("dialogs-ru.onnx").toString(),options);}
  short[] synthesize(String raw,Settings.Voice v)throws Exception{
   String text=TextPreparation.prepare(raw,v.normalize());if(text.isEmpty())return new short[0];
   if(v.autoStress()){if(accent==null)accent=new RussianAccent(path.resolve("accent"),env,options);text=accent.apply(text);}

@@ -1,0 +1,16 @@
+PASS: real proximity audio (both receiving clients), unmuted silence, default command silence, isolated group, voice disabled silence, server cancellation, allow-listed command, interrupted long speech; no group audio to outsider.
+first send to first decoded PCM (log-second precision): 2 s
+canceled moderation packets: 93
+[14:33:05] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=492 backend=OpenAL
+479a5f8f85cabd907fdb46bb0f38ad74ee515b71467c4c60ea0492984ab11c93  build/libs/unmute-0.1.0-alpha.1-mc26.1.2.jar
+[14:32:03] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_SEND_FIRST muted=true disabled=false
+[14:32:11] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_UNMUTED_SENT
+[14:32:18] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_COMMAND_SENT
+[14:32:25] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_GROUP_SENT
+[14:32:32] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_DISABLED_SENT
+[14:32:39] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_MODERATION_SENT
+[14:32:48] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_ALLOWED_COMMAND
+[14:32:55] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LONG_SENT
+[14:32:57] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_INTERRUPT_QUEUE_CLEARED
+[14:32:57] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_INTERRUPT
+[14:33:05] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=492 backend=OpenAL

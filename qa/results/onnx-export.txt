@@ -1,0 +1,61 @@
+checkpoint loaded 616 extra []
+original 0 0 (1, 1, 9984) 0.176 sec
+original 0 1 (1, 1, 10496) 0.139 sec
+original 0 7 (1, 1, 9728) 0.127 sec
+original 1 0 (1, 1, 47360) 0.658 sec
+original 1 1 (1, 1, 47616) 0.588 sec
+original 1 7 (1, 1, 46080) 0.481 sec
+original 2 0 (1, 1, 61440) 0.619 sec
+original 2 1 (1, 1, 62976) 0.649 sec
+original 2 7 (1, 1, 69376) 0.824 sec
+real iSTFT parity (0, 0) 2.8633303e-07
+real iSTFT parity (0, 1) 3.0020342e-07
+real iSTFT parity (0, 7) 2.448101e-07
+real iSTFT parity (1, 0) 2.8039332e-07
+real iSTFT parity (1, 1) 2.781978e-07
+real iSTFT parity (1, 7) 2.714999e-07
+real iSTFT parity (2, 0) 2.3740472e-07
+real iSTFT parity (2, 1) 2.4307164e-07
+real iSTFT parity (2, 7) 2.5198585e-07
+export bytes 142492902
+inputs ['tokens', 'length', 'speaker', 'emotion', 'noise', 'speed']
+onnx 0 0 seconds 0.04 utterance 0.453
+onnx 0 1 seconds 0.038 utterance 0.476
+onnx 0 2 seconds 0.038 utterance 0.476
+onnx 0 3 seconds 0.042 utterance 0.476
+onnx 0 4 seconds 0.037 utterance 0.464
+onnx 0 5 seconds 0.037 utterance 0.441
+onnx 0 6 seconds 0.048 utterance 0.453
+onnx 0 7 seconds 0.041 utterance 0.441
+onnx 0 8 seconds 0.041 utterance 0.464
+onnx 0 9 seconds 0.039 utterance 0.464
+onnx 0 10 seconds 0.032 utterance 0.476
+onnx 0 11 seconds 0.084 utterance 0.441
+onnx 0 12 seconds 0.039 utterance 0.488
+onnx 1 0 seconds 0.139 utterance 2.148
+onnx 1 1 seconds 0.131 utterance 2.159
+onnx 1 2 seconds 0.104 utterance 2.194
+onnx 1 3 seconds 0.105 utterance 2.171
+onnx 1 4 seconds 0.124 utterance 2.194
+onnx 1 5 seconds 0.125 utterance 2.183
+onnx 1 6 seconds 0.127 utterance 2.032
+onnx 1 7 seconds 0.094 utterance 2.09
+onnx 1 8 seconds 0.101 utterance 2.183
+onnx 1 9 seconds 0.102 utterance 2.159
+onnx 1 10 seconds 0.106 utterance 2.299
+onnx 1 11 seconds 0.089 utterance 1.904
+onnx 1 12 seconds 0.12 utterance 2.403
+onnx 2 0 seconds 0.202 utterance 2.786
+onnx 2 1 seconds 0.151 utterance 2.856
+onnx 2 2 seconds 0.135 utterance 2.81
+onnx 2 3 seconds 0.147 utterance 2.949
+onnx 2 4 seconds 0.196 utterance 2.972
+onnx 2 5 seconds 0.134 utterance 3.019
+onnx 2 6 seconds 0.13 utterance 2.775
+onnx 2 7 seconds 0.184 utterance 3.146
+onnx 2 8 seconds 0.148 utterance 3.146
+onnx 2 9 seconds 0.144 utterance 3.111
+onnx 2 10 seconds 0.213 utterance 3.019
+onnx 2 11 seconds 0.14 utterance 2.473
+onnx 2 12 seconds 0.16 utterance 3.262
+PASS 39 voices/emotions; 9 parity cases
