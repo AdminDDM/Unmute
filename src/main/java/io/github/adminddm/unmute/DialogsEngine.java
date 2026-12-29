@@ -22,17 +22,30 @@ public final class DialogsEngine implements SpeechEngine {
   String text=TextPreparation.prepare(raw,v.normalize());if(text.isEmpty())return new short[0];
   if(v.autoStress()){if(accent==null)accent=new RussianAccent(path.resolve("accent"),env,options);text=accent.apply(text);}
   int letters=(int)text.codePoints().filter(Character::isLetter).count();
-  boolean shortPhrase=letters<=32&&text.strip().split("\\s+").length<=2;
-  if(shortPhrase&&v.autoStress())text=TextPreparation.stressStandalone(text);
+  String[] words=text.strip().split("\\s+");
+  boolean shortPhrase=letters<=48&&words.length<=6;
+  // Chains of very short syllables need small prosodic boundaries instead of
+  // being collapsed into a single unfamiliar word. Keep explicit punctuation.
+  boolean fragments=words.length>1&&Arrays.stream(words).allMatch(w->w.matches("[а-яё+]{1,4}[,.!?]*")&&w.codePoints().filter(Character::isLetter).count()<=2);
+  if(fragments){
+   StringJoiner separated=new StringJoiner(", ");
+   for(String word:words)separated.add(v.autoStress()?TextPreparation.stressStandalone(word):word);
+   // Do not add a second comma after existing punctuation.
+   text=separated.toString().replaceAll("([,.!?]), ", "$1 ");
+  }else if(shortPhrase&&v.autoStress())text=TextPreparation.stressStandalone(text);
   float[] wave;
-  if(shortPhrase){
-   // The model was trained on conversations, not isolated phonemes. A spoken
-   // context stabilizes the duration/phoneme prediction. Its audio is NEVER sent:
-   // extract only the user's exact token interval using the graph's duration path.
-   String prefix=letters<=2?"ск+ажи: ":"в+от: ";
-   String suffix=text.matches(".*[.!?]$")?(letters<=2?"":" вс+ё."):(letters<=2?".":". вс+ё.");
-   try{wave=infer(prefix+text+suffix,v,v.variation()*.375f,letters<=2?1.25f:1f,2*prefix.length(),2*(prefix.length()+text.length())+1);}
-   catch(IllegalStateException badAlignment){wave=infer(text,v,v.variation()*.375f,letters<=2?1.25f:1f,-1,-1);}
+  if(shortPhrase||fragments){
+   // A vowel-ending anchor avoids consonant leakage from the former "вот:".
+   // Preserve the model's actual punctuation and post-word silence. Ending the
+   // generated sentence immediately at the target tended to swallow consonants.
+   String prefix="ск+ажи: ";
+   boolean noSpokenTail=fragments||letters<=2&&text.matches(".*[аеёиоуыэюя][.!?]*$");
+   String punct=text.matches(".*[.!?]$")?"":noSpokenTail?".":",";
+   String boundary=text+punct+(noSpokenTail?"":" ");
+   String suffix=noSpokenTail?"":"и вс+ё.";
+   float durationScale=letters<=2?1.25f:1.10f;
+   try{wave=infer(prefix+boundary+suffix,v,v.variation()*.375f,durationScale,2*prefix.length(),2*(prefix.length()+boundary.length())+1);}
+   catch(IllegalStateException badAlignment){wave=infer(text,v,v.variation()*.375f,durationScale,-1,-1);}
   }else wave=infer(text,v,v.variation(),1f,-1,-1);
   return AudioPcm.resample(PitchShift.shift(wave,v.pitch()),v.volume());
  }

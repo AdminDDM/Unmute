@@ -33,3 +33,6 @@ qa/short/classes/
 qa/short/base-classes/
 qa/alpha3-network.jar
 inputs/
+
+qa/alpha4-harness/classes/
+qa/alpha4-*.png

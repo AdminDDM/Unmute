@@ -1,0 +1,6 @@
+receiver decoded-entity-1.pcm 5.02 привет ты где сейчас я ли портала да
+receiver decoded-entity-2.pcm 1.16 нет
+receiver decoded-entity-3.pcm 1.84 как дела
+outsider decoded-entity-1.pcm 5.02 привет ты где сейчас я ли портала да
+outsider decoded-entity-2.pcm 1.16 нет
+outsider decoded-entity-3.pcm 1.84 как дела

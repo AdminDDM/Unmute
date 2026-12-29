@@ -1,7 +1,6 @@
 {
   "key.unmute.toggle": "Toggle Unmute",
   "key.unmute.settings": "Unmute settings",
-  "key.categories.unmute.controls": "Unmute",
   "unmute.on": "On",
   "unmute.off": "Off",
   "unmute.enabled": "Text to speech: %s",
@@ -16,7 +15,7 @@
   "unmute.commands": "Commands",
   "unmute.preview": "Preview voice",
   "unmute.pack.title": "Choose a voice pack",
-  "unmute.pack.description": "Russian voices · Masha, Sveta, Dima",
+  "unmute.pack.description": "Russian voices · Masha, Dima",
   "unmute.pack.license": "Offline · Dialogs-RU · OpenRAIL",
   "unmute.pack.install": "Install Russian voices",
   "unmute.pack.installing": "Installing voice pack…",
@@ -34,5 +33,6 @@
   "unmute.pack.model": "Downloading Russian voices: %s%%",
   "unmute.pack.verify": "Verifying and unpacking voices…",
   "unmute.pack.done": "Installed",
-  "unmute.pitch": "Pitch: %s st"
+  "unmute.pitch": "Pitch: %s st",
+  "key.category.unmute.controls": "Unmute"
 }

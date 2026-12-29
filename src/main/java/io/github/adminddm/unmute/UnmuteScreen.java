@@ -19,7 +19,7 @@ final class UnmuteScreen extends Screen {
  @Override protected void init(){int w=Math.min(152,(width-24)/2),left=width/2-w-3,right=width/2+3,y=34;
   btn(left,y,w,bool("enabled",s.enabled),()->{s.enabled=!s.enabled;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});
   btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=24;
-  btn(left,y,w,c("voice",c("voice."+voiceName(s.speaker))),()->{s.speaker=Settings.nextSpeaker(s.speaker);UnmuteClient.save();rebuild();});
+  btn(left,y,w,c("voice",c("voice."+voiceName(s.speaker))),()->{s.selectSpeaker(Settings.nextSpeaker(s.speaker));UnmuteClient.save();rebuild();});
   slider(right,y,w,"pitch",-6,6,s.pitch,v->s.pitch=(float)(Math.round(v*2)/2.0));y+=24;
   slider(left,y,w,"speed",.5,2,s.speed,v->s.speed=(float)v);slider(right,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);y+=24;
   slider(left,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);slider(right,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));y+=24;

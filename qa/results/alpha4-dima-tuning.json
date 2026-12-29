@@ -1,0 +1,404 @@
+{
+  "dimaqa": [
+    {
+      "voice": 2,
+      "i": 0,
+      "word": "бо",
+      "recognized": "было",
+      "restricted": "бо",
+      "duration": 0.985375
+    },
+    {
+      "voice": 2,
+      "i": 1,
+      "word": "ми",
+      "recognized": "мы",
+      "restricted": "мы",
+      "duration": 0.880875
+    },
+    {
+      "voice": 2,
+      "i": 2,
+      "word": "мя",
+      "recognized": "не",
+      "restricted": "ня",
+      "duration": 0.9273333333333333
+    },
+    {
+      "voice": 2,
+      "i": 3,
+      "word": "му",
+      "recognized": "ну",
+      "restricted": "му",
+      "duration": 0.9157083333333333
+    },
+    {
+      "voice": 2,
+      "i": 4,
+      "word": "не",
+      "recognized": "не",
+      "restricted": "не",
+      "duration": 0.9389375
+    },
+    {
+      "voice": 2,
+      "i": 5,
+      "word": "ня",
+      "recognized": "не",
+      "restricted": "не",
+      "duration": 0.9737708333333334
+    },
+    {
+      "voice": 2,
+      "i": 6,
+      "word": "да",
+      "recognized": "да",
+      "restricted": "да",
+      "duration": 1.0202083333333334
+    },
+    {
+      "voice": 2,
+      "i": 7,
+      "word": "до",
+      "recognized": "до",
+      "restricted": "до",
+      "duration": 1.0086041666666667
+    },
+    {
+      "voice": 2,
+      "i": 8,
+      "word": "ну бо",
+      "recognized": "ну бо",
+      "restricted": "ну бо",
+      "duration": 1.2988333333333333
+    },
+    {
+      "voice": 2,
+      "i": 9,
+      "word": "ну ми",
+      "recognized": "на уме",
+      "restricted": "ну ми",
+      "duration": 1.2407916666666667
+    },
+    {
+      "voice": 2,
+      "i": 10,
+      "word": "ми мя му",
+      "recognized": "мид ньому",
+      "restricted": "ми мя му",
+      "duration": 1.6703541666666666
+    },
+    {
+      "voice": 2,
+      "i": 11,
+      "word": "бо ми мя му не ня да до",
+      "recognized": "было ни дня му не не да да",
+      "restricted": "бо ми мя му не ня да до",
+      "duration": 4.723791666666667
+    },
+    {
+      "voice": 2,
+      "i": 12,
+      "word": "а ну да",
+      "recognized": "а ну да",
+      "restricted": "а ну да",
+      "duration": 1.9722291666666667
+    },
+    {
+      "voice": 2,
+      "i": 13,
+      "word": "ну не знаю",
+      "recognized": "ну не знаю",
+      "restricted": "му не знаю",
+      "duration": 1.8851458333333333
+    },
+    {
+      "voice": 2,
+      "i": 14,
+      "word": "мне пора",
+      "recognized": "мне пора",
+      "restricted": "мне пора",
+      "duration": 1.6645625
+    },
+    {
+      "voice": 2,
+      "i": 15,
+      "word": "оля",
+      "recognized": "оля",
+      "restricted": "оля",
+      "duration": 1.037625
+    },
+    {
+      "voice": 2,
+      "i": 16,
+      "word": "оля привет",
+      "recognized": "оля привет",
+      "restricted": "оля привет",
+      "duration": 1.5020208333333334
+    },
+    {
+      "voice": 2,
+      "i": 17,
+      "word": "привет оля",
+      "recognized": "привет воля",
+      "restricted": "привет оля",
+      "duration": 1.618125
+    },
+    {
+      "voice": 2,
+      "i": 18,
+      "word": "оля ты тут",
+      "recognized": "оля ты тут",
+      "restricted": "оля ты тут",
+      "duration": 1.7574375
+    },
+    {
+      "voice": 2,
+      "i": 19,
+      "word": "дурак",
+      "recognized": "дурак",
+      "restricted": "дурак",
+      "duration": 1.4555833333333332
+    },
+    {
+      "voice": 2,
+      "i": 20,
+      "word": "ты дурак",
+      "recognized": "ты дурак",
+      "restricted": "ты дурак",
+      "duration": 1.6065
+    },
+    {
+      "voice": 2,
+      "i": 21,
+      "word": "это дурак",
+      "recognized": "это дурак",
+      "restricted": "это дурак",
+      "duration": 1.6761666666666666
+    },
+    {
+      "voice": 2,
+      "i": 22,
+      "word": "нет",
+      "recognized": "нет",
+      "restricted": "нет",
+      "duration": 1.0608333333333333
+    },
+    {
+      "voice": 2,
+      "i": 23,
+      "word": "привет",
+      "recognized": "привет",
+      "restricted": "привет",
+      "duration": 1.2582083333333334
+    },
+    {
+      "voice": 2,
+      "i": 24,
+      "word": "как дела",
+      "recognized": "как дела",
+      "restricted": "как дела",
+      "duration": 1.7226041666666667
+    },
+    {
+      "voice": 2,
+      "i": 25,
+      "word": "я дома",
+      "recognized": "я дома",
+      "restricted": "я дома",
+      "duration": 1.31625
+    },
+    {
+      "voice": 2,
+      "i": 26,
+      "word": "да да да",
+      "recognized": "да да да",
+      "restricted": "да да да",
+      "duration": 2.146375
+    },
+    {
+      "voice": 2,
+      "i": 27,
+      "word": "иди сюда",
+      "recognized": "иди сюда",
+      "restricted": "иди сюда",
+      "duration": 1.6993958333333334
+    },
+    {
+      "voice": 2,
+      "i": 28,
+      "word": "я не знаю",
+      "recognized": "я не знаю",
+      "restricted": "я не знаю",
+      "duration": 1.8387083333333334
+    },
+    {
+      "voice": 2,
+      "i": 29,
+      "word": "что как",
+      "recognized": "что как",
+      "restricted": "что как",
+      "duration": 1.5716875
+    },
+    {
+      "voice": 2,
+      "i": 30,
+      "word": "ну что",
+      "recognized": "ну что",
+      "restricted": "ну что",
+      "duration": 1.6529375
+    },
+    {
+      "voice": 2,
+      "i": 31,
+      "word": "ок",
+      "recognized": "ок",
+      "restricted": "ок",
+      "duration": 1.1188958333333334
+    },
+    {
+      "voice": 2,
+      "i": 32,
+      "word": "огонь",
+      "recognized": "огонь",
+      "restricted": "огонь",
+      "duration": 1.327875
+    },
+    {
+      "voice": 2,
+      "i": 33,
+      "word": "пять",
+      "recognized": "пять",
+      "restricted": "пять",
+      "duration": 1.2698125
+    },
+    {
+      "voice": 2,
+      "i": 34,
+      "word": "да нет наверное",
+      "recognized": "да нет наверное",
+      "restricted": "да нет наверное",
+      "duration": 2.0128541666666666
+    },
+    {
+      "voice": 2,
+      "i": 35,
+      "word": "бубух",
+      "recognized": "бух",
+      "restricted": "бу бух",
+      "duration": 1.4091458333333333
+    },
+    {
+      "voice": 2,
+      "i": 36,
+      "word": "бух",
+      "recognized": "бог",
+      "restricted": "бух",
+      "duration": 1.2466041666666667
+    },
+    {
+      "voice": 2,
+      "i": 37,
+      "word": "бабах",
+      "recognized": "бабах",
+      "restricted": "бабах",
+      "duration": 1.2117708333333332
+    },
+    {
+      "voice": 2,
+      "i": 38,
+      "word": "бу бух",
+      "recognized": "бух",
+      "restricted": "бу бух",
+      "duration": 1.4787916666666667
+    },
+    {
+      "voice": 2,
+      "i": 39,
+      "word": "мяу",
+      "recognized": "мяу",
+      "restricted": "мяу",
+      "duration": 1.4323541666666666
+    },
+    {
+      "voice": 2,
+      "i": 40,
+      "word": "мама",
+      "recognized": "мама",
+      "restricted": "мама",
+      "duration": 1.2698125
+    },
+    {
+      "voice": 2,
+      "i": 41,
+      "word": "спасибо",
+      "recognized": "спасибо",
+      "restricted": "спасибо",
+      "duration": 1.5368541666666666
+    },
+    {
+      "voice": 2,
+      "i": 42,
+      "word": "здравствуйте",
+      "recognized": "здравствуйте",
+      "restricted": "здравствуйте",
+      "duration": 1.7806666666666666
+    },
+    {
+      "voice": 2,
+      "i": 43,
+      "word": "доброе утро",
+      "recognized": "доброе утро",
+      "restricted": "доброе утро",
+      "duration": 1.8154791666666668
+    },
+    {
+      "voice": 2,
+      "i": 44,
+      "word": "я тебя слышу",
+      "recognized": "я тебя слышу",
+      "restricted": "я тебя слышу",
+      "duration": 2.0244583333333335
+    },
+    {
+      "voice": 2,
+      "i": 45,
+      "word": "можно идти",
+      "recognized": "можешь найти",
+      "restricted": "можно идти",
+      "duration": 1.6877708333333334
+    },
+    {
+      "voice": 2,
+      "i": 46,
+      "word": "не могу",
+      "recognized": "не могу",
+      "restricted": "не могу",
+      "duration": 1.803875
+    },
+    {
+      "voice": 2,
+      "i": 47,
+      "word": "а",
+      "recognized": "на",
+      "restricted": "а",
+      "duration": 0.9041041666666667
+    },
+    {
+      "voice": 2,
+      "i": 48,
+      "word": "ой",
+      "recognized": "море",
+      "restricted": "ой",
+      "duration": 1.0492291666666667
+    },
+    {
+      "voice": 2,
+      "i": 49,
+      "word": "угу",
+      "recognized": "угу",
+      "restricted": "угу",
+      "duration": 1.4091458333333333
+    }
+  ]
+}

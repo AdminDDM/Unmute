@@ -1,7 +1,6 @@
 {
   "key.unmute.toggle": "Вкл. / выкл. Unmute",
   "key.unmute.settings": "Настройки Unmute",
-  "key.categories.unmute.controls": "Unmute",
   "unmute.on": "Вкл.",
   "unmute.off": "Выкл.",
   "unmute.enabled": "Озвучка: %s",
@@ -16,7 +15,7 @@
   "unmute.commands": "Команды",
   "unmute.preview": "Прослушать голос",
   "unmute.pack.title": "Выбор голосового пакета",
-  "unmute.pack.description": "Русские голоса · Маша, Света, Дима",
+  "unmute.pack.description": "Русские голоса · Маша, Дима",
   "unmute.pack.license": "Офлайн · Dialogs-RU · OpenRAIL",
   "unmute.pack.install": "Установить русские голоса",
   "unmute.pack.installing": "Установка пакета голосов…",
@@ -34,5 +33,6 @@
   "unmute.pack.model": "Загрузка русских голосов: %s%%",
   "unmute.pack.verify": "Проверка и распаковка голосов…",
   "unmute.pack.done": "Установлено",
-  "unmute.pitch": "Высота: %s пт"
+  "unmute.pitch": "Высота: %s пт",
+  "key.category.unmute.controls": "Unmute"
 }

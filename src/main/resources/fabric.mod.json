@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "unmute",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "name": "Unmute",
   "description": "Speak through text with offline voices and Simple Voice Chat.",
   "authors": [
-    "AdminDDM"
+    "rolano"
   ],
   "environment": "client",
   "entrypoints": {
@@ -32,5 +32,10 @@
   "mixins": [
     "unmute.mixins.json"
   ],
-  "icon": "assets/unmute/icon.png"
+  "icon": "assets/unmute/icon.png",
+  "contact": {
+    "homepage": "https://github.com/AdminDDM/Unmute",
+    "sources": "https://github.com/AdminDDM/Unmute",
+    "issues": "https://github.com/AdminDDM/Unmute/issues"
+  }
 }

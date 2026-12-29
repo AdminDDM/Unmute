@@ -2,7 +2,7 @@ package io.github.adminddm.unmute;
 
 /** 22.05 kHz model audio -> SVC 48 kHz mono PCM, with utterance-boundary silence. */
 final class AudioPcm {
- static final int LEAD=14400,TAIL=8640; // 300 ms startup + 180 ms draining at 48 kHz
+ static final int LEAD=14400,TAIL=12000; // 300 ms startup + 250 ms draining at 48 kHz
  private static final int RADIUS=12,PHASES=320,TAPS=24;
  private static final double[][] FILTER=kernel();
  private static double[][] kernel(){
@@ -38,8 +38,11 @@ final class AudioPcm {
     int k=center-RADIUS+1+tap;
     if(k>=0&&k<a.length&&Float.isFinite(a[k]))sum+=a[k]*weights[tap];
    }
-   // Gentle boundary fades (up to 4 ms), not long enough to remove a phoneme.
-   double fade=Math.min(1,Math.min((i+1)/192.0,(n-i)/192.0));
+   // Raised-cosine fades reach genuine zero without a step at the PCM edges.
+   // The engine retains the final punctuation/blank, so the fade primarily
+   // touches the natural decay rather than the last voiced consonant.
+   double edge=Math.min(1,Math.min(i/(double)Math.max(1,Math.min(576,n/5)),(n-1-i)/(double)Math.max(1,Math.min(1440,n/5))));
+   double fade=.5-.5*Math.cos(Math.PI*edge);
    long sample=Math.round(sum*gain*fade);
    b[LEAD+i]=(short)Math.clamp(sample,-32768,32767);
   }
