@@ -33,11 +33,11 @@
   "unmute.pitch": "Высота: %s пт",
   "key.category.unmute.controls": "Unmute",
   "unmute.voice.russian": "Русский голос",
-  "unmute.voice.dialogs": "Dialogs-RU · скорость",
+  "unmute.voice.dialogs": "Быстрая",
   "unmute.voice.dialogs.detail": "Низкое качество речи, минимальная задержка",
   "unmute.voice.dialogs.license": "Офлайн · Dialogs-RU · OpenRAIL",
-  "unmute.voice.vosk": "Vosk TTS · баланс",
-  "unmute.voice.vosk.detail": "Рекомендуем: хорошая речь, малая задержка",
+  "unmute.voice.vosk": "Сбалансированная",
+  "unmute.voice.vosk.detail": "Хорошее качество речи",
   "unmute.voice.vosk.license": "Офлайн · Vosk TTS 0.9 · Apache 2.0",
   "unmute.model.choose": "Выбор модели голоса",
   "unmute.model.current": "Модель: %s",
@@ -57,5 +57,6 @@
   "unmute.delete.failed": "Не удалось удалить все файлы. Попробуйте ещё раз.",
   "unmute.delete.confirm": "Удалить пакет",
   "unmute.delete.cancel": "Отмена",
-  "unmute.preload": "Предзагрузка: %s"
+  "unmute.preload": "Предзагрузка: %s",
+  "unmute.hud.loading": "Загрузка голосовой модели: %s…"
 }

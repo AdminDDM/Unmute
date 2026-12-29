@@ -7,6 +7,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.network.chat.Component;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -35,6 +38,12 @@ public final class UnmuteClient implements ClientModInitializer {
   }
   RetiredVoicePack.cleanAsync(FabricLoader.getInstance().getGameDir().resolve("unmute/voicepacks"));
   controller=new SpeechController(PACKS,()->settings);
+  HudElementRegistry.attachElementBefore(VanillaHudElements.OVERLAY_MESSAGE,Identifier.fromNamespaceAndPath("unmute","voice_loading"),(graphics,delta)->{
+   Minecraft mc=Minecraft.getInstance();
+   VoiceModel model=controller.loadingModel();
+   if(model==null||mc.player==null)return;
+   graphics.centeredText(mc.font,Component.translatable("unmute.hud.loading",Component.translatable("unmute."+model.labelKey())),graphics.guiWidth()/2,Math.max(4,graphics.guiHeight()-82),0xffffffff);
+  });
   ClientSendMessageEvents.CHAT.register(text->controller.submit(text,false));
   ClientSendMessageEvents.COMMAND.register(command->controller.submit(settings.commandText(command),false));
   ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->controller.worldActive(false));

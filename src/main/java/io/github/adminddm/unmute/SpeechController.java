@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 import java.util.concurrent.locks.LockSupport;
 
 final class SpeechController implements AutoCloseable {
- interface Route {boolean connected();boolean muted();boolean disabled();}
+ interface Route {boolean connected();boolean muted();boolean disabled();default boolean recordingAllowed(){return !connected();}}
  private static final Route NONE=new Route(){public boolean connected(){return false;}public boolean muted(){return true;}public boolean disabled(){return false;}};
  private final VoiceQueue queue=new VoiceQueue();
  private final ExecutorService work=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"Unmute synthesis");t.setDaemon(true);t.setPriority(Thread.NORM_PRIORITY-1);return t;});
@@ -16,10 +16,20 @@ final class SpeechController implements AutoCloseable {
  private volatile boolean previewPlaying=false;
  private final java.util.function.Function<VoiceModel,ModelPack> packs; private final VoicePacks registry; private final Supplier<Settings> settings;
  private volatile LocalMonitor monitor;
- private volatile SpeechEngine engine;private volatile VoiceModel activeEngine,warmedEngine;
+ private volatile SpeechEngine engine;private volatile VoiceModel activeEngine,warmedEngine,loadingEngine;
  SpeechController(VoicePacks packs,Supplier<Settings> settings){this.registry=packs;this.packs=packs::get;this.settings=settings;}
  SpeechController(ModelPack pack,Supplier<Settings> settings){this.registry=null;this.packs=ignored->pack;this.settings=settings;}
  private void releaseEngine(){if(engine!=null){try{engine.close();}catch(Exception|LinkageError e){UnmuteClient.LOG.warn("Error releasing voice model",e);}finally{engine=null;activeEngine=null;warmedEngine=null;}}}
+ /** Read by the HUD; a stale loading model must never appear after switching or leaving a world. */
+ VoiceModel loadingModel(){VoiceModel model=loadingEngine;return worldActive&&model!=null&&model==settings.get().model()?model:null;}
+ private void initializeEngine(ModelPack pack,boolean warm)throws Exception{
+  if(engine!=null&&!warm)return;
+  loadingEngine=pack.model();
+  try{
+   if(engine==null){engine=EngineLoader.open(pack);activeEngine=pack.model();}
+   if(warm){engine.warmup();warmedEngine=pack.model();}
+  }finally{loadingEngine=null;}
+ }
  void selectModel(){clear();try{work.execute(()->{if(activeEngine!=settings.get().model())releaseEngine();});}catch(RejectedExecutionException ignored){}prewarm();}
 
  void worldActive(boolean active){worldActive=active;if(active)prewarm();else{clear();if(settings.get().preload)try{work.execute(()->{if(!worldActive)releaseEngine();});}catch(RejectedExecutionException ignored){}}}
@@ -29,8 +39,7 @@ final class SpeechController implements AutoCloseable {
   try{work.execute(()->{
    try{if(!canPreload(model)||warmedEngine==model)return;
     if(activeEngine!=model)releaseEngine();
-    if(engine==null){engine=EngineLoader.open(packs.apply(model));activeEngine=model;}
-    engine.warmup();warmedEngine=model;
+    initializeEngine(packs.apply(model),true);
     if(!canPreload(model)&&!queue.hasPending())releaseEngine();
    }catch(Exception|LinkageError e){if(canPreload(model))UnmuteClient.LOG.warn("Could not preload voice model",e);releaseEngine();}
    finally{preloading.set(false);if(settings.get().model()!=model)prewarm();}
@@ -59,11 +68,11 @@ final class SpeechController implements AutoCloseable {
  private void drain(){try{VoiceQueue.Job j;while((j=queue.next())!=null){if(!queue.valid(j)||j.model()!=settings.get().model()||(!j.preview()&&!eligible()))continue;
    ModelPack pack=packs.apply(j.model());if(!pack.ready())continue;
    if(activeEngine!=j.model())releaseEngine();
-   if(engine==null){engine=EngineLoader.open(pack);activeEngine=j.model();}
+   initializeEngine(pack,false);
    short[] pcm=engine.synthesize(j.text(),j.voice());warmedEngine=j.model();if(pcm.length==0||!queue.valid(j)||(!j.preview()&&!eligible()))continue;
    previewPlaying=j.preview();if(!queue.play(j,pcm)){previewPlaying=false;continue;}boolean network=route.connected()&&!j.preview();
    if(network){long deadline=System.nanoTime()+((pcm.length/48000L)+5)*1_000_000_000L;while(queue.playing()&&queue.valid(j)&&eligible()&&System.nanoTime()<deadline)LockSupport.parkNanos(20_000_000L);if(!eligible()||queue.playing())clear();}
-   else{CompletableFuture<Boolean> playback=local().play(pcm);
+   else{CompletableFuture<Boolean> playback=local().play(pcm,()->route.recordingAllowed());
     while(!playback.isDone()&&queue.valid(j)&&(j.preview()||eligible())&&!Thread.currentThread().isInterrupted())LockSupport.parkNanos(10_000_000L);
     if(!queue.valid(j)||(!j.preview()&&!eligible()))local().clear();
     queue.finish(j);

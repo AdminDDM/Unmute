@@ -1,0 +1,50 @@
+[20:03:46] [Render thread/INFO]: [STDOUT]: PASS actual Video Clips records mono outgoing frame into both channels
+[20:03:46] [Render thread/INFO]: [STDOUT]: PASS microphone toggle respected
+[20:03:46] [Render thread/INFO]: [STDOUT]: PASS local capture denied by permission
+[20:03:46] [Render thread/INFO]: [STDOUT]: PASS does not send unplayed audio
+[20:03:46] [Render thread/INFO]: [STDOUT]: PASS local sample progression captured once
+[20:03:46] [Render thread/INFO]: [STDOUT]: PASS network local monitor produces no duplicate recording
+[20:03:47] [Render thread/INFO]: [STDOUT]: PASS actual local monitor plays audio via OpenAL/JavaSound
+[20:03:47] [Render thread/INFO]: [STDOUT]: PASS native playback backend
+[20:03:47] [Render thread/INFO]: [STDOUT]: PASS actual Video Clips MP4 saved
+[20:03:47] [Render thread/INFO]: [STDOUT]: CAPTURE11_PASS 9
+PASS synthetic loudness spread 11.95 -> 0.29 dB; volume slider -6 dB, guards, no clipping
+PASS: 26 text cases; exact 200 ms lead + 250 ms tail and unchanged fade.
+PASS fresh download
+PASS resume existing partial via HTTP 206
+PASS interrupted transfer retains bytes and resumes
+PASS invalid Content-Range rejected
+PASS HTTP 200 on resume replaces partial safely
+PASS mirror error falls back while preserving progress
+PASS corrupt partial rejected and clean retry
+PASS incorrect SHA-256 never installed
+PASS complete verified partial recovered without network
+PASS verified cached archive reused without network
+PASS symlink target preserved
+PASS removed mat-tts-v3-v1-linux-x64
+PASS removed mat-tts-v3-v1-linux-x64.zip
+PASS removed mat-tts-v3-v1-linux-x64.zip.part
+PASS removed mat-tts-v3-v1-linux-x64.installing-123
+PASS removed mat-tts-v3-v1-linux-x64.installing-link
+PASS removed mat-tts-v3-v1-windows-x64
+PASS removed mat-tts-v3-v1-windows-x64.zip
+PASS removed mat-tts-v3-v1-windows-x64.zip.part
+PASS removed mat-tts-v3-v1-windows-x64.installing-123
+PASS removed mat-tts-v3-v1-windows-x64.installing-link
+PASS preserved dialogs-ru-v1/model
+PASS preserved vosk-model-tts-ru-0.9-multi/model
+PASS preserved runtime/onnxruntime-1.20.0.jar
+PASS preserved mat-tts-v3-v1-linux-x64-unrelated/file
+PASS preserved keep.txt
+PASS only two selectable models
+PASS old Mat selection migrated to Vosk
+PASS saved Vosk profile restored instead of Mat sliders
+PASS global settings preserved
+PASS saved Dialogs profile preserved
+PASS retired model not serialized
+PASS recommended defaults replace old Mat values
+PASS non-Mat selected settings unchanged
+PASS inactive Mat profile removed
+RETIREMENT_PASS 25
+
+LoadingMonitorCheck: 11/11; prior PreloadCheck passed. Decoded MP4: 29696 mono samples, peak 2601, RMS 1587.56, 523 Hz amplitude ratio 121.2; H.264 + stereo AAC 48000 Hz, 0.6s. GUI not rendered because GLFW could not open X11.

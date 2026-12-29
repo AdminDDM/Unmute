@@ -17,7 +17,7 @@ final class ModelSelectScreen extends Screen {
    for(VoiceModel model:language.models){
      ModelPack pack=UnmuteClient.PACKS.get(model);
      String state=pack.ready()?(UnmuteClient.settings.model()==model?"unmute.model.selected":"unmute.model.installed"):pack.hasData()?"unmute.model.partial":pack.downloadable()?"unmute.model.download":"unmute.model.unavailable";
-     Component label=Component.translatable("unmute."+model.labelKey()).copy().withStyle(model==VoiceModel.VOSK?ChatFormatting.GOLD:ChatFormatting.WHITE).append(" · ").append(Component.translatable(state).withStyle(ChatFormatting.WHITE));
+     Component label=Component.translatable("unmute."+model.labelKey()).copy().withStyle(ChatFormatting.WHITE).append(" · ").append(Component.translatable(state).withStyle(ChatFormatting.WHITE));
      boolean canDelete=pack.hasData();int deleteWidth=canDelete?Math.min(68,widthButton/4):0;
      Button b=addRenderableWidget(Button.builder(label,bb->{
        if(pack.ready()){UnmuteClient.chooseModel(model);minecraft.setScreen(new UnmuteScreen(parentScreen()));}
@@ -32,7 +32,7 @@ final class ModelSelectScreen extends Screen {
  @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
    super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,8,0xffffffff);
    int y=rowStart()+22;for(VoiceModel model:language.models){
-     g.centeredText(font,Component.translatable("unmute."+model.detailKey()),width/2,y,model==VoiceModel.VOSK?0xffffd45c:0xffbbbbbb);y+=rowStep();
+     g.centeredText(font,Component.translatable("unmute."+model.detailKey()),width/2,y,0xffbbbbbb);y+=rowStep();
    }
  }
  Screen parentScreen(){Screen p=parent instanceof LanguageSelectScreen l?l.parentScreen():parent;return p instanceof UnmuteScreen u?u.parentScreen():p;}

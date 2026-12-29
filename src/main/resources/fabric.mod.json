@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "unmute",
-  "version": "0.1.0-alpha.10",
+  "version": "0.1.0-alpha.11",
   "name": "Unmute",
   "description": "Speak through text with offline Russian voice models and Simple Voice Chat.",
   "authors": [
@@ -27,7 +27,8 @@
   },
   "suggests": {
     "voicechat": "*",
-    "modmenu": "*"
+    "modmenu": "*",
+    "video_circles": "*"
   },
   "mixins": [
     "unmute.mixins.json"

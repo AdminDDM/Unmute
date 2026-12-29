@@ -33,11 +33,11 @@
   "unmute.pitch": "Pitch: %s st",
   "key.category.unmute.controls": "Unmute",
   "unmute.voice.russian": "Russian voice",
-  "unmute.voice.dialogs": "Dialogs-RU · speed",
+  "unmute.voice.dialogs": "Fast",
   "unmute.voice.dialogs.detail": "Low speech quality, minimal delay",
   "unmute.voice.dialogs.license": "Offline · Dialogs-RU · OpenRAIL",
-  "unmute.voice.vosk": "Vosk TTS · balanced",
-  "unmute.voice.vosk.detail": "Recommended: good speech, short delay",
+  "unmute.voice.vosk": "Balanced",
+  "unmute.voice.vosk.detail": "Good speech quality",
   "unmute.voice.vosk.license": "Offline · Vosk TTS 0.9 · Apache 2.0",
   "unmute.model.choose": "Choose voice model",
   "unmute.model.current": "Model: %s",
@@ -57,5 +57,6 @@
   "unmute.delete.failed": "Some files could not be removed. Try again.",
   "unmute.delete.confirm": "Delete pack",
   "unmute.delete.cancel": "Cancel",
-  "unmute.preload": "Preload: %s"
+  "unmute.preload": "Preload: %s",
+  "unmute.hud.loading": "Loading voice model: %s…"
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.11
+
+- Add a voice model initialization indicator above the hotbar.
+- Rename Russian model choices Fast and Balanced, no gold highlighting.
+- Enable local monitoring by default for new configurations; preserve existing preferences.
+- Record Unmute speech in Video Clips through its microphone channel, obeying server permissions and avoiding duplicate capture with local monitoring.
+
 ## 0.1.0-alpha.10
 
 - Removed experimental Mat-TTS v3 and its portable runtime/download option.

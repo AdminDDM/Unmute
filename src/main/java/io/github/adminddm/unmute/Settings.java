@@ -11,7 +11,7 @@ import java.util.*;
 public final class Settings {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     transient boolean retiredSelection;
-    boolean enabled = true, monitor = false, autoStress = true, normalize = true, preload = false, setupDone = false;
+    boolean enabled = true, monitor = true, autoStress = true, normalize = true, preload = false, setupDone = false;
     int queueLimit = 3;
     float speed = .8f, volume = 0.9f, variation = .30f, pitch = 2f;
     Map<String,Integer> commands = new LinkedHashMap<>();
