@@ -284,7 +284,7 @@ public final class VoskEngine implements SpeechEngine {
         }
         float[] pcm=infer(text,settings);
         if(pcm.length>22050*90)throw new IOException("Vosk utterance too long");
-        return AudioPcm.resample(PitchShift.shift(trimModelPadding(pcm),settings.pitch()),settings.volume());
+        return AudioPcm.resampleLeveled(PitchShift.shift(trimModelPadding(pcm),settings.pitch()),settings.volume());
     }
 
     /** Vosk emits approximately 600ms of its own floor before and after each

@@ -5,6 +5,7 @@ import java.net.URI;
 import java.nio.file.*;
 import java.util.*;
 import java.util.function.BiConsumer;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.*;
 
 final class ModelPack {
@@ -35,6 +36,7 @@ final class ModelPack {
 
     private final VerifiedDownload.Asset modelAsset,runtimeAsset;
     private volatile boolean invalid;
+    private final AtomicBoolean removing=new AtomicBoolean();
     ModelPack(Path root){this(root,VoiceModel.DIALOGS);}
     ModelPack(Path root,VoiceModel model){
       this(root,model,model==VoiceModel.DIALOGS?source("unmute.qa.modelUrl",PUBLIC_MODEL):
@@ -82,6 +84,30 @@ final class ModelPack {
         runtimeAsset=new VerifiedDownload.Asset(runtimeUri,RUNTIME_BYTES,RUNTIME_HASH);
     }
     Path directory(){return directory;}
+    boolean removing(){return removing.get();}
+    boolean beginRemove(){return removing.compareAndSet(false,true);}
+    void endRemove(){removing.set(false);}
+    private List<Path> managedPaths()throws IOException {
+        Path root=directory.getParent();List<Path> paths=new ArrayList<>();
+        List<String> versions=model==VoiceModel.MAT?List.of(MAT_VERSION+"-linux-x64",MAT_VERSION+"-windows-x64"):List.of(version);
+        for(String v:versions){
+            paths.add(root.resolve(v));paths.add(root.resolve(v+".zip"));paths.add(root.resolve(v+".zip.part"));
+        }
+        if(Files.isDirectory(root))try(var children=Files.list(root)){
+            paths.addAll(children.filter(p->versions.stream().anyMatch(v->p.getFileName().toString().startsWith(v+".installing-"))).toList());
+        }
+        return paths;
+    }
+    boolean hasData(){
+        try{return managedPaths().stream().anyMatch(p->Files.exists(p,LinkOption.NOFOLLOW_LINKS));}
+        catch(IOException e){return Files.exists(directory,LinkOption.NOFOLLOW_LINKS);}
+    }
+    synchronized void removeFiles()throws IOException{
+        invalid=true;
+        for(Path path:managedPaths())deleteTree(path);
+        if(managedPaths().stream().anyMatch(p->Files.exists(p,LinkOption.NOFOLLOW_LINKS)))throw new IOException("Voice model data remains on disk");
+        invalid=false;
+    }
     Path runtime(){return runtime;}
     boolean modelReady(){
         if(!Files.isRegularFile(directory.resolve(".installed")))return false;
@@ -92,7 +118,7 @@ final class ModelPack {
         };
     }
     boolean ready(){
-        try{return model.supported()&&!invalid&&modelReady()&&(model==VoiceModel.MAT||Files.isRegularFile(runtime)&&Files.size(runtime)==RUNTIME_BYTES);}
+        try{return model.supported()&&!removing()&&!invalid&&modelReady()&&(model==VoiceModel.MAT||Files.isRegularFile(runtime)&&Files.size(runtime)==RUNTIME_BYTES);}
         catch(IOException e){return false;}
     }
     void verifyRuntime()throws IOException {
@@ -103,7 +129,7 @@ final class ModelPack {
     }
     synchronized void install(BiConsumer<String,Long> progress)throws Exception{
         Files.createDirectories(directory.getParent());
-        if(!downloadable())throw new IOException("Pack is not available for this platform");
+        if(!downloadable()||removing())throw new IOException("Pack is not available for installation");
         if(model!=VoiceModel.MAT&&!VerifiedDownload.matches(runtime,runtimeAsset))
             VerifiedDownload.fetch(runtimeAsset,runtime,count->progress.accept("runtime",count));
         if(modelReady()){
@@ -175,7 +201,8 @@ final class ModelPack {
         if(Files.isDirectory(bin))try(var files=Files.list(bin)){for(Path p:files.filter(Files::isRegularFile).toList())p.toFile().setExecutable(true,true);}
     }
     private static void deleteTree(Path path)throws IOException{
-        if(!Files.exists(path))return;
-        try(var stream=Files.walk(path)){for(Path p:stream.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}
+        if(!Files.exists(path,LinkOption.NOFOLLOW_LINKS))return;
+        List<Path> entries;try(var stream=Files.walk(path)){entries=stream.sorted(Comparator.reverseOrder()).toList();}
+        for(Path p:entries)Files.deleteIfExists(p);
     }
 }

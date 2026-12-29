@@ -56,6 +56,8 @@ public final class MatEngine implements SpeechEngine {
         return bytes;
     }
 
+    @Override public synchronized void warmup() throws Exception { if(!closed)start(); }
+
     @Override public synchronized short[] synthesize(String raw,Settings.Voice voice) throws Exception {
         String text=TextPreparation.prepare(raw,voice.normalize());
         if(text.isEmpty()||closed)return new short[0];

@@ -1,0 +1,21 @@
+Actual Vosk background preload 11.13s
+First actual speech after preload 0.638s
+ми                                                                                 -17.25 -> -19.33 dBFS
+мя                                                                                 -18.55 -> -19.33 dBFS
+бо                                                                                 -17.18 -> -19.33 dBFS
+ну бо                                                                              -17.09 -> -19.33 dBFS
+дурак                                                                              -21.84 -> -19.48 dBFS
+Оля, ты где?                                                                       -18.62 -> -19.33 dBFS
+Привет, как твои дела?                                                             -19.35 -> -19.33 dBFS
+Меня зовут Олинт, я админ ДДМ. Заходите играть на мой сервер.                      -24.19 -> -19.49 dBFS
+Сегодня мы будем тестировать мод, чтобы проверить насколько хорошо звучит озвучка. -22.56 -> -19.36 dBFS
+Actual voiced-level spread 7.10 -> 0.16 dB
+PASS loaded Vosk model and runtime removed
+PASS reinstall and native runtime reopened in same JVM
+UNMUTE9_LANGUAGE_FIRST
+UNMUTE9_VOSK_DEFAULTS
+UNMUTE9_VOSK_DELETE_AND_CANCEL
+UNMUTE9_UI_PASS language, model selection, Vosk settings, confirm/cancel, 3 deletions, shared runtime, unrelated files
+
+Final JAR:
+cb23fe07a68327aaa5a1a431778ac59bbaec8a564acee4557e64bf21d3b6d3bf  build/libs/unmute-0.1.0-alpha.9-mc26.1.2.jar

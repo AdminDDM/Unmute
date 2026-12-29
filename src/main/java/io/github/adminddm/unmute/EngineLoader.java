@@ -25,6 +25,8 @@ final class EngineLoader {
             throw new IOException("Could not initialize offline speech engine",e);
         }
     }
+    /** Releases archive handles only when the last ONNX voice is removed; native sessions are closed by the caller. */
+    static synchronized void releaseRuntime() throws IOException {if(loader!=null){loader.close();loader=null;}}
     private static final class EngineClassLoader extends URLClassLoader {
         EngineClassLoader(URL runtime) {super(new URL[]{runtime},EngineLoader.class.getClassLoader());}
         private boolean ours(String name) {

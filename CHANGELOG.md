@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.9
+
+- Choose the speech language before selecting a model. Russian is currently available.
+- Delete installed and partially downloaded voice packs from the model chooser, with confirmation. Shared inference runtime is retained only while another voice pack needs it.
+- Optional model preloading when entering a world or choosing an installed model in-game; loading runs off the render thread, speech synthesis still starts only after chat. Off by default.
+- Level Vosk speech by active voiced RMS instead of the highest transient peak, preserving punctuation pauses and the volume slider. Short phrases are less disproportionately loud.
+- Clarify quality/latency tradeoffs for Dialogs-RU, Vosk and Mat-TTS; highlight Vosk in gold as the recommended balance. Set Vosk defaults to pitch +0.5 st, speed 1.15, volume 0.60 and variation 0.20; existing user settings are preserved.
+
 ## 0.1.0-alpha.8
 
 - Prefer a verified GitHub Releases mirror for Vosk TTS, with the original Alpha Cephei archive as fallback. The model contents are unchanged.

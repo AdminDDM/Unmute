@@ -5,7 +5,7 @@ public class ModelChoiceCheck {
  public static void main(String[] args)throws Exception{
   Path p=Files.createTempDirectory("unmute-model-choice").resolve("settings.json");
   Settings s=Settings.load(p);check(s.model()==VoiceModel.DIALOGS&&s.speed==.8f&&s.pitch==2f,"old default");s.speed=.73f;s.pitch=3.5f;s.monitor=true;
-  s.selectModel(VoiceModel.VOSK);check(s.speed==1f&&s.pitch==0&&s.monitor,"new Vosk defaults and global monitor");s.pitch=-1.5f;s.speed=1.2f;
+  s.selectModel(VoiceModel.VOSK);check(s.speed==1.15f&&s.pitch==.5f&&s.volume==.60f&&s.variation==.20f&&s.monitor,"new Vosk defaults and global monitor");s.pitch=-1.5f;s.speed=1.2f;
   s.selectModel(VoiceModel.MAT);check(s.speed==1f&&s.pitch==0,"new Mat defaults");s.pitch=.5f;
   s.selectModel(VoiceModel.DIALOGS);check(s.speed==.73f&&s.pitch==3.5f,"restore original");
   s.selectModel(VoiceModel.VOSK);check(s.pitch==-1.5f&&s.speed==1.2f,"restore Vosk");

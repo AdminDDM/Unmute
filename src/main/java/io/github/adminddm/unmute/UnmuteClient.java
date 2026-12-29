@@ -6,13 +6,13 @@ import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.resources.Identifier;
+import net.minecraft.locale.Language;
 import org.slf4j.*;
 import java.nio.file.Path;
 
@@ -30,15 +30,23 @@ public final class UnmuteClient implements ClientModInitializer {
   settings=Settings.load(FILE);controller=new SpeechController(PACKS,()->settings);
   ClientSendMessageEvents.CHAT.register(text->controller.submit(text,false));
   ClientSendMessageEvents.COMMAND.register(command->controller.submit(settings.commandText(command),false));
-  ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->controller.clear());
-  ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->controller.clear());
+  ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->controller.worldActive(false));
+  ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->{controller.clear();controller.worldActive(true);});
   ClientLifecycleEvents.CLIENT_STOPPING.register(client->controller.close());
   KeyMapping.Category category=KeyMapping.Category.register(Identifier.fromNamespaceAndPath("unmute","controls"));
   KeyMapping toggle=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.toggle",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
   KeyMapping menu=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.settings",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
   // Fabric's ordinary key mapping dispatch. No speech generation or audio polling occurs on game ticks.
-  ClientTickEvents.END_CLIENT_TICK.register(client->{while(toggle.consumeClick()){settings.enabled=!settings.enabled;controller.clear();save();}while(menu.consumeClick()){client.setScreen(new UnmuteScreen(client.screen));}});
-  ScreenEvents.AFTER_INIT.register((client,screen,w,h)->{if(screen instanceof TitleScreen&&(!settings.setupDone||(selectedPack().modelReady()&&!selectedPack().ready()))&&!setupShown){setupShown=true;client.execute(()->{if(client.screen==screen)client.setScreen(!settings.setupDone?new ModelSelectScreen(screen):new PackScreen(screen,settings.model()));});}});
+  ClientTickEvents.END_CLIENT_TICK.register(client->{while(toggle.consumeClick()){settings.enabled=!settings.enabled;controller.clear();controller.prewarm();save();}while(menu.consumeClick()){client.setScreen(new UnmuteScreen(client.screen));}showSetupWhenLoaded(client);});
+ }
+ private static void showSetupWhenLoaded(Minecraft client){
+  if(setupShown||!(client.screen instanceof TitleScreen))return;
+  setupShown=true;
+  if(settings.setupDone&&(!selectedPack().modelReady()||selectedPack().ready()))return;
+  // Wait for the initial resource reload; in a custom/missing-resource setup Minecraft may
+  // not yet have added mod translations to its active language. Refresh them once, not every tick.
+  if(!Language.getInstance().has("unmute.language.choose"))client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
+  if(client.screen instanceof TitleScreen screen)client.setScreen(!settings.setupDone?new LanguageSelectScreen(screen):new PackScreen(screen,settings.model()));
  }
  static void save(){settings.save(FILE);}
  public static boolean voicePackReady(){return selectedPack().ready();}

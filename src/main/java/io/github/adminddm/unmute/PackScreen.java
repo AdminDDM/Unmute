@@ -28,7 +28,7 @@ final class PackScreen extends Screen {
         buttons(false);state=pack.runtimeBytes()>0?"runtime":"model";received=0;
         Thread worker=new Thread(()->{
             try{
-                pack.install((step,count)->{received=count;state=step;});
+                UnmuteClient.PACKS.install(model,(step,count)->{received=count;state=step;});
                 minecraft.execute(()->{
                     UnmuteClient.chooseModel(model);
                     installing.set(false);
