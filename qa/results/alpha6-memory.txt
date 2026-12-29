@@ -1,0 +1,27 @@
+Arena and memory-pattern optimization enabled (baseline)
+before  VmHWM:	   41856 kB VmRSS:	   41856 kB VmData:	  259948 kB
+12  VmHWM:	  731020 kB VmRSS:	  713560 kB VmData:	 1055896 kB elapsed=7.700935914
+24  VmHWM:	  783280 kB VmRSS:	  783280 kB VmData:	 1326440 kB elapsed=11.469381938
+36  VmHWM:	  783544 kB VmRSS:	  783544 kB VmData:	 1326440 kB elapsed=14.955219877
+48  VmHWM:	  783580 kB VmRSS:	  783580 kB VmData:	 1326504 kB elapsed=18.745263628
+60  VmHWM:	  783624 kB VmRSS:	  783624 kB VmData:	 1326504 kB elapsed=22.322577656
+72  VmHWM:	  783660 kB VmRSS:	  783660 kB VmData:	 1326504 kB elapsed=25.964613967
+84  VmHWM:	  783696 kB VmRSS:	  783696 kB VmData:	 1326568 kB elapsed=29.488971878
+96  VmHWM:	  783772 kB VmRSS:	  783772 kB VmData:	 1328752 kB elapsed=33.233030453
+108  VmHWM:	  783780 kB VmRSS:	  783780 kB VmData:	 1328920 kB elapsed=37.45383479
+120  VmHWM:	  783844 kB VmRSS:	  783844 kB VmData:	 1328984 kB elapsed=41.145608812
+closed  VmHWM:	  783316 kB VmRSS:	  338764 kB VmData:	  509532 kB
+
+Both disabled (final)
+before  VmHWM:	   42072 kB VmRSS:	   42072 kB VmData:	  260244 kB
+12  VmHWM:	  676700 kB VmRSS:	  603328 kB VmData:	  745132 kB elapsed=5.815817958
+24  VmHWM:	  694084 kB VmRSS:	  636552 kB VmData:	  775612 kB elapsed=9.255242086
+36  VmHWM:	  694084 kB VmRSS:	  636676 kB VmData:	  775676 kB elapsed=12.551110415
+48  VmHWM:	  696752 kB VmRSS:	  636888 kB VmData:	  775676 kB elapsed=15.710669074
+60  VmHWM:	  696884 kB VmRSS:	  636924 kB VmData:	  775676 kB elapsed=18.901055567
+72  VmHWM:	  697024 kB VmRSS:	  636968 kB VmData:	  775676 kB elapsed=22.160730442
+84  VmHWM:	  697024 kB VmRSS:	  637000 kB VmData:	  775740 kB elapsed=25.388522726
+96  VmHWM:	  697116 kB VmRSS:	  637212 kB VmData:	  775740 kB elapsed=28.651666836
+108  VmHWM:	  697116 kB VmRSS:	  637220 kB VmData:	  775740 kB elapsed=31.7167365
+120  VmHWM:	  697116 kB VmRSS:	  637264 kB VmData:	  775804 kB elapsed=34.857585722
+closed  VmHWM:	  697116 kB VmRSS:	  528632 kB VmData:	  657164 kB

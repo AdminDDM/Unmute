@@ -1,0 +1,4 @@
+PASS: real proximity audio (both receiving clients), unmuted silence, default command silence, isolated group, voice disabled silence, server cancellation, allow-listed command, interrupted long speech; no group audio to outsider.
+first send to first decoded PCM (log-second precision): 4 s
+canceled moderation packets: 171
+[16:43:02] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=890 backend=OpenAL

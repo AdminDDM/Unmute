@@ -17,7 +17,11 @@ final class TextPreparation {
         StringBuilder b=new StringBuilder();
         for(int i=0;i<s.length();i++){char c=s.charAt(i); if(Character.isWhitespace(c))b.append(' '); else if(SYMBOLS.indexOf(c)>=0 && c!='_' && c!='<' && c!='>' && c!='@')b.append(c); else b.append(' ');}
         s=b.toString().replaceAll("\\s+"," ").strip();
-        return s.codePoints().anyMatch(Character::isLetter)?s:"";
+        if(!s.codePoints().anyMatch(Character::isLetter))return "";
+        // Finish incomplete sentences for the synthesizer only, not the chat message.
+        // Preserve existing sentence endings, including ellipses and questions.
+        s=s.replaceAll("[,;: +\\-']+$","").strip();
+        return s.matches(".*[.!?]$")?s:s+".";
     }
     /** A standalone monosyllable is stressed even when a context classifier treats it as a particle. */
     static String stressStandalone(String text){

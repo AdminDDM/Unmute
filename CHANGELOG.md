@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
+- Add a final period to speech text lacking sentence-ending punctuation; preserve existing full stops, questions and exclamations. Original Minecraft chat is unchanged.
+- Shorten the startup audio guard from 300 ms to 200 ms; retain the complete-utterance buffer, boundary fades and 250 ms trailing guard.
+- Disable native ONNX allocation arenas and shape-memory caching to reduce retained memory during repeated synthesis.
+
 ## 0.1.0-alpha.5
 
 - One Russian voice with no named presets or selector; simplified the settings and installation screens.

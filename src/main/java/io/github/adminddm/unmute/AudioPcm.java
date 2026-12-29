@@ -2,7 +2,7 @@ package io.github.adminddm.unmute;
 
 /** 22.05 kHz model audio -> SVC 48 kHz mono PCM, with utterance-boundary silence. */
 final class AudioPcm {
- static final int LEAD=14400,TAIL=12000; // 300 ms startup + 250 ms draining at 48 kHz
+ static final int LEAD=9600,TAIL=12000; // 200 ms startup + 250 ms draining at 48 kHz
  private static final int RADIUS=12,PHASES=320,TAPS=24;
  private static final double[][] FILTER=kernel();
  private static double[][] kernel(){

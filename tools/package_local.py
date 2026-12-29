@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import pathlib,zipfile
 root=pathlib.Path('.')
-out=root/'build/libs/unmute-0.1.0-alpha.5-mc26.1.2.jar'
+out=root/'build/libs/unmute-0.1.0-alpha.6-mc26.1.2.jar'
 out.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for folder in ('build/classes','src/main/resources'):

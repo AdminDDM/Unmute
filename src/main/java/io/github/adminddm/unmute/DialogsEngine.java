@@ -15,6 +15,9 @@ public final class DialogsEngine implements SpeechEngine {
   this.path=path;env.setTelemetry(false);
   options.setIntraOpNumThreads(2);options.setInterOpNumThreads(1);
   options.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT);
+  // Dynamic-length speech should not retain native arenas or per-shape patterns.
+  options.setCPUArenaAllocator(false);
+  options.setMemoryPatternOptimization(false);
   Path derived=AlignmentModel.derive(path.resolve("dialogs-ru.onnx"));
   try{voice=env.createSession(derived.toString(),options);}finally{AlignmentModel.dispose(derived);}
  }
