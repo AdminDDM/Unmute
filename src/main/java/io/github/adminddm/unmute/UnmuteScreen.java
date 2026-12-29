@@ -11,20 +11,23 @@ final class UnmuteScreen extends Screen {
  UnmuteScreen(Screen parent){super(Component.literal("Unmute"));this.parent=parent;}
  private Component c(String key,Object...args){return Component.translatable("unmute."+key,args);}
  private void rebuild(){clearWidgets();init();}
- private void btn(int x,int y,int w,Component label,Runnable action){addRenderableWidget(Button.builder(label,b->action.run()).bounds(x,y,w,20).build());}
+ private int rowHeight(){return height<210?17:20;}
+ private void btn(int x,int y,int w,Component label,Runnable action){addRenderableWidget(Button.builder(label,b->action.run()).bounds(x,y,w,rowHeight()).build());}
  private Component bool(String label, boolean value){return c(label,c(value?"on":"off"));}
- private void slider(int x,int y,int w,String label,double lo,double hi,double val,DoubleConsumer consumer){addRenderableWidget(new AbstractSliderButton(x,y,w,20,Component.empty(),(val-lo)/(hi-lo)){
+ private void slider(int x,int y,int w,String label,double lo,double hi,double val,DoubleConsumer consumer){addRenderableWidget(new AbstractSliderButton(x,y,w,rowHeight(),Component.empty(),(val-lo)/(hi-lo)){
   {updateMessage();} protected void updateMessage(){setMessage(c(label,String.format(Locale.ROOT,label.equals("queue")?"%.0f":label.equals("pitch")?"%+.1f":"%.2f",label.equals("pitch")?Math.round((lo+value*(hi-lo))*2)/2.0:lo+value*(hi-lo))));}protected void applyValue(){consumer.accept(lo+value*(hi-lo));UnmuteClient.save();}});}
- @Override protected void init(){int w=Math.min(152,(width-24)/2),left=width/2-w-3,right=width/2+3,y=34;
+ @Override protected void init(){int w=Math.min(152,(width-24)/2),left=width/2-w-3,right=width/2+3,y=24,step=rowHeight()+2;
+  btn(left,y,2*w+6,c("model.current",c(s.model().labelKey())),()->minecraft.setScreen(new ModelSelectScreen(this)));y+=step;
   btn(left,y,w,bool("enabled",s.enabled),()->{s.enabled=!s.enabled;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});
-  btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=24;
-  slider(left,y,w,"pitch",-6,6,s.pitch,v->s.pitch=(float)(Math.round(v*2)/2.0));slider(right,y,w,"speed",.5,2,s.speed,v->s.speed=(float)v);y+=24;
-  slider(left,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);y+=24;
-  slider(left,y,2*w+6,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));y+=24;
-  btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});y+=24;
-  btn(left,y,w,c("commands"),()->minecraft.setScreen(new CommandScreen(this)));btn(right,y,w,c(UnmuteClient.PACK.ready()?"preview":"pack.install"),()->{if(!UnmuteClient.PACK.ready())minecraft.setScreen(new PackScreen(this));else{UnmuteClient.controller.clear();UnmuteClient.controller.submit("Привет! Ты где сейчас? Я возле портала.",true);}});
-  btn(width/2-100,height-25,200,Component.translatable("gui.done"),this::onClose);
+  btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=step;
+  slider(left,y,w,"pitch",-6,6,s.pitch,v->s.pitch=(float)(Math.round(v*2)/2.0));slider(right,y,w,"speed",.5,2,s.speed,v->s.speed=(float)v);y+=step;
+  slider(left,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);y+=step;
+  slider(left,y,2*w+6,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));y+=step;
+  btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});y+=step;
+  btn(left,y,w,c("commands"),()->minecraft.setScreen(new CommandScreen(this)));btn(right,y,w,c(UnmuteClient.selectedPack().ready()?"preview":"pack.install"),()->{if(!UnmuteClient.selectedPack().ready())minecraft.setScreen(new PackScreen(this,s.model()));else{UnmuteClient.controller.clear();UnmuteClient.controller.submit("Привет! Ты где сейчас? Я возле портала.",true);}});
+  btn(width/2-100,height-rowHeight()-4,200,Component.translatable("gui.done"),this::onClose);
  }
- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,9,0xffffffff);g.centeredText(font,c("voice.russian"),width/2,21,0xffbbbbbb);}
+ @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,9,0xffffffff); }
+ Screen parentScreen(){return parent;}
  @Override public void onClose(){UnmuteClient.save();minecraft.setScreen(parent);}
 }

@@ -1,0 +1,34 @@
+UI:
+UNMUTE_QA_MODEL_SELECTOR 3 rows Russian
+UNMUTE_QA_VOSK_SELECTED
+UNMUTE_QA_VOSK_PREVIEW frames=226 backend=OpenAL
+UNMUTE_QA_MAT_PREVIEW frames=399 backend=OpenAL
+
+Mat real SVC (two clients):
+UNMUTE_QA_SERVER_MIC frames=1
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=1
+UNMUTE_QA_SERVER_MIC frames=21
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=21
+UNMUTE_QA_SERVER_MIC frames=41
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=41
+UNMUTE_QA_SERVER_MIC frames=61
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=61
+UNMUTE_QA_SERVER_MIC frames=81
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=81
+UNMUTE_QA_SERVER_MIC frames=101
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=101
+UNMUTE_QA_SERVER_MIC frames=121
+UNMUTE_QA_ROUTE EntitySoundPacketEventImpl:Receiver frames=121
+UNMUTE_QA_RECEIVE kind=EntitySoundImpl frames=1 peak=5531
+UNMUTE_QA_RECEIVE kind=EntitySoundImpl frames=21 peak=22064
+UNMUTE_QA_RECEIVE kind=EntitySoundImpl frames=41 peak=3774
+UNMUTE_QA_RECEIVE kind=EntitySoundImpl frames=61 peak=13132
+UNMUTE7_MAT_ONLY_SEND
+UNMUTE7_MAT_ONLY_UNMUTED
+UNMUTE7_MAT_ONLY_STOP
+UNMUTE7_MAT_ONLY_STOP
+
+Native CI Windows: 4/4 valid native synthesis results (6.27, 6.50, 6.62, 7.86 s).
+Native CI Linux: 4/4 valid native synthesis results.
+Final JAR: 117357 bytes, cc7a6a2d295f1278d94d50a28a34ed08577b68352adda774b2d6c98335cba1c2
+PASS: per-model profiles, restart persistence, queue invalidation; alpha.5 migration; alpha.6 26 punctuation cases and exact padding; JAR CRC/metadata/no model weights.

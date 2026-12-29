@@ -14,6 +14,19 @@ public final class Settings {
     int queueLimit = 3;
     float speed = .8f, volume = 0.9f, variation = .30f, pitch = 2f;
     Map<String,Integer> commands = new LinkedHashMap<>();
+    VoiceModel model = VoiceModel.DIALOGS;
+    Map<VoiceModel,ModelProfile> modelProfiles = new LinkedHashMap<>();
+    record ModelProfile(float speed,float volume,float variation,boolean normalize,boolean autoStress,float pitch){}
+    synchronized VoiceModel model(){return model==null?VoiceModel.DIALOGS:model;}
+    synchronized void selectModel(VoiceModel next){
+        if(next==null||next==model())return;
+        if(modelProfiles==null)modelProfiles=new LinkedHashMap<>();
+        modelProfiles.put(model(),new ModelProfile(speed,volume,variation,normalize,autoStress,pitch));
+        model=next;
+        ModelProfile profile=modelProfiles.get(next);
+        if(profile==null)profile=next==VoiceModel.DIALOGS?new ModelProfile(.8f,.9f,.3f,true,true,2f):new ModelProfile(1f,.9f,.3f,true,true,0f);
+        speed=profile.speed();volume=profile.volume();variation=profile.variation();normalize=profile.normalize();autoStress=profile.autoStress();pitch=profile.pitch();validate();
+    }
     static Settings load(Path file) {
         try {
             if(Files.isRegularFile(file)) {
@@ -31,6 +44,9 @@ public final class Settings {
         return new Settings();
     }
     void validate() {
+        if(model==null)model=VoiceModel.DIALOGS;
+        if(modelProfiles==null)modelProfiles=new LinkedHashMap<>();
+        modelProfiles.entrySet().removeIf(e->e.getKey()==null||e.getValue()==null);
         queueLimit = Math.clamp(queueLimit, 1, 20);
         speed = sane(speed, .8f, .5f, 2f); volume = sane(volume,.9f,0f,1f); variation = sane(variation,.30f,0f,1.5f); pitch=sane(pitch,2f,-6f,6f);
         if(commands == null) commands=new LinkedHashMap<>();

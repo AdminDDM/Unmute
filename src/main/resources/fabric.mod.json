@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "unmute",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "name": "Unmute",
-  "description": "Speak through text with an offline Russian voice and Simple Voice Chat.",
+  "description": "Speak through text with offline Russian voice models and Simple Voice Chat.",
   "authors": [
     "rolano"
   ],

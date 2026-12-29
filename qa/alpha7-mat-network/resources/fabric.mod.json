@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "unmuteqa", "name": "Unmute QA", "version": "1.0", "environment": "*", "entrypoints": {"client": ["io.github.adminddm.unmuteqa.ClientHarness"], "voicechat": ["io.github.adminddm.unmuteqa.VoiceHarness"], "server": ["io.github.adminddm.unmuteqa.ServerHarness"]}, "depends": {"fabricloader": "*", "fabric-api": "*", "voicechat": "*"}}

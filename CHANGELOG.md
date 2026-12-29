@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.7
+
+- Add optional Vosk TTS 0.9 (fast) and Mat-TTS v3 (higher quality, slower) Russian voice models alongside Dialogs-RU.
+- Choose models in settings or on first launch, see the speed/quality tradeoff, and install only the model you choose; no large model is bundled in the mod JAR.
+- Save independent voice settings and restore them when switching. Cancel pending speech on model switch and release the old engine.
+- Vosk runs using the shared native ONNX runtime; Mat uses a self-contained offline CPU runtime on Windows/Linux x64.
+
 ## 0.1.0-alpha.6
 
 - Add a final period to speech text lacking sentence-ending punctuation; preserve existing full stops, questions and exclamations. Original Minecraft chat is unchanged.

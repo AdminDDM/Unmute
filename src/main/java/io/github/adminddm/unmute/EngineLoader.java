@@ -13,12 +13,13 @@ final class EngineLoader {
     static synchronized SpeechEngine open(ModelPack pack) throws Exception {
         if (!pack.ready()) throw new IOException("Voice pack is not installed");
         pack.verifyModel();
+        if(pack.model()==VoiceModel.MAT)return new MatEngine(pack.directory());
         if (loader==null) {
             pack.verifyRuntime();
             loader=new EngineClassLoader(pack.runtime().toUri().toURL());
         }
         try {
-            Class<?> type=loader.loadClass(PKG+"DialogsEngine");
+            Class<?> type=loader.loadClass(PKG+(pack.model()==VoiceModel.VOSK?"VoskEngine":"DialogsEngine"));
             return (SpeechEngine) type.getConstructor(Path.class).newInstance(pack.directory());
         } catch (ReflectiveOperationException e) {
             throw new IOException("Could not initialize offline speech engine",e);
@@ -27,7 +28,7 @@ final class EngineLoader {
     private static final class EngineClassLoader extends URLClassLoader {
         EngineClassLoader(URL runtime) {super(new URL[]{runtime},EngineLoader.class.getClassLoader());}
         private boolean ours(String name) {
-            for(String type:new String[]{"DialogsEngine","RussianAccent","AudioPcm","TextPreparation","PitchShift","AlignmentModel"})
+            for(String type:new String[]{"DialogsEngine","VoskEngine","RussianAccent","AudioPcm","TextPreparation","PitchShift","AlignmentModel"})
                 if(name.equals(PKG+type)||name.startsWith(PKG+type+"$"))return true;
             return false;
         }

@@ -6,11 +6,12 @@ import java.util.Arrays;
 /** A bounded FIFO, plus a generation epoch to invalidate in-flight synthesis. */
 final class VoiceQueue {
     record Packet(short[] frame,short[] startPcm){}
-    record Job(String text,Settings.Voice voice,long epoch,boolean preview){}
+    record Job(String text,Settings.Voice voice,VoiceModel model,long epoch,boolean preview){}
     private final ArrayDeque<Job> pending=new ArrayDeque<>();
     private long epoch;
     private short[] pcm; private int offset;
-    synchronized void add(String text, Settings.Voice voice,int limit,boolean preview){while(pending.size()>=limit)pending.removeFirst();pending.addLast(new Job(text,voice,epoch,preview));}
+    synchronized void add(String text, Settings.Voice voice,int limit,boolean preview){add(text,voice,VoiceModel.DIALOGS,limit,preview);}
+    synchronized void add(String text, Settings.Voice voice,VoiceModel model,int limit,boolean preview){while(pending.size()>=limit)pending.removeFirst();pending.addLast(new Job(text,voice,model,epoch,preview));}
     synchronized Job next(){return pending.pollFirst();}
     synchronized boolean valid(Job j){return j.epoch()==epoch;}
     synchronized void clear(){epoch++;pending.clear();pcm=null;offset=0;}
