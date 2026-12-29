@@ -1,5 +1,5 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.19.7' }
-version = '0.1.0-alpha.1'
+version = '0.1.0-alpha.2'
 group = 'io.github.adminddm'
 base { archivesName = 'unmute' }
 repositories { mavenCentral(); maven { url = 'https://api.modrinth.com/maven' }; maven { url = 'https://maven.terraformersmc.com/releases' } }
@@ -9,19 +9,9 @@ dependencies {
     implementation 'net.fabricmc.fabric-api:fabric-api:0.155.5+26.1.2'
     compileOnly 'maven.modrinth:simple-voice-chat:fabric-2.6.28+26.1.2'
     compileOnly "maven.modrinth:modmenu:18.1.0-beta.2"
-    implementation 'com.microsoft.onnxruntime:onnxruntime:1.20.0'
-    include 'com.microsoft.onnxruntime:onnxruntime:1.20.0'
+    compileOnly 'com.microsoft.onnxruntime:onnxruntime:1.20.0'
 }
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
 jar { archiveClassifier = 'mc26.1.2' }
 
-// Build the production jar with the verified offline voice pack.
-// The export script generates model-pack/, package_voicepack.py builds this ZIP.
-processResources {
-    def pack = providers.gradleProperty('voicePack').orElse('build/voicepacks/dialogs-ru.zip')
-    from(pack) { into 'voicepacks'; rename { 'dialogs-ru.zip' } }
-    doFirst {
-        if (!file(pack.get()).isFile()) throw new GradleException('Build the voice pack using tools/prepare_voicepack.sh first.')
-    }
-}

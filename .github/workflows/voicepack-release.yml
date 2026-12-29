@@ -1,0 +1,51 @@
+name: Publish pinned Russian voice pack
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/voicepack-release.yml'
+permissions:
+  contents: write
+concurrency:
+  group: dialogs-ru-v1-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release does not already exist
+        run: |
+          if gh release view dialogs-ru-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "The immutable pack is already published; refusing overwrite"
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce and test the pinned upstream Russian models
+        run: bash tools/prepare_voicepack.sh
+      - name: Verify the exact tested model assets and release archive
+        run: python tools/verify_release_voicepack.py
+      - name: Publish only the already verified voice package
+        run: |
+          mkdir -p build/release
+          cp build/voicepacks/dialogs-ru-pinned.zip build/release/dialogs-ru.zip
+          cd build/release
+          sha256sum dialogs-ru.zip > SHA256SUMS
+          cd ../..
+          gh release create dialogs-ru-v1 build/release/dialogs-ru.zip build/release/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "Russian voice pack v1 (Dialogs-RU)" \
+            --notes "Offline Russian voices for Unmute. This package contains the converted Dialogs-RU VITS2 model (OpenRAIL), RUAccent (MIT), and the upstream notices. No user audio, game mod or executable runtime is included. The archive is pinned and verified by Unmute."
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: voicepack-candidate
+          path: build/voicepacks/dialogs-ru.zip
+          if-no-files-found: ignore
+          retention-days: 7

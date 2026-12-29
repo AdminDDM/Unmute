@@ -21,7 +21,7 @@
   "unmute.pack.license": "Offline · Dialogs-RU · OpenRAIL",
   "unmute.pack.install": "Install Russian voices",
   "unmute.pack.installing": "Installing voice pack…",
-  "unmute.pack.failed": "Installation failed. Try again.",
+  "unmute.pack.failed": "Download or installation failed. Retry.",
   "unmute.pack.later": "Later",
   "unmute.command.name": "Command",
   "unmute.command.skip": "Skip words",
@@ -43,5 +43,10 @@
   "unmute.emotion.angry": "Angry",
   "unmute.emotion.sad": "Sad",
   "unmute.emotion.tongue_twister": "Tongue twister",
-  "unmute.emotion.poem": "Poem"
+  "unmute.emotion.poem": "Poem",
+  "unmute.pack.size": "Download: up to 365 MiB · then fully offline",
+  "unmute.pack.runtime": "Downloading speech engine: %s%%",
+  "unmute.pack.model": "Downloading Russian voices: %s%%",
+  "unmute.pack.verify": "Verifying and unpacking voices…",
+  "unmute.pack.done": "Installed"
 }

@@ -21,3 +21,8 @@ qa/harness/*.jar
 qa/local-harness/*.jar
 qa/jet/*.class
 qa/jet/io/
+qa/installer/files/
+qa/installer/fresh/
+qa/installer/classes/
+qa/installer/harness/classes/
+qa/installer/*.jar

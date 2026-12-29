@@ -13,11 +13,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Reproduce Russian voice package
-        run: bash tools/prepare_voicepack.sh
       - uses: gradle/actions/setup-gradle@v4
       - name: Build
         run: ./gradlew build --no-daemon

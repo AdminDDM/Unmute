@@ -4,13 +4,17 @@
 
 Unmute turns your outgoing Minecraft chat messages into speech through Simple Voice Chat. Built for players who communicate by typing rather than speaking. The Russian voice pack runs locally with no account, cloud API, or subscription.
 
-**Development target:** Minecraft Java 26.1.2, Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Simple Voice Chat 2.6.28, Java 25. Mod Menu is optional. The first alpha has passed real Linux Minecraft integration tests. See [QA and limitations](qa/README.md).
+**Development target:** Minecraft Java 26.1.2, Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Simple Voice Chat 2.6.28, Java 25. Mod Menu is optional. The alpha has passed real Linux Minecraft integration tests. See [QA and limitations](qa/README.md).
 
 ## Installation
 
 1. Install Fabric for Minecraft 26.1.2 and Fabric API.
 2. Put the matching Unmute JAR in the client’s `mods` folder, alongside Simple Voice Chat if you want multiplayer speech (and optionally Mod Menu).
-3. Launch Minecraft, install the Russian voice pack when prompted, finish normal Simple Voice Chat setup, and mute your microphone in its settings.
+3. Launch Minecraft, install Russian voices when prompted, finish normal Simple Voice Chat setup, and mute your microphone in its settings.
+
+The tiny base JAR contains no model or inference library. The explicit one-time install downloads the pinned ONNX Runtime 1.20.0 (88.7 MiB) from Maven Central and the Russian voice pack (275.6 MiB). The screen reports progress and verifies size and SHA-256 before use. Installed files stay in the individual game instance; no chat text or recordings are sent to the download hosts. Once installed, subsequent launches and voice synthesis do not require the Internet.
+
+**Development status:** the downloadable voice pack bytes are ready; the production public voice-pack hosting URL is not yet live. The endpoint must be activated and checked before a public release. For private testing, put the verified archive at `unmute/voicepacks/dialogs-ru-v1.zip` in the game instance and let the normal in-game installer verify and unpack it. The runtime can be prepositioned at `unmute/voicepacks/runtime/onnxruntime-1.20.0.jar` if needed. SHA-256 values are pinned in `ModelPack.java`.
 
 ## Behavior
 
@@ -18,11 +22,11 @@ Unmute turns your outgoing Minecraft chat messages into speech through Simple Vo
 - No command is spoken by default. Allow-list individual commands and configure how many words after the command to skip. For example, `msg` with `1` skips the recipient name. Beware: allowed commands are spoken to everyone in your current voice channel, not only the command's recipient. Authentication commands are excluded.
 - Unmute is client-only. Other players do not need Unmute, only the compatible voice chat. In singleplayer or on a server without a connected voice chat, "Hear yourself" enables local playback; otherwise no speech is generated.
 - Choose from Masha, Sveta and Dima with 13 expressive styles. Adjust speed, volume, synthesis variation, queue size, automatic Russian stress and numeric normalization. Two optional, unbound key mappings toggle Unmute and open its settings. Mod Menu opens the same settings.
-- First launch installs the packaged Russian model once. The initial QA build bundles the offline model so no separate network download is needed. The installed model is verified and stored in the game directory; audio is held temporarily in memory. A future separately downloadable voice pack can use the same validated format.
+- First launch offers the Russian voice pack. You can postpone installation, and install later in settings. The model and runtime download on the installer thread, not the game thread. Existing model installations from alpha.1 are reused without downloading the model again; only the runtime is needed.
 
 ## Build and test
 
-Requires Java 25 and Gradle 9.8.2 (Fabric Loom 1.19.7). Prepare the local model pack on a Linux build host with `tools/prepare_voicepack.sh` (Python is for building the pack only, never for end users), then run `./gradlew build`. The cloud QA also uses a direct non-remapped Java 25 compilation because Loom's build-time Unix socket probe is not available in its sandbox; Minecraft 26.1.2 already uses official class names. See `tools/compile-local.sh` and `tools/package_local.py`.
+Requires Java 25 and Gradle 9.8.2 (Fabric Loom 1.19.7). Run `./gradlew build` to build the compact base JAR; no voice pack is required to compile. Use `tools/prepare_voicepack.sh` only when producing a new voice pack on a Linux build host. Python is never needed by end users. The cloud QA also uses a direct non-remapped Java 25 compilation because Loom's build-time Unix socket probe is not available in its sandbox; Minecraft 26.1.2 already uses official class names. See `tools/compile-local.sh` and `tools/package_local.py`.
 
 The upstream checkpoint is pinned. The export replaces complex iSTFT with an equivalent real-valued overlap-add operator and verifies all voices/styles, numerical parity, and dynamic text lengths. Local synthesis uses ONNX Runtime with two intra-op threads outside the game thread. No generated speech is written to disk by the mod. ONNX telemetry is disabled. Normal Minecraft chat length is supported; exceptionally long command text is capped at 256 Unicode characters to bound the work.
 

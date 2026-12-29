@@ -21,7 +21,7 @@
   "unmute.pack.license": "Офлайн · Dialogs-RU · OpenRAIL",
   "unmute.pack.install": "Установить русские голоса",
   "unmute.pack.installing": "Установка пакета голосов…",
-  "unmute.pack.failed": "Ошибка установки. Попробуйте снова.",
+  "unmute.pack.failed": "Не удалось загрузить пакет. Повторите.",
   "unmute.pack.later": "Позже",
   "unmute.command.name": "Команда",
   "unmute.command.skip": "Пропустить слов",
@@ -43,5 +43,10 @@
   "unmute.emotion.angry": "Злость",
   "unmute.emotion.sad": "Грусть",
   "unmute.emotion.tongue_twister": "Скороговорка",
-  "unmute.emotion.poem": "Стихи"
+  "unmute.emotion.poem": "Стихи",
+  "unmute.pack.size": "Загрузка: до 365 МиБ · затем офлайн",
+  "unmute.pack.runtime": "Загрузка движка речи: %s%%",
+  "unmute.pack.model": "Загрузка русских голосов: %s%%",
+  "unmute.pack.verify": "Проверка и распаковка голосов…",
+  "unmute.pack.done": "Установлено"
 }

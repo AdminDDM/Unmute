@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
-final class Settings {
+public final class Settings {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     boolean enabled = true, monitor = false, autoStress = true, normalize = true, setupDone = false;
     int speaker = 0, emotion = 0, queueLimit = 3;
@@ -34,6 +34,6 @@ final class Settings {
         while(skip-->0 && !remaining.isEmpty()){String[] split=remaining.split("\\s+",2); remaining=split.length<2?"":split[1].strip();}
         return remaining;
     }
-    record Voice(int speaker,int emotion,float speed,float volume,float variation,boolean normalize,boolean autoStress){}
+    public record Voice(int speaker,int emotion,float speed,float volume,float variation,boolean normalize,boolean autoStress){}
     synchronized Voice voice(){return new Voice(speaker,emotion,speed,volume,variation,normalize,autoStress);}
 }

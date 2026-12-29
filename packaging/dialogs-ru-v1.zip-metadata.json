@@ -1,0 +1,327 @@
+[
+  {
+    "name": "accent/accents.idx",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      50
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/accents.tsv",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      50
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/dictionary/omographs.json.gz",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      2
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/dictionary/yo_homographs.json.gz",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      10
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/dictionary/yo_words.json.gz",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      6
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_accent/config.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      18
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_accent/model.onnx",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      14
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_accent/vocab.txt",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      20
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_omograph/tiny/added_tokens.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      34
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_omograph/tiny/config.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      28
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_omograph/tiny/model.onnx",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      24
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_omograph/tiny/tokenizer.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      26
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_omograph/tiny/vocab.txt",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      11,
+      32
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_stress_usage_predictor/config.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      56
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_stress_usage_predictor/model.onnx",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      54
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_stress_usage_predictor/tokenizer.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      56
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_yo_homograph_resolver/config.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      48
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_yo_homograph_resolver/model.onnx",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      44
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "accent/nn/nn_yo_homograph_resolver/tokenizer.json",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      46
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "dialogs-ru.onnx",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      10,
+      22
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "licenses/Dialogs-model-card.md",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      42
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "licenses/Dialogues-OpenRAIL.md",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      28
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "licenses/RUAccent-MIT.txt",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      12,
+      40
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "symbols.txt",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      10,
+      28
+    ],
+    "external_attr": 2175008768,
+    "create_system": 3
+  },
+  {
+    "name": "sha256.txt",
+    "date_time": [
+      2026,
+      12,
+      29,
+      14,
+      17,
+      54
+    ],
+    "external_attr": 25165824,
+    "create_system": 3
+  }
+]

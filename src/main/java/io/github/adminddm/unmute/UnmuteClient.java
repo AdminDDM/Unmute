@@ -35,7 +35,7 @@ public final class UnmuteClient implements ClientModInitializer {
   KeyMapping menu=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.settings",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
   // Fabric's ordinary key mapping dispatch. No speech generation or audio polling occurs on game ticks.
   ClientTickEvents.END_CLIENT_TICK.register(client->{while(toggle.consumeClick()){settings.enabled=!settings.enabled;controller.clear();save();}while(menu.consumeClick()){client.setScreen(new UnmuteScreen(client.screen));}});
-  ScreenEvents.AFTER_INIT.register((client,screen,w,h)->{if(screen instanceof TitleScreen&&!settings.setupDone&&!setupShown){setupShown=true;client.execute(()->{if(client.screen==screen)client.setScreen(new PackScreen(screen));});}});
+  ScreenEvents.AFTER_INIT.register((client,screen,w,h)->{if(screen instanceof TitleScreen&&(!settings.setupDone||(PACK.modelReady()&&!PACK.ready()))&&!setupShown){setupShown=true;client.execute(()->{if(client.screen==screen)client.setScreen(new PackScreen(screen));});}});
  }
  static void save(){settings.save(FILE);}
  public static boolean voicePackReady(){return PACK.ready();}
