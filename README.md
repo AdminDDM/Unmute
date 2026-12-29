@@ -4,7 +4,7 @@
 
 Unmute turns your outgoing Minecraft chat messages into speech through Simple Voice Chat. Built for players who communicate by typing rather than speaking. The Russian voice pack runs locally with no account, cloud API, or subscription.
 
-**Development target:** Minecraft Java 26.1.2, Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Simple Voice Chat 2.6.28, Java 25. Mod Menu is optional. The alpha has passed real Linux Minecraft integration tests. See [QA and limitations](qa/README.md).
+**Development target:** Minecraft Java 26.1.2, Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Simple Voice Chat 2.6.28, Java 25. Mod Menu is optional. The alpha has passed real Linux Minecraft integration tests. See [QA and limitations](qa/INSTALLER.md).
 
 ## Installation
 
@@ -14,7 +14,7 @@ Unmute turns your outgoing Minecraft chat messages into speech through Simple Vo
 
 The tiny base JAR contains no model or inference library. The explicit one-time install downloads the pinned ONNX Runtime 1.20.0 (88.7 MiB) from Maven Central and the Russian voice pack (275.6 MiB). The screen reports progress and verifies size and SHA-256 before use. Installed files stay in the individual game instance; no chat text or recordings are sent to the download hosts. Once installed, subsequent launches and voice synthesis do not require the Internet.
 
-**Development status:** the downloadable voice pack bytes are ready; the production public voice-pack hosting URL is not yet live. The endpoint must be activated and checked before a public release. For private testing, put the verified archive at `unmute/voicepacks/dialogs-ru-v1.zip` in the game instance and let the normal in-game installer verify and unpack it. The runtime can be prepositioned at `unmute/voicepacks/runtime/onnxruntime-1.20.0.jar` if needed. SHA-256 values are pinned in `ModelPack.java`.
+The voice pack is published as the [Dialogs-RU v1 GitHub release](https://github.com/AdminDDM/Unmute/releases/tag/dialogs-ru-v1). For manual offline installation, put the verified archive at `unmute/voicepacks/dialogs-ru-v1.zip` in the game instance and let the normal in-game installer verify and unpack it. The runtime can be prepositioned at `unmute/voicepacks/runtime/onnxruntime-1.20.0.jar` if needed. SHA-256 values are pinned in `ModelPack.java`.
 
 ## Behavior
 

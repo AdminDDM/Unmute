@@ -58,3 +58,15 @@ PASS: real proximity audio (both receiving clients), unmuted silence, default co
 first send to first decoded PCM (log-second precision): 2 s
 canceled moderation packets: 93
 [14:52:26] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=494 backend=OpenAL
+Offline singleplayer, final URL-adjusted JAR:
+[14:54:13] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_JOINED
+[14:54:14] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_FINAL_GUI_READY
+[14:54:19] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_MONITOR_OFF
+[14:54:23] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_MONITOR_ON
+[14:54:25] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_PCM_PLAYING fps=19
+[14:54:36] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_PASS frames=175 backend=OpenAL
+Public package downloaded without account; compared byte for byte with pinned tested archive.
+GitHub Actions 52524782428 published dialogs-ru.zip (289035079 bytes), SHA-256 c4c6c0f4bc080e37a69b1a4a51881dc6dcb1b4d9d6212a084bdb8f2c048fe8d2.
+[14:57:41] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_INSTALL_SCREEN_WITHOUT_ORT
+[14:58:00] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_INSTALL_COMPLETE
+[14:58:03] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_INSTALL_PREVIEW_PASS frames=61 backend=OpenAL engineLoader=io.github.adminddm.unmute.EngineLoader$EngineClassLoader

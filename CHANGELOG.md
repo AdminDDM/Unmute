@@ -6,7 +6,7 @@
 - One-time in-game download of the independently pinned model and ONNX Runtime, with progress and SHA-256 verification.
 - No separate installation of Python, no cloud speech or chat uploads.
 - Reuse previously installed voice models; voice generation works offline after setup.
-- Public pack hosting is pending activation; local HTTP fixture verifies the same installer and exact bytes.
+- The pinned Russian voice package is available from the public GitHub release; a clean in-game installation verifies the package before use.
 
 ## 0.1.0-alpha.1 (tested alpha)
 
