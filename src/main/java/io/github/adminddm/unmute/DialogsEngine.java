@@ -54,7 +54,7 @@ public final class DialogsEngine implements SpeechEngine {
   try{
    in.put("tokens",OnnxTensor.createTensor(env,TextPreparation.tokenize(text)));
    in.put("length",OnnxTensor.createTensor(env,new long[]{TextPreparation.actualLength(text)}));
-   in.put("speaker",OnnxTensor.createTensor(env,new long[]{v.speaker()}));in.put("emotion",OnnxTensor.createTensor(env,new long[]{v.emotion()}));
+   in.put("speaker",OnnxTensor.createTensor(env,new long[]{0}));in.put("emotion",OnnxTensor.createTensor(env,new long[]{0}));
    in.put("noise",OnnxTensor.createTensor(env,new float[]{noise}));in.put("speed",OnnxTensor.createTensor(env,new float[]{durationScale/v.speed()}));
    try(OrtSession.Result result=voice.run(in)){
     float[] wave=((float[][][])result.get(0).getValue())[0][0];

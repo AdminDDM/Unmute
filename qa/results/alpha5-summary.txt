@@ -1,0 +1,10 @@
+[16:22:19] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_SINGLE_VOICE_PACK Русский голос
+[16:22:19] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_METADATA_PASS
+[16:22:21] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_SINGLE_VOICE_SETTINGS 5 sliders 7 buttons
+[16:22:31] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PREVIEW_PLAYED 198 frames, OpenAL
+PASS: real proximity audio (both receiving clients), unmuted silence, default command silence, isolated group, voice disabled silence, server cancellation, allow-listed command, interrupted long speech; no group audio to outsider.
+first send to first decoded PCM (log-second precision): 3 s
+canceled moderation packets: 176
+[16:22:25] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=923 backend=OpenAL
+bcdf40556549046435a61198fcd6f186a4f609838e273f96721870e8d2c5d886  build/libs/unmute-0.1.0-alpha.5-mc26.1.2.jar
+alpha5qa 50 unrestricted 35 restricted 46

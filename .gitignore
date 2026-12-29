@@ -36,3 +36,6 @@ inputs/
 
 qa/alpha4-harness/classes/
 qa/alpha4-*.png
+
+qa/alpha5-harness/classes/
+qa/alpha5-*.png
