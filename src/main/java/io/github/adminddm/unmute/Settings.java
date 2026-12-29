@@ -26,7 +26,7 @@ public final class Settings {
     }
     private record VoiceProfile(float speed,float volume,float variation,float pitch,boolean autoStress,boolean normalize){}
     private static String voiceKey(int id){return id==2?"dima":"masha";}
-    private static VoiceProfile defaults(int id){return id==2?new VoiceProfile(1f,.9f,.667f,0f,true,true):new VoiceProfile(.8f,.9f,.30f,2f,true,true);}
+    private static VoiceProfile defaults(int id){return id==2?new VoiceProfile(.82f,.9f,.20f,-1f,false,true):new VoiceProfile(.8f,.9f,.30f,2f,true,true);}
     private VoiceProfile currentProfile(){return new VoiceProfile(speed,volume,variation,pitch,autoStress,normalize);}
     private void applyProfile(VoiceProfile p){speed=p.speed();volume=p.volume();variation=p.variation();pitch=p.pitch();autoStress=p.autoStress();normalize=p.normalize();validate();}
     private synchronized void restoreOrMigrate(){

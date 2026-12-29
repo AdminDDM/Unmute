@@ -34,7 +34,7 @@ public final class Alpha4Harness implements ClientModInitializer {
  c.setScreen((Screen)ctor.newInstance(c.screen));
  verify((float)field(settings.getClass(),settings,"speed")==.8f&&(float)field(settings.getClass(),settings,"pitch")==2f&&(float)field(settings.getClass(),settings,"variation")==.3f,"wrong Masha defaults");
  setFloat(settings,"speed",.85f);setFloat(settings,"pitch",3f);voiceButton(c.screen).onPress(null);
- verify((int)field(settings.getClass(),settings,"speaker")==2,"did not switch to Dima");verify((float)field(settings.getClass(),settings,"pitch")==0,"Dima inherited Masha pitch");setFloat(settings,"speed",1.15f);setFloat(settings,"pitch",-1f);voiceButton(c.screen).onPress(null);
+ verify((int)field(settings.getClass(),settings,"speaker")==2,"did not switch to Dima");verify((float)field(settings.getClass(),settings,"pitch")==-1f,"wrong Dima default pitch");setFloat(settings,"speed",1.15f);setFloat(settings,"pitch",-1f);voiceButton(c.screen).onPress(null);
  verify((float)field(settings.getClass(),settings,"speed")==.85f&&(float)field(settings.getClass(),settings,"pitch")==3f,"Masha selection lost");
  voiceButton(c.screen).onPress(null);verify((float)field(settings.getClass(),settings,"speed")==1.15f&&(float)field(settings.getClass(),settings,"pitch")==-1f,"Dima selection lost");
  System.out.println("UNMUTE_QA_PROFILES_PASS");voiceButton(c.screen).onPress(null);setFloat(settings,"speed",.8f);setFloat(settings,"pitch",2f);c.screen.onClose();

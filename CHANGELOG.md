@@ -3,7 +3,7 @@
 ## 0.1.0-alpha.4
 
 - Fixed the language pack label and the Minecraft keybinding category translation; Mod Menu lists rolano and the GitHub project links.
-- Store independent voice profiles for Masha and Dima; migrate the previously active voice’s settings without resetting them. Masha defaults to speed 0.80, pitch +2 semitones, variation 0.30, volume 0.90.
+- Store independent voice profiles for Masha and Dima; migrate the previously active voice’s settings without resetting them. Masha defaults to speed 0.80, pitch +2 semitones, variation 0.30, volume 0.90; Dima defaults to speed 0.82, pitch −1 semitone, variation 0.20, volume 0.90, automatic stress off.
 - Reworked short-phrase context and included the final punctuation/pause instead of truncating the last consonant; added separation between consecutive tiny syllables.
 - Added raised-cosine audio boundary fades and a 250 ms trailing guard.
 - Existing voice pack stays compatible. Some words and unusual syllables can still be imperfect because of the underlying model.

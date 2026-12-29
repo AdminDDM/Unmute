@@ -1,17 +1,18 @@
-[15:58:41] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_METADATA_PASS rolano GitHub
-[15:58:41] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PACK_TWO_VOICES Russian voices · Masha, Dima
-[15:58:41] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_CATEGORY_PASS Unmute
-[15:58:43] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_BINDS_SCREEN
-[15:58:45] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PROFILES_PASS
-[15:58:52] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PREVIEW_PLAYED 185 frames, OpenAL
+[16:00:43] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_METADATA_PASS rolano GitHub
+[16:00:43] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PACK_TWO_VOICES Russian voices · Masha, Dima
+[16:00:43] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_CATEGORY_PASS Unmute
+[16:00:45] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_BINDS_SCREEN
+[16:00:47] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PROFILES_PASS
+[16:00:54] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PREVIEW_PLAYED 185 frames, OpenAL
 PASS: real proximity audio (both receiving clients), unmuted silence, default command silence, isolated group, voice disabled silence, server cancellation, allow-listed command, interrupted long speech; no group audio to outsider.
 first send to first decoded PCM (log-second precision): 3 s
 canceled moderation packets: 186
 [15:58:45] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=949 backend=OpenAL
-d8cc378667a1682aede852d7a8ece7d6a2c98806e22d152a11e5a31638769f20  build/libs/unmute-0.1.0-alpha.4-mc26.1.2.jar
+f42696d0833a6f5bedb13be194d605bda1df11ba1b86074dfadb025535c212d2  build/libs/unmute-0.1.0-alpha.4-mc26.1.2.jar
 receiver decoded-entity-1.pcm 5.02 привет ты где сейчас я ли портала да
 receiver decoded-entity-2.pcm 1.16 нет
 receiver decoded-entity-3.pcm 1.84 как дела
 outsider decoded-entity-1.pcm 5.02 привет ты где сейчас я ли портала да
 outsider decoded-entity-2.pcm 1.16 нет
 outsider decoded-entity-3.pcm 1.84 как дела
+Dima user default 50 unrestricted 27 restricted 40
