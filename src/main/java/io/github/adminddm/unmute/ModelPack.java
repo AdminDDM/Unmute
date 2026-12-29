@@ -20,6 +20,7 @@ final class ModelPack {
     private static final String VOSK_VERSION="vosk-model-tts-ru-0.9-multi";
     private static final String MAT_VERSION="mat-tts-v3-v1";
     private static final String VOSK_URL="https://alphacephei.com/vosk/models/vosk-model-tts-ru-0.9-multi.zip";
+    private static final String VOSK_MIRROR="https://github.com/AdminDDM/Unmute/releases/download/vosk-tts-ru-0.9-v1/vosk-model-tts-ru-0.9-multi.zip";
     private static final long VOSK_BYTES=782787154L;
     private static final String VOSK_HASH="0aa332451ce46bfdbd620e74765fc16a4087988067c299969121ed0f8ed5bdf2";
     // Pinned upstream Vosk archive contents. No mutable external checksums are trusted.
@@ -37,7 +38,7 @@ final class ModelPack {
     ModelPack(Path root){this(root,VoiceModel.DIALOGS);}
     ModelPack(Path root,VoiceModel model){
       this(root,model,model==VoiceModel.DIALOGS?source("unmute.qa.modelUrl",PUBLIC_MODEL):
-        model==VoiceModel.VOSK?source("unmute.qa.voskUrl",VOSK_URL):matAsset(model),
+        model==VoiceModel.VOSK?source("unmute.qa.voskUrl",VOSK_MIRROR):matAsset(model),
         source("unmute.qa.runtimeUrl",MAVEN_RUNTIME));
     }
     private static URI matAsset(VoiceModel m){return source("unmute.qa.matUrl","https://github.com/AdminDDM/Unmute/releases/download/"+MAT_VERSION+"/mat-"+m.platform()+".zip");}
@@ -48,7 +49,7 @@ final class ModelPack {
     }
     private static VerifiedDownload.Asset modelAsset(VoiceModel m,URI uri){
         if(m==VoiceModel.DIALOGS)return new VerifiedDownload.Asset(uri,MODEL_BYTES,MODEL_HASH);
-        if(m==VoiceModel.VOSK)return new VerifiedDownload.Asset(uri,VOSK_BYTES,VOSK_HASH);
+        if(m==VoiceModel.VOSK)return new VerifiedDownload.Asset(uri,VOSK_BYTES,VOSK_HASH,uri.equals(URI.create(VOSK_MIRROR))?List.of(URI.create(VOSK_URL)):List.of());
         Properties pins=matPins();
         String key=m.platform();String sha=pins.getProperty(key+".sha256","");
         try{long n=Long.parseLong(pins.getProperty(key+".bytes","0"));if(n>0&&sha.matches("[a-f0-9]{64}"))return new VerifiedDownload.Asset(uri,n,sha);}catch(NumberFormatException ignored){}

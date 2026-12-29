@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.8
+
+- Prefer a verified GitHub Releases mirror for Vosk TTS, with the original Alpha Cephei archive as fallback. The model contents are unchanged.
+- Keep partial downloads across connection errors and game restarts. Resume via HTTP Range where supported; verify size and pinned SHA-256 before installation.
+
 ## 0.1.0-alpha.7
 
 - Add optional Vosk TTS 0.9 (fast) and Mat-TTS v3 (higher quality, slower) Russian voice models alongside Dialogs-RU.
