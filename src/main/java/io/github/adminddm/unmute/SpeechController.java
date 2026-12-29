@@ -25,11 +25,15 @@ final class SpeechController implements AutoCloseable {
    if(engine==null)engine=EngineLoader.open(pack);short[] pcm=engine.synthesize(j.text(),j.voice());if(pcm.length==0||!queue.valid(j)||(!j.preview()&&!eligible()))continue;
    previewPlaying=j.preview();if(!queue.play(j,pcm)){previewPlaying=false;continue;}boolean network=route.connected()&&!j.preview();
    if(network){long deadline=System.nanoTime()+((pcm.length/48000L)+5)*1_000_000_000L;while(queue.playing()&&queue.valid(j)&&eligible()&&System.nanoTime()<deadline)LockSupport.parkNanos(20_000_000L);if(!eligible()||queue.playing())clear();}
-   else{long next=System.nanoTime();while(queue.valid(j)&&queue.playing()&&(j.preview()||eligible())){short[] frame=queue.frame();if(frame!=null)local().offer(frame);next+=20_000_000L;LockSupport.parkNanos(Math.max(0,next-System.nanoTime()));}}
+   else{CompletableFuture<Boolean> playback=local().play(pcm);
+    while(!playback.isDone()&&queue.valid(j)&&(j.preview()||eligible())&&!Thread.currentThread().isInterrupted())LockSupport.parkNanos(10_000_000L);
+    if(!queue.valid(j)||(!j.preview()&&!eligible()))local().clear();
+    queue.finish(j);
+   }
    previewPlaying=false;
   }}catch(Exception|LinkageError e){UnmuteClient.LOG.warn("Unmute failed to synthesize speech",e);clear();}finally{previewPlaying=false;scheduled.set(false);if(queue.hasPending())schedule();}}
- short[] networkFrame(){if(previewPlaying||!eligible()||!route.connected())return null;short[] frame=queue.frame();if(frame!=null&&settings.get().monitor)local().offer(frame);return frame;}
+ synchronized short[] networkFrame(){if(previewPlaying||!eligible()||!route.connected())return null;VoiceQueue.Packet packet=queue.packet();if(packet==null)return null;if(packet.startPcm()!=null&&settings.get().monitor)local().play(packet.startPcm());return packet.frame();}
  synchronized LocalMonitor local(){if(monitor==null)monitor=new LocalMonitor();return monitor;}
- void clear(){queue.clear();LocalMonitor m=monitor;if(m!=null)m.clear();}
+ synchronized void clear(){queue.clear();LocalMonitor m=monitor;if(m!=null)m.clear();}
  public void close(){clear();work.shutdownNow();LocalMonitor m=monitor;if(m!=null)m.close();}
 }

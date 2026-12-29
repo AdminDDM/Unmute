@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.3
+
+- Improved one- and two-word pronunciation by preserving the target token interval using the pinned model’s duration alignment.
+- Added 300 ms leading and 180 ms trailing silence and a higher-quality band-limited sample-rate conversion.
+- Local monitor now plays complete utterances from a single prefilled buffer, independent of outgoing network frame timing.
+- Reduced the selectable voices to Masha and Dima; old Sveta selections migrate to Masha. Replaced emotion selection with a pitch slider (−6 to +6 semitones); neutral style is used for speech. Pitch preserves the chosen speaking speed and affects other voice-chat clients too.
+- Existing Dialogs-RU v1 installation is reused; no new model download is needed.
+
 ## 0.1.0-alpha.2 (downloadable packages)
 
 - Base JAR now contains only mod code and small UI resources.

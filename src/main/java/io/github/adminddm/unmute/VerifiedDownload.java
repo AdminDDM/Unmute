@@ -32,7 +32,7 @@ final class VerifiedDownload {
                 connection.setConnectTimeout(20000);
                 connection.setReadTimeout(30000);
                 connection.setInstanceFollowRedirects(false);
-                connection.setRequestProperty("User-Agent","Unmute/0.1.0-alpha.2");
+                connection.setRequestProperty("User-Agent","Unmute/0.1.0-alpha.3");
                 try{
                     int status=connection.getResponseCode();
                     if(status==301||status==302||status==303||status==307||status==308){

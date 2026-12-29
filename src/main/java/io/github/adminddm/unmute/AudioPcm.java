@@ -1,4 +1,48 @@
 package io.github.adminddm.unmute;
+
+/** 22.05 kHz model audio -> SVC 48 kHz mono PCM, with utterance-boundary silence. */
 final class AudioPcm {
- static short[] resample(float[] a,float volume){if(a.length==0)return new short[0];float peak=1e-8f;for(float x:a)if(Float.isFinite(x))peak=Math.max(peak,Math.abs(x));int n=(int)Math.round(a.length*48000.0/22050);short[] b=new short[n];float gain=.95f*volume*32767/peak;for(int i=0;i<n;i++){double pos=i*22050.0/48000;int j=Math.min(a.length-1,(int)pos);float x=Float.isFinite(a[j])?a[j]:0,y=Float.isFinite(a[Math.min(j+1,a.length-1)])?a[Math.min(j+1,a.length-1)]:0;b[i]=(short)Math.clamp(Math.round((x+(y-x)*(pos-j))*gain),-32768,32767);}return b;}
+ static final int LEAD=14400,TAIL=8640; // 300 ms startup + 180 ms draining at 48 kHz
+ private static final int RADIUS=12,PHASES=320,TAPS=24;
+ private static final double[][] FILTER=kernel();
+ private static double[][] kernel(){
+  double[][] result=new double[PHASES][TAPS];
+  for(int phase=0;phase<PHASES;phase++){
+   double sum=0;
+   for(int tap=0;tap<TAPS;tap++){
+    double d=phase/(double)PHASES-(tap-RADIUS+1),ad=Math.abs(d);
+    if(ad>=RADIUS)continue;
+    double sinc=ad<1e-9?1:Math.sin(Math.PI*d)/(Math.PI*d);
+    double w=sinc*(.5+.5*Math.cos(Math.PI*d/RADIUS));result[phase][tap]=w;sum+=w;
+   }
+   for(int tap=0;tap<TAPS;tap++)result[phase][tap]/=sum;
+  }
+  return result;
+ }
+ static short[] resample(float[] a,float volume){
+  if(a.length==0)return new short[0];
+  float peak=0;for(float x:a)if(Float.isFinite(x))peak=Math.max(peak,Math.abs(x));
+  if(peak<1e-5f)return new short[0];
+  int n=(int)Math.round(a.length*48000.0/22050);
+  short[] b=new short[LEAD+n+TAIL];
+  // Bound normalization to avoid turning the low-amplitude synthesis floor into audible noise.
+  double gain=Math.min(3.0,.90/peak)*volume*32767;
+  // Windowed-sinc interpolation retains consonant detail better than linear interpolation.
+  // Rational 22.05 kHz -> 48 kHz, 320 phases, 24 taps; endpoints are zero extended.
+  for(int i=0;i<n;i++){
+   long numerator=i*147L;
+   int center=(int)(numerator/PHASES),phase=(int)(numerator%PHASES);
+   double sum=0;
+   double[] weights=FILTER[phase];
+   for(int tap=0;tap<TAPS;tap++){
+    int k=center-RADIUS+1+tap;
+    if(k>=0&&k<a.length&&Float.isFinite(a[k]))sum+=a[k]*weights[tap];
+   }
+   // Gentle boundary fades (up to 4 ms), not long enough to remove a phoneme.
+   double fade=Math.min(1,Math.min((i+1)/192.0,(n-i)/192.0));
+   long sample=Math.round(sum*gain*fade);
+   b[LEAD+i]=(short)Math.clamp(sample,-32768,32767);
+  }
+  return b;
+ }
 }

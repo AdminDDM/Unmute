@@ -26,3 +26,10 @@ qa/installer/fresh/
 qa/installer/classes/
 qa/installer/harness/classes/
 qa/installer/*.jar
+qa/short/*.wav
+qa/short/*.jsonl
+qa/short/*.json
+qa/short/classes/
+qa/short/base-classes/
+qa/alpha3-network.jar
+inputs/

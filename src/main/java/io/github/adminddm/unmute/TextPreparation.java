@@ -19,6 +19,15 @@ final class TextPreparation {
         s=b.toString().replaceAll("\\s+"," ").strip();
         return s.codePoints().anyMatch(Character::isLetter)?s:"";
     }
+    /** A standalone monosyllable is stressed even when a context classifier treats it as a particle. */
+    static String stressStandalone(String text){
+        if(!text.matches("[а-яё]+[.!?]*")||text.contains("+"))return text;
+        int vowel=-1;
+        for(int i=0;i<text.length();i++)if("аеёиоуыэюя".indexOf(text.charAt(i))>=0){
+            if(vowel>=0)return text;vowel=i;
+        }
+        return vowel<0?text:text.substring(0,vowel)+"+"+text.substring(vowel);
+    }
     static String digits(String n){StringJoiner a=new StringJoiner(" "); for(char c:n.toCharArray()) if(c>='0'&&c<='9')a.add(SMALL[c-'0']);return a.toString();}
     static String number(String str){try {if(str.length()>12||str.startsWith("0")&&str.length()>1)return digits(str); long n=Long.parseLong(str);if(n==0)return SMALL[0]; String[][] names={{"","",""},{"тысяча","тысячи","тысяч"},{"миллион","миллиона","миллионов"},{"миллиард","миллиарда","миллиардов"}}; LinkedList<String> chunks=new LinkedList<>();int i=0;while(n>0){int part=(int)(n%1000);if(part!=0){String val=triplet(part,i==1);if(i>0)val+=" "+names[i][form(part)];chunks.addFirst(val);}n/=1000;i++;}return String.join(" ",chunks);}catch(Exception e){return digits(str);}}
     static int form(int n){return n%100>=11&&n%100<=14?2:n%10==1?0:n%10>=2&&n%10<=4?1:2;}

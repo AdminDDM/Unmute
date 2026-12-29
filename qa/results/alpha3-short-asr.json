@@ -1,0 +1,514 @@
+[
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "ма",
+    "recognized": "дома",
+    "restricted": "дома",
+    "duration": 0.2786458333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "ми",
+    "recognized": "ли",
+    "restricted": "ми",
+    "duration": 0.22058333333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "ня",
+    "recognized": "ай",
+    "restricted": "",
+    "duration": 0.197375
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "не",
+    "recognized": "коля",
+    "restricted": "",
+    "duration": 0.2786458333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "а",
+    "recognized": "",
+    "restricted": "",
+    "duration": 0.092875
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "о",
+    "recognized": "",
+    "restricted": "",
+    "duration": 0.08127083333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "да",
+    "recognized": "когда",
+    "restricted": "да",
+    "duration": 0.2554166666666667
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "нет",
+    "recognized": "для",
+    "restricted": "",
+    "duration": 0.34829166666666667
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "привет",
+    "recognized": "ты привет",
+    "restricted": "да привет",
+    "duration": 0.476
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "пока",
+    "recognized": "а пока",
+    "restricted": "пока",
+    "duration": 0.4295625
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "ладно",
+    "recognized": "ладно",
+    "restricted": "ладно",
+    "duration": 0.4179583333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "как дела",
+    "recognized": "как дела",
+    "restricted": "как дела",
+    "duration": 0.6269375
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "не знаю",
+    "recognized": "не знаю",
+    "restricted": "не знаю",
+    "duration": 0.476
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "я дома",
+    "recognized": "пять дома",
+    "restricted": "я дома",
+    "duration": 0.5340625
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "иди сюда",
+    "recognized": "иди сюда",
+    "restricted": "иди сюда",
+    "duration": 0.6617708333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 0,
+    "word": "доброе утро",
+    "recognized": "в доброе утро",
+    "restricted": "доброе утро",
+    "duration": 0.8591458333333334
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "ма",
+    "recognized": "мама",
+    "restricted": "мама",
+    "duration": 0.29025
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "ми",
+    "recognized": "ты",
+    "restricted": "",
+    "duration": 0.20897916666666666
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "ня",
+    "recognized": "",
+    "restricted": "",
+    "duration": 0.17414583333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "не",
+    "recognized": "а я",
+    "restricted": "а я",
+    "duration": 0.2786458333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "а",
+    "recognized": "а",
+    "restricted": "а",
+    "duration": 0.11610416666666666
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "о",
+    "recognized": "",
+    "restricted": "",
+    "duration": 0.08127083333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "да",
+    "recognized": "когда",
+    "restricted": "да",
+    "duration": 0.2554166666666667
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "нет",
+    "recognized": "а я",
+    "restricted": "ня",
+    "duration": 0.31347916666666664
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "привет",
+    "recognized": "привет",
+    "restricted": "а привет",
+    "duration": 0.4295625
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "пока",
+    "recognized": "а пока",
+    "restricted": "а пока",
+    "duration": 0.4179583333333333
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "ладно",
+    "recognized": "ладно",
+    "restricted": "ладно",
+    "duration": 0.45279166666666665
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "как дела",
+    "recognized": "как дела",
+    "restricted": "как дела",
+    "duration": 0.6501666666666667
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "не знаю",
+    "recognized": "не зна",
+    "restricted": "не знаю",
+    "duration": 0.49922916666666667
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "я дома",
+    "recognized": "я дома",
+    "restricted": "я дома",
+    "duration": 0.5572708333333334
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "иди сюда",
+    "recognized": "иди сюда",
+    "restricted": "иди сюда",
+    "duration": 0.6849791666666667
+  },
+  {
+    "version": "baseline",
+    "voice": 2,
+    "word": "доброе утро",
+    "recognized": "по доброе утро",
+    "restricted": "да доброе утро",
+    "duration": 0.8475208333333333
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "ма",
+    "recognized": "ма",
+    "restricted": "ма",
+    "duration": 0.7470208333333334
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "ми",
+    "recognized": "мир",
+    "restricted": "ми",
+    "duration": 0.7238125
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "ня",
+    "recognized": "не",
+    "restricted": "не",
+    "duration": 0.7818541666666666
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "не",
+    "recognized": "не",
+    "restricted": "не",
+    "duration": 0.7470208333333334
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "а",
+    "recognized": "а",
+    "restricted": "а",
+    "duration": 0.7005833333333333
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "о",
+    "recognized": "о",
+    "restricted": "о",
+    "duration": 0.7005833333333333
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "да",
+    "recognized": "да",
+    "restricted": "да",
+    "duration": 0.8282916666666666
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "нет",
+    "recognized": "нет",
+    "restricted": "нет",
+    "duration": 0.8282916666666666
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "привет",
+    "recognized": "привет",
+    "restricted": "привет",
+    "duration": 0.9792291666666667
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "пока",
+    "recognized": "пока",
+    "restricted": "пока",
+    "duration": 0.9095625
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "ладно",
+    "recognized": "ладно",
+    "restricted": "ладно",
+    "duration": 0.9327916666666667
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "как дела",
+    "recognized": "как дела",
+    "restricted": "как дела",
+    "duration": 1.1882083333333333
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "не знаю",
+    "recognized": "не знаю",
+    "restricted": "не знаю",
+    "duration": 1.1069375
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "я дома",
+    "recognized": "я дома",
+    "restricted": "я дома",
+    "duration": 1.0256666666666667
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "иди сюда",
+    "recognized": "иди сюда",
+    "restricted": "иди сюда",
+    "duration": 1.1417708333333334
+  },
+  {
+    "version": "java",
+    "voice": 0,
+    "word": "доброе утро",
+    "recognized": "доброе утро",
+    "restricted": "доброе утро",
+    "duration": 1.35075
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "ма",
+    "recognized": "ма",
+    "restricted": "ма",
+    "duration": 0.77025
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "ми",
+    "recognized": "мы",
+    "restricted": "ми",
+    "duration": 0.7238125
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "ня",
+    "recognized": "не",
+    "restricted": "не",
+    "duration": 0.7934791666666666
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "не",
+    "recognized": "не",
+    "restricted": "не",
+    "duration": 0.77025
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "а",
+    "recognized": "на",
+    "restricted": "ма",
+    "duration": 0.7470208333333334
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "о",
+    "recognized": "о",
+    "restricted": "о",
+    "duration": 0.7238125
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "да",
+    "recognized": "да",
+    "restricted": "да",
+    "duration": 0.8399166666666666
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "нет",
+    "recognized": "нет",
+    "restricted": "нет",
+    "duration": 0.8050833333333334
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "привет",
+    "recognized": "привет",
+    "restricted": "привет",
+    "duration": 0.956
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "пока",
+    "recognized": "пока",
+    "restricted": "пока",
+    "duration": 0.9443958333333333
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "ладно",
+    "recognized": "ладно",
+    "restricted": "ладно",
+    "duration": 0.9443958333333333
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "как дела",
+    "recognized": "как дела",
+    "restricted": "как дела",
+    "duration": 1.1766041666666667
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "не знаю",
+    "recognized": "не знаю",
+    "restricted": "не знаю",
+    "duration": 1.1301666666666668
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "я дома",
+    "recognized": "я дома",
+    "restricted": "я дома",
+    "duration": 1.0605
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "иди сюда",
+    "recognized": "иди сюда",
+    "restricted": "иди сюда",
+    "duration": 1.1766041666666667
+  },
+  {
+    "version": "java",
+    "voice": 2,
+    "word": "доброе утро",
+    "recognized": "доброе утро",
+    "restricted": "доброе утро",
+    "duration": 1.3159166666666666
+  }
+]

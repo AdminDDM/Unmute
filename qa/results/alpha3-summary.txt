@@ -1,0 +1,39 @@
+pitch -6.0 st expected 127.28 actual 127.46 Hz, samples 22050, correlation 1.000
+pitch -3.0 st expected 151.36 actual 151.03 Hz, samples 22050, correlation 1.000
+pitch +3.0 st expected 214.06 actual 214.08 Hz, samples 22050, correlation 1.000
+pitch +6.0 st expected 254.56 actual 253.45 Hz, samples 22050, correlation 1.000
+PASS: semitone shift, neutral identity and invariant duration
+PASS: six real voice/pitch combinations, same duration, migrated old emotion setting
+PASS: 32 nonempty utterances, exact 300 ms lead and 180 ms tail
+baseline syllables 12 unrestricted exact 1 restricted exact 2
+baseline words 20 unrestricted exact 9 restricted exact 14
+baseline all 32 unrestricted exact 10 restricted exact 16
+java syllables 12 unrestricted exact 7 restricted exact 9
+java words 20 unrestricted exact 20 restricted exact 20
+java all 32 unrestricted exact 27 restricted exact 29
+PASS: 48 additional utterances, nonempty guarded audio
+requested 0 8 3 7
+requested 2 8 4 7
+PASS: real proximity audio (both receiving clients), unmuted silence, default command silence, isolated group, voice disabled silence, server cancellation, allow-listed command, interrupted long speech; no group audio to outsider.
+first send to first decoded PCM (log-second precision): 3 s
+canceled moderation packets: 118
+[15:28:59] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_NETWORK_MONITOR frames=659 backend=OpenAL
+[15:27:50] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_SHORT0_SENT
+[15:27:55] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_SHORT1_SENT
+[15:27:59] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_SHORT2_SENT
+receiver decoded-entity-1.pcm 3.28 привет а ты где сейчас я возле портала
+receiver decoded-entity-2.pcm 0.84 да
+receiver decoded-entity-3.pcm 0.84 нет
+receiver decoded-entity-4.pcm 1.18 как дела
+outsider decoded-entity-1.pcm 3.28 привет а ты где сейчас я возле портала
+outsider decoded-entity-2.pcm 0.84 да
+outsider decoded-entity-3.pcm 0.84 нет
+outsider decoded-entity-4.pcm 1.18 как дела
+[15:29:21] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_JOINED
+[15:29:22] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_TWO_VOICE_CYCLE_PASS
+[15:29:22] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_PITCH_GUI_READY
+[15:29:22] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_FINAL_GUI_READY
+[15:29:27] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_MONITOR_OFF
+[15:29:31] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_MONITOR_ON
+[15:29:33] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_PCM_PLAYING fps=19
+[15:29:44] [Render thread/INFO]: [STDOUT]: UNMUTE_QA_LOCAL_PASS frames=199 backend=OpenAL

@@ -27,7 +27,7 @@ final class EngineLoader {
     private static final class EngineClassLoader extends URLClassLoader {
         EngineClassLoader(URL runtime) {super(new URL[]{runtime},EngineLoader.class.getClassLoader());}
         private boolean ours(String name) {
-            for(String type:new String[]{"DialogsEngine","RussianAccent","AudioPcm","TextPreparation"})
+            for(String type:new String[]{"DialogsEngine","RussianAccent","AudioPcm","TextPreparation","PitchShift","AlignmentModel"})
                 if(name.equals(PKG+type)||name.startsWith(PKG+type+"$"))return true;
             return false;
         }
