@@ -9,6 +9,10 @@ import java.util.Locale;
 final class UnmuteScreen extends Screen {
  private final Screen parent;private final Settings s=UnmuteClient.settings;
  UnmuteScreen(Screen parent){super(Component.literal("Unmute"));this.parent=parent;}
+ static String languageTag(VoiceModel model,ModelPack pack){
+  if(model.custom())return pack instanceof CustomModelPack cp?cp.info.language().split("-",2)[0].toUpperCase(Locale.ROOT):"?";
+  return model.english()?"EN":"RU";
+ }
  private Component c(String key,Object...args){return Component.translatable("unmute."+key,args);}
  private void rebuild(){clearWidgets();init();}
  private int rowHeight(){return height<210?17:20;}
@@ -17,7 +21,7 @@ final class UnmuteScreen extends Screen {
  private void slider(int x,int y,int w,String label,double lo,double hi,double val,DoubleConsumer consumer){addRenderableWidget(new AbstractSliderButton(x,y,w,rowHeight(),Component.empty(),(val-lo)/(hi-lo)){
   {updateMessage();} protected void updateMessage(){setMessage(c(label,String.format(Locale.ROOT,label.equals("queue")?"%.0f":label.equals("pitch")?"%+.1f":"%.2f",label.equals("pitch")?Math.round((lo+value*(hi-lo))*2)/2.0:lo+value*(hi-lo))));}protected void applyValue(){consumer.accept(lo+value*(hi-lo));UnmuteClient.save();}});}
  @Override protected void init(){int w=Math.min(152,(width-24)/2),left=width/2-w-3,right=width/2+3,y=24,step=rowHeight()+2;
-  addRenderableWidget(new ModelButton(left,y,2*w+6,rowHeight(),c("model.current",UnmuteClient.modelLabel(s.model())),b->minecraft.setScreen(new LanguageSelectScreen(this))));y+=step;
+  addRenderableWidget(new ModelButton(left,y,2*w+6,rowHeight(),c("model.current",UnmuteClient.modelLabel(s.model()).copy().append(" ("+languageTag(s.model(),UnmuteClient.selectedPack())+")")),b->minecraft.setScreen(new LanguageSelectScreen(this))));y+=step;
   btn(left,y,w,bool("enabled",s.enabled),()->{s.enabled=!s.enabled;UnmuteClient.controller.clear();UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});
   btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=step;
   slider(left,y,w,"pitch",-6,6,s.pitch,v->s.pitch=(float)(Math.round(v*2)/2.0));slider(right,y,w,"speed",.5,2,s.speed,v->s.speed=(float)v);y+=step;
