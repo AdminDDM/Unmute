@@ -9,7 +9,7 @@ import java.nio.file.*;
 import java.util.*;
 
 public final class Settings {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Gson GSON = new GsonBuilder().registerTypeAdapter(VoiceModel.class,VoiceModel.SERIALIZER).registerTypeAdapter(VoiceModel.class,VoiceModel.DESERIALIZER).setPrettyPrinting().create();
     transient boolean retiredSelection;
     boolean enabled = true, monitor = true, autoStress = true, normalize = true, preload = false, setupDone = false;
     int queueLimit = 3;
@@ -29,10 +29,9 @@ public final class Settings {
         speed=profile.speed();volume=profile.volume();variation=profile.variation();normalize=profile.normalize();autoStress=profile.autoStress();pitch=profile.pitch();validate();
     }
     private static ModelProfile defaults(VoiceModel model){
-        return switch(model){
-            case DIALOGS->new ModelProfile(.8f,.9f,.3f,true,true,2f);
-            case VOSK->new ModelProfile(1.15f,.60f,.20f,true,true,.5f);
-        };
+        if(model==VoiceModel.DIALOGS)return new ModelProfile(.8f,.9f,.3f,true,true,2f);
+        if(model==VoiceModel.VOSK)return new ModelProfile(1.15f,.60f,.20f,true,true,.5f);
+        return new ModelProfile(1f,.75f,.5f,true,false,0f);
     }
     static Settings load(Path file) {
         try {

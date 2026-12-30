@@ -13,6 +13,7 @@ final class EngineLoader {
     static synchronized SpeechEngine open(ModelPack pack) throws Exception {
         if (!pack.ready()) throw new IOException("Voice pack is not installed");
         pack.verifyModel();
+        if(pack instanceof CustomModelPack cp)return new NativeVoiceEngine(cp);
         if (loader==null) {
             pack.verifyRuntime();
             loader=new EngineClassLoader(pack.runtime().toUri().toURL());

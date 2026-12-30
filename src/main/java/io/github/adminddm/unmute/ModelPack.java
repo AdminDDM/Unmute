@@ -8,7 +8,7 @@ import java.util.function.BiConsumer;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.*;
 
-final class ModelPack {
+class ModelPack {
     static final String VERSION="dialogs-ru-v1";
     static final long MODEL_BYTES=289035079L,RUNTIME_BYTES=92987839L;
     static final String MODEL_HASH="c4c6c0f4bc080e37a69b1a4a51881dc6dcb1b4d9d6212a084bdb8f2c048fe8d2";
@@ -67,10 +67,14 @@ final class ModelPack {
     }
     private ModelPack(Path root,VoiceModel kind,URI uri,URI runtimeUri){
         this.model=kind;
-        version=switch(kind){case DIALOGS->VERSION;case VOSK->VOSK_VERSION;};
+        version=kind==VoiceModel.DIALOGS?VERSION:VOSK_VERSION;
         directory=root.resolve(version);runtime=root.resolve("runtime/onnxruntime-1.20.0.jar");
         modelAsset=modelAsset(kind,uri);
         runtimeAsset=new VerifiedDownload.Asset(runtimeUri,RUNTIME_BYTES,RUNTIME_HASH);
+    }
+    ModelPack(Path directory,VoiceModel custom,Path runtime){
+        this.directory=directory;this.model=custom;this.runtime=runtime;
+        version=directory.getFileName().toString();modelAsset=null;runtimeAsset=null;
     }
     Path directory(){return directory;}
     boolean removing(){return removing.get();}
@@ -100,10 +104,9 @@ final class ModelPack {
     Path runtime(){return runtime;}
     boolean modelReady(){
         if(!Files.isRegularFile(directory.resolve(".installed")))return false;
-        return switch(model){
-          case DIALOGS->Files.isRegularFile(directory.resolve("dialogs-ru.onnx"))&&Files.isRegularFile(directory.resolve("sha256.txt"));
-          case VOSK->Files.isRegularFile(directory.resolve("model.onnx"))&&Files.isRegularFile(directory.resolve("bert/model.onnx"));
-        };
+        return model==VoiceModel.DIALOGS
+            ?Files.isRegularFile(directory.resolve("dialogs-ru.onnx"))&&Files.isRegularFile(directory.resolve("sha256.txt"))
+            :Files.isRegularFile(directory.resolve("model.onnx"))&&Files.isRegularFile(directory.resolve("bert/model.onnx"));
     }
     boolean ready(){
         try{return model.supported()&&!removing()&&!invalid&&modelReady()&&(Files.isRegularFile(runtime)&&Files.size(runtime)==RUNTIME_BYTES);}

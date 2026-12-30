@@ -18,17 +18,17 @@ final class DeletePackScreen extends Screen {
         delete.active=cancel.active=!busy;
     }
     private void start(){
-        if(busy)return;busy=true;failed=false;delete.active=cancel.active=false;
+        if(busy)return;if(model.custom()&&UnmuteClient.settings.model()==model)UnmuteClient.chooseModel(VoiceModel.DIALOGS);busy=true;failed=false;delete.active=cancel.active=false;
         UnmuteClient.controller.removePack(model).whenComplete((ok,error)->minecraft.execute(()->{
             busy=false;
-            if(error==null&&Boolean.TRUE.equals(ok)){if(minecraft.screen==this)minecraft.setScreen(parent);}
+            if(error==null&&Boolean.TRUE.equals(ok)){if(model.custom()&&UnmuteClient.settings.model()==model)UnmuteClient.chooseModel(VoiceModel.DIALOGS);UnmuteClient.settings.modelProfiles.remove(model);UnmuteClient.save();if(minecraft.screen==this)minecraft.setScreen(parent);}
             else {failed=true;UnmuteClient.LOG.warn("Could not fully delete voice pack {}",model,error);if(minecraft.screen==this)delete.active=cancel.active=true;}
         }));
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
         super.extractRenderState(g,mx,my,delta);int y=height/2;
         g.centeredText(font,title,width/2,y-58,0xffffffff);
-        g.centeredText(font,Component.translatable("unmute.delete.description",Component.translatable("unmute."+model.labelKey())),width/2,y-42,0xffdddddd);
+        g.centeredText(font,Component.translatable("unmute.delete.description",UnmuteClient.modelLabel(model)),width/2,y-42,0xffdddddd);
         g.centeredText(font,Component.translatable("unmute.delete.warning"),width/2,y-27,0xffaaaaaa);
         if(busy)g.centeredText(font,Component.translatable("unmute.delete.running"),width/2,y-7,0xffffffff);
         else if(failed)g.centeredText(font,Component.translatable("unmute.delete.failed"),width/2,y-7,0xffff8080);

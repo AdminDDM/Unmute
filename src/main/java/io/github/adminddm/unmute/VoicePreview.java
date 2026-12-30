@@ -13,6 +13,7 @@ final class VoicePreview {
     private static SimpleSoundInstance playing;
     private VoicePreview(){}
     static void play(Minecraft client,VoiceModel model){
+        if(model.custom())return;
         play(client.getSoundManager(),model);
     }
     static void play(SoundManager sounds,VoiceModel model){

@@ -31,6 +31,7 @@ public final class UnmuteClient implements ClientModInitializer {
  private static boolean setupShown;
  @Override public void onInitializeClient(){
   settings=Settings.load(FILE);
+  if(!PACKS.contains(settings.model())){settings.selectModel(VoiceModel.DIALOGS);settings.setupDone=PACK.ready();save();}
   if(settings.retiredSelection){
    if(!selectedPack().ready()&&PACK.ready())settings.selectModel(VoiceModel.DIALOGS);
    if(!selectedPack().ready())settings.setupDone=false;
@@ -42,7 +43,7 @@ public final class UnmuteClient implements ClientModInitializer {
    Minecraft mc=Minecraft.getInstance();
    VoiceModel model=controller.loadingModel();
    if(model==null||mc.player==null)return;
-   graphics.centeredText(mc.font,Component.translatable("unmute.hud.loading",Component.translatable("unmute."+model.labelKey())),graphics.guiWidth()/2,Math.max(4,graphics.guiHeight()-82),0xffffffff);
+   graphics.centeredText(mc.font,Component.translatable("unmute.hud.loading",modelLabel(model)),graphics.guiWidth()/2,Math.max(4,graphics.guiHeight()-82),0xffffffff);
   });
   ClientSendMessageEvents.CHAT.register(text->controller.submit(text,false));
   ClientSendMessageEvents.COMMAND.register(command->controller.submit(settings.commandText(command),false));
@@ -62,8 +63,9 @@ public final class UnmuteClient implements ClientModInitializer {
   // Wait for the initial resource reload; in a custom/missing-resource setup Minecraft may
   // not yet have added mod translations to its active language. Refresh them once, not every tick.
   if(!Language.getInstance().has("unmute.language.choose"))client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
-  if(client.screen instanceof TitleScreen screen)client.setScreen(!settings.setupDone?new LanguageSelectScreen(screen):new PackScreen(screen,settings.model()));
+  if(client.screen instanceof TitleScreen screen)client.setScreen(!settings.setupDone?new LanguageSelectScreen(screen):settings.model().custom()?new LanguageSelectScreen(screen):new PackScreen(screen,settings.model()));
  }
+ static Component modelLabel(VoiceModel model){return model.custom()?Component.literal(model.title):Component.translatable("unmute."+model.labelKey());}
  static void save(){settings.save(FILE);}
  public static boolean voicePackReady(){return selectedPack().ready();}
 }

@@ -33,7 +33,7 @@ final class SpeechController implements AutoCloseable {
  void selectModel(){clear();try{work.execute(()->{if(activeEngine!=settings.get().model())releaseEngine();});}catch(RejectedExecutionException ignored){}prewarm();}
 
  void worldActive(boolean active){worldActive=active;if(active)prewarm();else{clear();if(settings.get().preload)try{work.execute(()->{if(!worldActive)releaseEngine();});}catch(RejectedExecutionException ignored){}}}
- private boolean canPreload(VoiceModel model){Settings s=settings.get();return worldActive&&s.enabled&&s.preload&&model==s.model()&&packs.apply(model).ready();}
+ private boolean canPreload(VoiceModel model){Settings s=settings.get();return worldActive&&s.enabled&&s.preload&&!model.custom()&&model==s.model()&&packs.apply(model).ready();}
  void prewarm(){
   VoiceModel model=settings.get().model();if(!canPreload(model)||warmedEngine==model||!preloading.compareAndSet(false,true))return;
   try{work.execute(()->{
@@ -48,7 +48,7 @@ final class SpeechController implements AutoCloseable {
 
  CompletableFuture<Boolean> removePack(VoiceModel model){
   ModelPack pack=packs.apply(model);CompletableFuture<Boolean> result=new CompletableFuture<>();
-  if(registry==null||!pack.beginRemove()){result.complete(false);return result;}
+  if(registry==null||!registry.contains(model)||!pack.beginRemove()){result.complete(false);return result;}
   // Mark the pack unavailable before clearing queues, so no new synthesis can start from it.
   if(settings.get().model()==model||activeEngine==model)clear();
   
@@ -63,10 +63,10 @@ final class SpeechController implements AutoCloseable {
  }
  void setRoute(Route r){route=r;clear();}
  boolean eligible(){Settings s=settings.get();Route r=route;return s.enabled&&(!r.connected()?s.monitor:!r.disabled()&&r.muted());}
- void submit(String raw,boolean preview){Settings s=settings.get();VoiceModel model=s.model();ModelPack pack=packs.apply(model);if(raw.isBlank()||!pack.ready()||(!preview&&!eligible()))return;if(raw.codePointCount(0,raw.length())>256)raw=raw.substring(0,raw.offsetByCodePoints(0,256));queue.add(raw,s.voice(),model,s.queueLimit,preview);schedule();}
+ void submit(String raw,boolean preview){Settings s=settings.get();VoiceModel model=s.model();ModelPack pack=packs.apply(model);if(raw.isBlank()||pack.model()!=model||!pack.ready()||(!preview&&!eligible()))return;if(raw.codePointCount(0,raw.length())>256)raw=raw.substring(0,raw.offsetByCodePoints(0,256));queue.add(raw,s.voice(),model,s.queueLimit,preview);schedule();}
  void schedule(){if(scheduled.compareAndSet(false,true))try{work.execute(this::drain);}catch(RejectedExecutionException closed){scheduled.set(false);}}
  private void drain(){try{VoiceQueue.Job j;while((j=queue.next())!=null){if(!queue.valid(j)||j.model()!=settings.get().model()||(!j.preview()&&!eligible()))continue;
-   ModelPack pack=packs.apply(j.model());if(!pack.ready())continue;
+   ModelPack pack=packs.apply(j.model());if(pack.model()!=j.model()||!pack.ready())continue;
    if(activeEngine!=j.model())releaseEngine();
    initializeEngine(pack,false);
    short[] pcm=engine.synthesize(j.text(),j.voice());warmedEngine=j.model();if(pcm.length==0||!queue.valid(j)||(!j.preview()&&!eligible()))continue;

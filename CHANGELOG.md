@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.13
+
+- Add local Piper and sherpa-onnx Kokoro model import in the existing language selector, grouped by language.
+- Download verified optional native engines on demand, validate imports through actual speech synthesis, preserve independent voice settings and remove unused engines on deletion.
+- Keep Fast and Balanced models and their prerecorded previews.
+- Replace the mod icon with the supplied new icon.
+
 ## 0.1.0-alpha.12
 
 - Preview both Russian voice choices directly in the model chooser without installing any model. The same prerecorded examples are accessible from settings; examples use local Minecraft UI audio, not the microphone or speech engine.
