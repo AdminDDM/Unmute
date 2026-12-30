@@ -25,11 +25,11 @@ English built-in voices:
 |---|---|
 | Fast Female (Piper LJSpeech) | ~64 MB voice + optional shared Piper runtime |
 | Fast Male (Piper Joe) | ~63 MB voice + optional shared Piper runtime |
-| Balanced Female 1 / Female 2 / George / Michael | One shared ~440 MB Chatterbox package, including runtime; all four voices available after installation |
+| Balanced Female 1 / Female 2 / Male 1 / Male 2 | One shared ~440 MB Chatterbox package, including runtime; all four voices available after installation |
 
 All six previews play immediately without a model installed. English Balanced uses
 the pinned Chatterbox Nano ONNX community conversion and precomputed licensed VCTK
-speaker conditioning; the native speech encoder is not downloaded. It runs locally
+speaker conditioning; the native speech encoder is not downloaded. A dedicated persistent Java worker isolates ONNX Runtime 1.27 from the Russian models and communicates only through local standard I/O pipes. It runs locally
 on supported Windows x64, Linux x64/arm64 and macOS arm64, without Python or an
 account. Balanced enables preloading when selected; latency varies with CPU,
 message length and pending speech. On the reference Linux CPU, the warmed

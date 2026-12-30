@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.14.1
+
+- Fix a Windows native ONNX Runtime version mismatch by running English Balanced in a persistent independent Java worker. No new model download is needed.
+- Keep the loading HUD on the newest model when switching rapidly.
+- Place English before Russian and Custom Models; use Male 1 / Male 2 labels and clarify the mod description.
+
 ## 0.1.0-alpha.14
 
 - Add English built-in voices: independently downloadable Fast Female (Piper LJSpeech) and Fast Male (Piper Joe), plus one shared quantized Chatterbox Balanced package with two female and two male voices.

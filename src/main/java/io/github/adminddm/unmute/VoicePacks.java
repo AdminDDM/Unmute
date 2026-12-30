@@ -37,7 +37,7 @@ final class VoicePacks {
    try{
     removed.removeFiles();
     if(removed instanceof EnglishModelPack english){
-      if(m.chatterbox()){EngineLoader.releaseChatterboxRuntime();Files.deleteIfExists(english.runtime());Files.deleteIfExists(english.runtime().resolveSibling(english.runtime().getFileName()+".part"));}
+      if(m.chatterbox()){Files.deleteIfExists(english.runtime());Files.deleteIfExists(english.runtime().resolveSibling(english.runtime().getFileName()+".part"));}
       else if(packs.values().stream().noneMatch(p->p!=removed&&p.model().piper()&&p.hasData())&&custom().stream().noneMatch(p->p.info.format()==CustomFormat.PIPER))ModelPack.deleteTree(english.nativeRuntime.path());
       return;
     }

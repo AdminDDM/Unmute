@@ -8,7 +8,7 @@ import java.nio.file.Path;
  * Only our small engine implementation and the pinned ORT library use this loader.
  */
 final class EngineLoader {
-    private static EngineClassLoader loader,chatterboxLoader;
+    private static EngineClassLoader loader;
     private static final String PKG="io.github.adminddm.unmute.";
     static synchronized SpeechEngine open(ModelPack pack) throws Exception {
         if (!pack.ready()) throw new IOException("Voice pack is not installed");
@@ -17,9 +17,7 @@ final class EngineLoader {
         if(pack instanceof EnglishModelPack english){
             if(pack.model().piper())return new NativeVoiceEngine(english);
             pack.verifyRuntime();
-            if(chatterboxLoader==null)chatterboxLoader=new EngineClassLoader(pack.runtime().toUri().toURL());
-            try{return (SpeechEngine)chatterboxLoader.loadClass(PKG+"ChatterboxEngine").getConstructor(Path.class,String.class).newInstance(pack.directory(),pack.model().conditioning());}
-            catch(ReflectiveOperationException e){throw new IOException("Could not initialize Chatterbox",e);}
+            return new ChatterboxProcessEngine(english);
         }
         if (loader==null) {
             pack.verifyRuntime();
@@ -34,11 +32,10 @@ final class EngineLoader {
     }
     /** Releases archive handles only when the last ONNX voice is removed; native sessions are closed by the caller. */
     static synchronized void releaseRuntime() throws IOException {if(loader!=null){loader.close();loader=null;}}
-    static synchronized void releaseChatterboxRuntime() throws IOException {if(chatterboxLoader!=null){chatterboxLoader.close();chatterboxLoader=null;}}
     private static final class EngineClassLoader extends URLClassLoader {
         EngineClassLoader(URL runtime) {super(new URL[]{runtime},EngineLoader.class.getClassLoader());}
         private boolean ours(String name) {
-            for(String type:new String[]{"DialogsEngine","VoskEngine","RussianAccent","AudioPcm","TextPreparation","PitchShift","AlignmentModel","ChatterboxEngine","Gpt2Tokenizer"})
+            for(String type:new String[]{"DialogsEngine","VoskEngine","RussianAccent","AudioPcm","TextPreparation","PitchShift","AlignmentModel"})
                 if(name.equals(PKG+type)||name.startsWith(PKG+type+"$"))return true;
             return false;
         }

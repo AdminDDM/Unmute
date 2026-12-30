@@ -16,3 +16,23 @@
 - User-chosen voices: #1 LJSpeech, #2 Joe, #16 George (p315), #17 Michael (p360), #19 (p229) and #22 (p236). English preview text: "Hello, dear player! Thank you for downloading this mod."
 
 - HUD switch regression: 12 assertions, repeated 20 times with delayed mock engine loads. Latest requested model is shown immediately; rapid switches skip stale queued loads, and leaving the world hides the notice. Native synthesis and GUI rendering remain separate tests.
+
+
+## 0.1.0-alpha.14.1 Windows compatibility hotfix
+
+The user's Windows client log reported an ONNX Runtime Java/native API mismatch
+while initializing Chatterbox; the older and newer native DLLs shared a game
+process. English Balanced now runs in a persistent separate local JVM, launched
+with the Minecraft Java executable and the verified ORT 1.27 jar. The old Russian
+runtime remains in the game JVM. Communication is a bounded binary stdin/stdout
+protocol; timeout, error and shutdown release the child process.
+
+WorkerIsolationCheck passed all four chosen English voices from the actual
+packaged JAR while ORT 1.20.0 was already active in the parent JVM: 12 utterances,
+four worker exits, no orphan worker. Warm synthesis 1.521–2.451 seconds on this
+Linux test CPU. The Windows-specific fix still requires the user's in-game test.
+English appears first, followed by Russian and Custom Models; Male 1/2 preserve
+stable original voice IDs. The description now states that Simple Voice Chat is
+the transport.
+
+WorkerRouteCheck: warmed first audible SVC frame 2.515 s, 339 frames (200 voiced frames), cancellation and worker shutdown passed. The full Minecraft Windows audio path remains to verify.

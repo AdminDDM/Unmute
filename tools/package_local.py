@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-import pathlib,zipfile
+import pathlib,zipfile,json
 root=pathlib.Path('.')
-out=root/'build/libs/unmute-0.1.0-alpha.14-mc26.1.2.jar'
+version=json.loads((root/'src/main/resources/fabric.mod.json').read_text())['version']
+out=root/f'build/libs/unmute-{version}-mc26.1.2.jar'
 out.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  dirs={str(parent)+'/' for folder in ('build/classes','src/main/resources') for p in (root/folder).rglob('*') if p.is_file() for parent in p.relative_to(root/folder).parents if str(parent)!='.'}
