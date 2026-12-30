@@ -21,16 +21,20 @@ final class UnmuteScreen extends Screen {
   btn(left,y,w,bool("enabled",s.enabled),()->{s.enabled=!s.enabled;UnmuteClient.controller.clear();UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});
   btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=step;
   slider(left,y,w,"pitch",-6,6,s.pitch,v->s.pitch=(float)(Math.round(v*2)/2.0));slider(right,y,w,"speed",.5,2,s.speed,v->s.speed=(float)v);y+=step;
-  boolean custom=s.model().custom(),piper=custom&&UnmuteClient.selectedPack() instanceof CustomModelPack p&&p.info.format()==CustomFormat.PIPER;
+  boolean custom=s.model().custom(), piper=s.model().piper()||custom&&UnmuteClient.selectedPack() instanceof CustomModelPack p&&p.info.format()==CustomFormat.PIPER;
+  boolean nativeModel=custom||s.model().piper();
   slider(left,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);
-  if(!custom||piper)slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);
+  if(!nativeModel||piper)slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);
   else slider(right,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));
   y+=step;
-  if(!custom){
+  if(!nativeModel){
    slider(left,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));
    btn(right,y,w,bool("preload",s.preload),()->{s.preload=!s.preload;UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});y+=step;
-   btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});
-   btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});
+   if(s.model().english())btn(left,y,2*w+6,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});
+   else {
+    btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});
+    btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});
+   }
   }else if(piper){
    slider(left,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));
    btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});

@@ -32,7 +32,7 @@ final class PitchShift {
   }
   return b;
  }
- private static float[] stretch(float[] a,int target,double factor){
+ static float[] stretch(float[] a,int target,double factor){
   float[] out=new float[target];
   int window=Math.min(882,Math.min(a.length,target));
   if(window<32){System.arraycopy(a,0,out,0,Math.min(a.length,target));return out;}

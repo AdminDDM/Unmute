@@ -2,6 +2,10 @@
 
 ## 0.1.0-alpha.14
 
+- Add English built-in voices: independently downloadable Fast Female (Piper LJSpeech) and Fast Male (Piper Joe), plus one shared quantized Chatterbox Balanced package with two female and two male voices.
+- Include all six English prerecorded local UI previews, using the translated Russian sample. Paginate longer model lists and clearly indicate shared Balanced deletion.
+- Run all English synthesis offline after installation. Preload Balanced by default when selected, and prepare short text chunks ahead of playback to reduce first-audio latency on long messages.
+
 - Tint the primary Model selector using the vanilla button sprites in a muted red palette; keep text, interaction and narration unchanged.
 - Compact the custom Piper and Kokoro settings grids without rows containing empty control slots. Built-in layouts remain unchanged.
 

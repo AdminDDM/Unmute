@@ -19,7 +19,7 @@ public final class VoicePreviewCheck{
   public static void main(String[] args)throws Exception{
     Gson gson=new GsonBuilder().registerTypeAdapter(SoundEventRegistration.class,new SoundEventRegistrationSerializer()).create();
     JsonObject sounds;try(var in=resource("sounds.json")){sounds=JsonParser.parseReader(new InputStreamReader(in)).getAsJsonObject();}
-    check(sounds.size()==2,"only two packaged previews");
+    check(sounds.size()==8,"eight packaged previews");
     for(VoiceModel model:VoiceModel.values()){
       SoundEventRegistration event=gson.fromJson(sounds.get(model.previewPath()),SoundEventRegistration.class);
       check(event.getSounds().size()==1,"one vanilla sound asset for "+model);
@@ -31,7 +31,7 @@ public final class VoicePreviewCheck{
         check(f.getSampleRate()==48000&&f.getChannels()==1,"Minecraft Vorbis decoder accepts 48k mono "+model);
         long[] n={0};float[] max={0};
         while(vorbis.readChunk((float v)->{n[0]++;max[0]=Math.max(max[0],Math.abs(v));})){}
-        check(n[0]>4L*48000&&n[0]<6L*48000&&max[0]>.1f,"real decoded speech-length non-silent audio "+model+" samples="+n[0]);
+        check(n[0]>2L*48000&&n[0]<6L*48000&&max[0]>.1f,"real decoded speech-length non-silent audio "+model+" samples="+n[0]);
       }
     }
     RecordingSounds manager=new RecordingSounds();

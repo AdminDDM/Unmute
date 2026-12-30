@@ -25,7 +25,7 @@ public final class UnmuteClient implements ClientModInitializer {
  static final VoicePacks PACKS=new VoicePacks(FabricLoader.getInstance().getGameDir().resolve("unmute/voicepacks"));
  static final ModelPack PACK=PACKS.get(VoiceModel.DIALOGS); // Compatibility for diagnostics.
  static ModelPack selectedPack(){return PACKS.get(settings.model());}
- static void chooseModel(VoiceModel model){settings.selectModel(model);controller.selectModel();settings.setupDone=true;save();}
+ static void chooseModel(VoiceModel model){if(model.chatterbox()&&!settings.model().chatterbox())settings.preload=true;settings.selectModel(model);controller.selectModel();settings.setupDone=true;save();}
  static volatile Settings settings;
  static volatile SpeechController controller;
  private static boolean setupShown;

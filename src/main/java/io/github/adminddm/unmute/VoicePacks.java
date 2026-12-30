@@ -12,7 +12,7 @@ final class VoicePacks {
  private final Path customRoot,runtimeRoot;
  VoicePacks(Path root){
    customRoot=root.resolve("custom");runtimeRoot=root.resolve("custom-runtime");
-   for(VoiceModel m:VoiceModel.values())packs.put(m,new ModelPack(root,m));
+   for(VoiceModel m:VoiceModel.values())packs.put(m,m.english()?new EnglishModelPack(root,m):new ModelPack(root,m));
    if(Files.isDirectory(customRoot))try(var children=Files.list(customRoot)){
      for(Path folder:children.filter(p->Files.isDirectory(p,LinkOption.NOFOLLOW_LINKS)&&p.getFileName().toString().matches("custom-[a-f0-9]{32}")).toList()){
        try{CustomModelPack pack=new CustomModelPack(folder,runtimeRoot,CustomVoice.read(folder));packs.put(pack.model(),pack);}
@@ -36,8 +36,13 @@ final class VoicePacks {
   for(int attempt=0;attempt<20;attempt++){
    try{
     removed.removeFiles();
+    if(removed instanceof EnglishModelPack english){
+      if(m.chatterbox()){EngineLoader.releaseChatterboxRuntime();Files.deleteIfExists(english.runtime());Files.deleteIfExists(english.runtime().resolveSibling(english.runtime().getFileName()+".part"));}
+      else if(packs.values().stream().noneMatch(p->p!=removed&&p.model().piper()&&p.hasData())&&custom().stream().noneMatch(p->p.info.format()==CustomFormat.PIPER))ModelPack.deleteTree(english.nativeRuntime.path());
+      return;
+    }
     if(m.custom()){
-      if(removed instanceof CustomModelPack cp&&custom().stream().noneMatch(p->p!=cp&&p.info.format()==cp.info.format()))
+      if(removed instanceof CustomModelPack cp&&custom().stream().noneMatch(p->p!=cp&&p.info.format()==cp.info.format())&&(cp.info.format()!=CustomFormat.PIPER||packs.values().stream().noneMatch(p->p.model().piper()&&p.hasData())))
         ModelPack.deleteTree(cp.nativeRuntime.path());
       packs.remove(m,removed);
       return;

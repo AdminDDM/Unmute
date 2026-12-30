@@ -3,7 +3,7 @@
   "id": "unmute",
   "version": "0.1.0-alpha.14",
   "name": "Unmute",
-  "description": "Speak through text with offline Russian and custom voice models and Simple Voice Chat.",
+  "description": "Speak through text with offline Russian, English and custom voice models and Simple Voice Chat.",
   "authors": [
     "rolano"
   ],

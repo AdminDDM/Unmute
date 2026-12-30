@@ -11,3 +11,24 @@ See Vosk-TTS-Apache-2.0.txt.
 
 Only these small Ogg Vorbis recordings, not model weights or inference runtime,
 are included with the mod. They are local UI previews and do not send voice chat.
+
+English previews
+Text: Hello, dear player! Thank you for downloading this mod.
+Piper (2023.11.14-2) voices from rhasspy/piper-voices version v1.0.0:
+en_US-ljspeech-medium (public-domain LJSpeech dataset), en_US-joe-medium
+(CC0 Nabu Casa data; model cards included).
+https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0
+
+Chatterbox Nano original weights: Resemble AI (MIT); independently converted
+ONNX graphs: https://huggingface.co/owensong/chatterbox-nano-ONNX
+Revision: 4a66d7dab72a9e98f24b515d49a1d7a81632df2e.
+Voice conditioning and original synthesized previews derived from VCTK Corpus
+(Christophe Veaux, Junichi Yamagishi, Kirsten MacDonald; University of Edinburgh).
+https://datashare.ed.ac.uk/handle/10283/3443
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+References: p229_023_enhanced.wav, p236_023_enhanced.wav,
+p315_023_enhanced.wav (George), p360_023_enhanced.wav (Michael), sourced from
+https://huggingface.co/kyutai/tts-voices/tree/main/vctk ; enhanced versions
+cleaned by Kyutai using ai-coustics. Derived conditioning tensors and synthetic
+speech are modified materials; no endorsement by the speakers implied.
+English audio is generated offline and volume-normalized, not a human recording.

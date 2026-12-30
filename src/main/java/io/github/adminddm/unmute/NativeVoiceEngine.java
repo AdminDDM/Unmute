@@ -9,27 +9,31 @@ import javax.sound.sampled.*;
 
 /** Native inference in a child process: model errors do not terminate Minecraft's JVM. */
 final class NativeVoiceEngine implements SpeechEngine {
- private final CustomModelPack pack;
+ private final ModelPack pack; private final CustomRuntime runtime; private final CustomFormat format; private final int speaker;
  private volatile Process process;
  NativeVoiceEngine(CustomModelPack pack)throws IOException {
-   this.pack=pack;pack.verifyModel();
-   if(!pack.nativeRuntime.ready())throw new IOException("Custom engine is not installed");
+   this(pack,pack.nativeRuntime,pack.info.format(),pack.info.speaker());
+ }
+ NativeVoiceEngine(EnglishModelPack pack)throws IOException {this(pack,pack.nativeRuntime,CustomFormat.PIPER,0);}
+ private NativeVoiceEngine(ModelPack pack,CustomRuntime runtime,CustomFormat format,int speaker)throws IOException {
+   this.pack=pack;this.runtime=runtime;this.format=format;this.speaker=speaker;pack.verifyModel();
+   if(!runtime.ready())throw new IOException("Custom engine is not installed");
  }
  @Override public short[] synthesize(String raw,Settings.Voice voice)throws Exception{
    String text=raw.replaceAll("[\\p{Cntrl}]+"," ").strip();
    if(text.isEmpty())return new short[0];
    if(text.codePointCount(0,text.length())>256)text=text.substring(0,text.offsetByCodePoints(0,256));
-   Path dir=pack.directory().toAbsolutePath(),exe=pack.nativeRuntime.executable().toAbsolutePath();
+   Path dir=pack.directory().toAbsolutePath(),exe=runtime.executable().toAbsolutePath();
    Path out=Files.createTempFile("unmute-tts-",".wav");
    try{
      List<String> args=new ArrayList<>(List.of(exe.toString()));
-     if(pack.info.format()==CustomFormat.PIPER){
+     if(format==CustomFormat.PIPER){
        args.addAll(List.of("--model",dir.resolve("model.onnx").toString(),"--config",dir.resolve("model.onnx.json").toString(),
-          "--output_file",out.toString(),"--speaker",Integer.toString(pack.info.speaker()),"--length_scale",Float.toString(1f/voice.speed()),
+          "--output_file",out.toString(),"--speaker",Integer.toString(speaker),"--length_scale",Float.toString(1f/voice.speed()),
           "--noise_scale",Float.toString(voice.variation()),"--espeak_data",exe.getParent().resolve("espeak-ng-data").toString(),"--tashkeel_model",exe.getParent().resolve("libtashkeel_model.ort").toString()));
      }else{
        args.addAll(List.of("--kokoro-model="+dir.resolve("model.onnx"),"--kokoro-voices="+dir.resolve("voices.bin"),"--kokoro-tokens="+dir.resolve("tokens.txt"),
-          "--kokoro-data-dir="+dir.resolve("espeak-ng-data"),"--sid="+pack.info.speaker(),"--kokoro-length-scale="+(1f/voice.speed()),"--num-threads=2","--output-filename="+out));
+          "--kokoro-data-dir="+dir.resolve("espeak-ng-data"),"--sid="+speaker,"--kokoro-length-scale="+(1f/voice.speed()),"--num-threads=2","--output-filename="+out));
        List<String> lexicons;
        try(var files=Files.list(dir)){lexicons=files.filter(p->p.getFileName().toString().matches("lexicon[^/]*\\.txt")).map(Path::toString).toList();}
        if(!lexicons.isEmpty())args.add("--kokoro-lexicon="+String.join(",",lexicons));
@@ -37,14 +41,14 @@ final class NativeVoiceEngine implements SpeechEngine {
      }
      ProcessBuilder pb=new ProcessBuilder(args).directory(exe.getParent().toFile()).redirectOutput(ProcessBuilder.Redirect.DISCARD).redirectError(ProcessBuilder.Redirect.DISCARD);
      Map<String,String> env=pb.environment();env.put("OMP_NUM_THREADS","2");env.put("OPENBLAS_NUM_THREADS","2");
-     if(pack.info.format()==CustomFormat.KOKORO){
+     if(format==CustomFormat.KOKORO){
        Path lib=exe.getParent().getParent().resolve("lib");
        env.put("LD_LIBRARY_PATH",lib.toString());env.put("DYLD_LIBRARY_PATH",lib.toString());
        env.put("PATH",exe.getParent()+File.pathSeparator+lib+File.pathSeparator+env.getOrDefault("PATH",""));
      }
      process=pb.start();
      try(OutputStream stdin=process.getOutputStream()){
-       if(pack.info.format()==CustomFormat.PIPER)stdin.write((text+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+       if(format==CustomFormat.PIPER)stdin.write((text+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
      }catch(IOException closed){if(process.isAlive())throw closed;}
      if(!process.waitFor(45,TimeUnit.SECONDS)){process.destroyForcibly();throw new IOException("Voice synthesis timed out");}
      if(process.exitValue()!=0)throw new IOException("Voice model or speaker is incompatible (engine exit "+process.exitValue()+")");

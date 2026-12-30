@@ -1,8 +1,66 @@
 {
   "preview/dialogs": {
-    "sounds": [{"name": "unmute:preview/dialogs", "preload": true}]
+    "sounds": [
+      {
+        "name": "unmute:preview/dialogs",
+        "preload": true
+      }
+    ]
   },
   "preview/vosk": {
-    "sounds": [{"name": "unmute:preview/vosk", "preload": true}]
+    "sounds": [
+      {
+        "name": "unmute:preview/vosk",
+        "preload": true
+      }
+    ]
+  },
+  "preview/en_fast_female": {
+    "sounds": [
+      {
+        "name": "unmute:preview/en_fast_female",
+        "preload": true
+      }
+    ]
+  },
+  "preview/en_fast_male": {
+    "sounds": [
+      {
+        "name": "unmute:preview/en_fast_male",
+        "preload": true
+      }
+    ]
+  },
+  "preview/en_balanced_19": {
+    "sounds": [
+      {
+        "name": "unmute:preview/en_balanced_19",
+        "preload": true
+      }
+    ]
+  },
+  "preview/en_balanced_22": {
+    "sounds": [
+      {
+        "name": "unmute:preview/en_balanced_22",
+        "preload": true
+      }
+    ]
+  },
+  "preview/en_balanced_george": {
+    "sounds": [
+      {
+        "name": "unmute:preview/en_balanced_george",
+        "preload": true
+      }
+    ]
+  },
+  "preview/en_balanced_michael": {
+    "sounds": [
+      {
+        "name": "unmute:preview/en_balanced_michael",
+        "preload": true
+      }
+    ]
   }
 }

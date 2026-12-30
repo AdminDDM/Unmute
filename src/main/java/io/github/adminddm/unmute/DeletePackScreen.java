@@ -29,7 +29,7 @@ final class DeletePackScreen extends Screen {
         super.extractRenderState(g,mx,my,delta);int y=height/2;
         g.centeredText(font,title,width/2,y-58,0xffffffff);
         g.centeredText(font,Component.translatable("unmute.delete.description",UnmuteClient.modelLabel(model)),width/2,y-42,0xffdddddd);
-        g.centeredText(font,Component.translatable("unmute.delete.warning"),width/2,y-27,0xffaaaaaa);
+        g.centeredText(font,Component.translatable(model.chatterbox()?"unmute.delete.shared":"unmute.delete.warning"),width/2,y-27,0xffaaaaaa);
         if(busy)g.centeredText(font,Component.translatable("unmute.delete.running"),width/2,y-7,0xffffffff);
         else if(failed)g.centeredText(font,Component.translatable("unmute.delete.failed"),width/2,y-7,0xffff8080);
     }

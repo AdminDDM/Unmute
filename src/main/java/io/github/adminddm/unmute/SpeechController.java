@@ -33,7 +33,7 @@ final class SpeechController implements AutoCloseable {
  void selectModel(){clear();try{work.execute(()->{if(activeEngine!=settings.get().model())releaseEngine();});}catch(RejectedExecutionException ignored){}prewarm();}
 
  void worldActive(boolean active){worldActive=active;if(active)prewarm();else{clear();if(settings.get().preload)try{work.execute(()->{if(!worldActive)releaseEngine();});}catch(RejectedExecutionException ignored){}}}
- private boolean canPreload(VoiceModel model){Settings s=settings.get();return worldActive&&s.enabled&&s.preload&&!model.custom()&&model==s.model()&&packs.apply(model).ready();}
+ private boolean canPreload(VoiceModel model){Settings s=settings.get();return worldActive&&s.enabled&&s.preload&&!model.custom()&&!model.piper()&&model==s.model()&&packs.apply(model).ready();}
  void prewarm(){
   VoiceModel model=settings.get().model();if(!canPreload(model)||warmedEngine==model||!preloading.compareAndSet(false,true))return;
   try{work.execute(()->{
@@ -50,11 +50,11 @@ final class SpeechController implements AutoCloseable {
   ModelPack pack=packs.apply(model);CompletableFuture<Boolean> result=new CompletableFuture<>();
   if(registry==null||!registry.contains(model)||!pack.beginRemove()){result.complete(false);return result;}
   // Mark the pack unavailable before clearing queues, so no new synthesis can start from it.
-  if(settings.get().model()==model||activeEngine==model)clear();
+  if(model.samePack(settings.get().model())||model.samePack(activeEngine))clear();
   
   try{work.execute(()->{
     Throwable failure=null;
-    try{if(activeEngine==model)releaseEngine();registry.remove(model);}
+    try{if(model.samePack(activeEngine))releaseEngine();registry.remove(model);}
     catch(Exception|LinkageError e){failure=e;}
     finally{pack.endRemove();}
     if(failure==null)result.complete(true);else result.completeExceptionally(failure);
@@ -69,16 +69,55 @@ final class SpeechController implements AutoCloseable {
    ModelPack pack=packs.apply(j.model());if(pack.model()!=j.model()||!pack.ready())continue;
    if(activeEngine!=j.model())releaseEngine();
    initializeEngine(pack,false);
-   short[] pcm=engine.synthesize(j.text(),j.voice());warmedEngine=j.model();if(pcm.length==0||!queue.valid(j)||(!j.preview()&&!eligible()))continue;
-   previewPlaying=j.preview();if(!queue.play(j,pcm)){previewPlaying=false;continue;}boolean network=route.connected()&&!j.preview();
-   if(network){long deadline=System.nanoTime()+((pcm.length/48000L)+5)*1_000_000_000L;while(queue.playing()&&queue.valid(j)&&eligible()&&System.nanoTime()<deadline)LockSupport.parkNanos(20_000_000L);if(!eligible()||queue.playing())clear();}
-   else{CompletableFuture<Boolean> playback=local().play(pcm,()->route.recordingAllowed());
-    while(!playback.isDone()&&queue.valid(j)&&(j.preview()||eligible())&&!Thread.currentThread().isInterrupted())LockSupport.parkNanos(10_000_000L);
-    if(!queue.valid(j)||(!j.preview()&&!eligible()))local().clear();
-    queue.finish(j);
-   }
-   previewPlaying=false;
+   playParts(j);
+
   }}catch(Exception|LinkageError e){boolean changed=activeEngine!=null&&activeEngine!=settings.get().model();if(!changed)UnmuteClient.LOG.warn("Unmute failed to synthesize speech",e);releaseEngine();if(!changed)clear();}finally{previewPlaying=false;scheduled.set(false);if(queue.hasPending())schedule();}}
+ /** Bound time to first speech for long English Balanced messages, and prepare
+  * the next clause while the preceding one is already playing. */
+ static java.util.List<String> chatterboxParts(String raw){
+  java.util.List<String> out=new java.util.ArrayList<>();String remaining=raw.strip();
+  while(!remaining.isEmpty()){
+   if(remaining.length()<=42){out.add(remaining);break;}
+   int end=Math.min(remaining.length(),42),cut=-1;
+   for(int i=14;i<end;i++)if(".!?,;:".indexOf(remaining.charAt(i))>=0&&Character.isWhitespace(remaining.charAt(i+1)))cut=i+1;
+   if(cut<0){cut=remaining.lastIndexOf(' ',end);if(cut<8)cut=end;}
+   if(cut<remaining.length()&&Character.isHighSurrogate(remaining.charAt(cut-1)))cut--;
+   out.add(remaining.substring(0,cut).strip());remaining=remaining.substring(cut).strip();
+  }
+  return out;
+ }
+ private boolean live(VoiceQueue.Job j){return queue.valid(j)&&j.model()==settings.get().model()&&(j.preview()||eligible());}
+ private boolean finishPart(VoiceQueue.Job j,boolean network,CompletableFuture<Boolean> playback,long deadline){
+  if(network){
+   while(queue.playing()&&live(j)&&System.nanoTime()<deadline)LockSupport.parkNanos(20_000_000L);
+   if(!live(j)||queue.playing()){clear();return false;}
+  }else if(playback!=null){
+   while(!playback.isDone()&&live(j)&&!Thread.currentThread().isInterrupted())LockSupport.parkNanos(10_000_000L);
+   if(!live(j)){local().clear();queue.finish(j);return false;}
+   queue.finish(j);
+  }
+  return live(j);
+ }
+ private void playParts(VoiceQueue.Job j)throws Exception{
+  java.util.List<String> parts=j.model().chatterbox()?chatterboxParts(j.text()):java.util.List.of(j.text());
+  boolean network=route.connected()&&!j.preview(),playing=false;
+  CompletableFuture<Boolean> playback=null;long deadline=0;previewPlaying=j.preview();
+  try{
+   for(String part:parts){
+    if(!live(j))break;
+    short[] pcm=engine.synthesize(part,j.voice());warmedEngine=j.model();
+    if(!live(j))break;
+    if(playing&&!finishPart(j,network,playback,deadline))return;
+    playing=false;
+    if(pcm.length==0)continue;
+    if(!queue.play(j,pcm))break;
+    playing=true;
+    if(network)deadline=System.nanoTime()+((pcm.length/48000L)+5)*1_000_000_000L;
+    else playback=local().play(pcm,()->route.recordingAllowed());
+   }
+   if(playing)finishPart(j,network,playback,deadline);
+  }finally{previewPlaying=false;}
+ }
  synchronized short[] networkFrame(){if(previewPlaying||!eligible()||!route.connected())return null;VoiceQueue.Packet packet=queue.packet();if(packet==null)return null;if(packet.startPcm()!=null&&settings.get().monitor)local().play(packet.startPcm());return packet.frame();}
  synchronized LocalMonitor local(){if(monitor==null)monitor=new LocalMonitor();return monitor;}
  synchronized void clear(){queue.clear();LocalMonitor m=monitor;if(m!=null)m.clear();}
