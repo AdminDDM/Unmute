@@ -23,6 +23,7 @@ public final class UnmuteClient implements ClientModInitializer {
  static final Logger LOG=LoggerFactory.getLogger("Unmute");
  static final Path FILE=FabricLoader.getInstance().getConfigDir().resolve("unmute/settings.json");
  static final VoicePacks PACKS=new VoicePacks(FabricLoader.getInstance().getGameDir().resolve("unmute/voicepacks"));
+ static final TransportManager TRANSPORTS=new TransportManager(FabricLoader.getInstance().isModLoaded("voicechat"),FabricLoader.getInstance().isModLoaded("plasmovoice"));
  static final ModelPack PACK=PACKS.get(VoiceModel.DIALOGS); // Compatibility for diagnostics.
  static ModelPack selectedPack(){return PACKS.get(settings.model());}
  static void chooseModel(VoiceModel model){if(model.chatterbox()&&!settings.model().chatterbox())settings.preload=true;settings.selectModel(model);controller.selectModel();settings.setupDone=true;save();}
@@ -39,6 +40,8 @@ public final class UnmuteClient implements ClientModInitializer {
   }
   RetiredVoicePack.cleanAsync(FabricLoader.getInstance().getGameDir().resolve("unmute/voicepacks"));
   controller=new SpeechController(PACKS,()->settings);
+  refreshTransport();
+  if(TRANSPORTS.plasmoInstalled())try{PlasmoBridge.load();}catch(RuntimeException|LinkageError e){LOG.warn("Plasmo Voice bridge unavailable",e);}
   HudElementRegistry.attachElementBefore(VanillaHudElements.OVERLAY_MESSAGE,Identifier.fromNamespaceAndPath("unmute","voice_loading"),(graphics,delta)->{
    Minecraft mc=Minecraft.getInstance();
    VoiceModel model=controller.loadingModel();
@@ -57,7 +60,7 @@ public final class UnmuteClient implements ClientModInitializer {
   KeyMapping toggle=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.toggle",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
   KeyMapping menu=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.settings",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
   // Fabric's ordinary key mapping dispatch. No speech generation or audio polling occurs on game ticks.
-  ClientTickEvents.END_CLIENT_TICK.register(client->{while(toggle.consumeClick()){settings.enabled=!settings.enabled;controller.clear();controller.prewarm();save();}while(menu.consumeClick()){client.setScreen(new UnmuteScreen(client.screen));}showSetupWhenLoaded(client);});
+  ClientTickEvents.END_CLIENT_TICK.register(client->{refreshTransport();while(toggle.consumeClick()){settings.enabled=!settings.enabled;controller.clear();controller.prewarm();save();}while(menu.consumeClick()){client.setScreen(new UnmuteScreen(client.screen));}showSetupWhenLoaded(client);});
  }
  private static void showSetupWhenLoaded(Minecraft client){
   if(setupShown||!(client.screen instanceof TitleScreen))return;
@@ -77,6 +80,7 @@ public final class UnmuteClient implements ClientModInitializer {
    if(mc.player!=null)mc.gui.setOverlayMessage(Component.translatable(key),false);
   });
  }
+ static void refreshTransport(){Settings s=settings;if(s!=null)TRANSPORTS.refresh(controller,s.voiceTransport);}
  static Component modelLabel(VoiceModel model){return model.custom()?Component.literal(model.title):Component.translatable("unmute."+model.labelKey());}
  static void save(){settings.save(FILE);}
  public static boolean voicePackReady(){return selectedPack().ready();}

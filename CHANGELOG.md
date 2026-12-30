@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.16
+
+- Add optional Plasmo Voice transport, automatic detection, explicit transport selection and exclusive server-advertised activation/channel selection. Preserve mute, permission, codec/encryption and voice-only chat behavior.
+- Support missing physical audio devices with a paced silent clock; feed generated PCM through the original capture pipeline. Fail closed if future Plasmo versions change the safety-critical hooks.
+- Avoid stale speech jobs clearing a newer queue during rapid voice/transport switching.
+
 ## 0.1.0-alpha.15
 
 - Add a configurable voice-only prefix (default %). Intercept before the vanilla recent-chat history and packet send; synthesize the text locally and send only normal voice audio. Matching text never falls back to public chat if voice is unavailable. Blank prefix disables this feature.

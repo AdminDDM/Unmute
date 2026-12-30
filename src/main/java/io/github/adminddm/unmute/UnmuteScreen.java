@@ -50,7 +50,8 @@ final class UnmuteScreen extends Screen {
   btn(left,y,third,c("commands"),()->minecraft.setScreen(new CommandScreen(this)));
   btn(left+third+4,y,third,c("voice_only.prefix",s.voiceOnlyPrefix.isEmpty()?c("off"):s.voiceOnlyPrefix),()->minecraft.setScreen(new VoicePrefixScreen(this)));
   btn(left+2*(third+4),y,full-2*(third+4),c("preview"),()->{if(s.model().custom())UnmuteClient.controller.submit(CustomModelPack.sample(((CustomModelPack)UnmuteClient.selectedPack()).info.language()),true);else VoicePreview.play(minecraft,s.model());});
-  btn(width/2-100,height-rowHeight()-4,200,Component.translatable("gui.done"),this::onClose);
+  btn(left,height-rowHeight()-4,w,c("transport.button"),()->minecraft.setScreen(new VoiceTransportScreen(this)));
+  btn(right,height-rowHeight()-4,w,Component.translatable("gui.done"),this::onClose);
  }
  @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,9,0xffffffff); }
  Screen parentScreen(){return parent;}

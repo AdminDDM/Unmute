@@ -84,17 +84,17 @@ final class SpeechController implements AutoCloseable {
   });}catch(RejectedExecutionException e){pack.endRemove();result.completeExceptionally(e);}
   return result;
  }
- void setRoute(Route r){route=r;clear();}
+ synchronized void setRoute(Route r){route=r;clear();}
  boolean eligible(){Settings s=settings.get();Route r=route;return s.enabled&&(!r.connected()?s.monitor:!r.disabled()&&r.muted());}
  boolean submit(String raw,boolean preview){Settings s=settings.get();VoiceModel model=s.model();ModelPack pack=packs.apply(model);if(raw.isBlank()||pack.model()!=model||!pack.ready()||(!preview&&!eligible()))return false;if(raw.codePointCount(0,raw.length())>256)raw=raw.substring(0,raw.offsetByCodePoints(0,256));queue.add(raw,s.voice(),model,s.queueLimit,preview);schedule();return true;}
  void schedule(){if(scheduled.compareAndSet(false,true))try{work.execute(this::drain);}catch(RejectedExecutionException closed){scheduled.set(false);}}
- private void drain(){try{VoiceQueue.Job j;while((j=queue.next())!=null){if(!queue.valid(j)||j.model()!=settings.get().model()||(!j.preview()&&!eligible()))continue;
+ private void drain(){VoiceQueue.Job j=null;try{while((j=queue.next())!=null){if(!queue.valid(j)||j.model()!=settings.get().model()||(!j.preview()&&!eligible()))continue;
    ModelPack pack=packs.apply(j.model());if(pack.model()!=j.model()||!pack.ready())continue;
    if(activeEngine!=j.model())releaseEngine();
    initializeEngine(pack,false);
    playParts(j);
 
-  }}catch(Exception|LinkageError e){boolean changed=activeEngine!=null&&activeEngine!=settings.get().model();if(!changed)UnmuteClient.LOG.warn("Unmute failed to synthesize speech",e);releaseEngine();if(!changed)clear();}finally{previewPlaying=false;scheduled.set(false);if(queue.hasPending())schedule();}}
+  }}catch(Exception|LinkageError e){boolean changed=j!=null&&(!queue.valid(j)||j.model()!=settings.get().model());if(!changed)UnmuteClient.LOG.warn("Unmute failed to synthesize speech",e);releaseEngine();if(!changed&&j!=null)clearIfCurrent(j);}finally{previewPlaying=false;scheduled.set(false);if(queue.hasPending())schedule();}}
  /** Bound time to first speech for long English Balanced messages, and prepare
   * the next clause while the preceding one is already playing. */
  static java.util.List<String> chatterboxParts(String raw){
@@ -113,10 +113,10 @@ final class SpeechController implements AutoCloseable {
  private boolean finishPart(VoiceQueue.Job j,boolean network,CompletableFuture<Boolean> playback,long deadline){
   if(network){
    while(queue.playing()&&live(j)&&System.nanoTime()<deadline)LockSupport.parkNanos(20_000_000L);
-   if(!live(j)||queue.playing()){clear();return false;}
+   if(!live(j)||queue.playing()){clearIfCurrent(j);return false;}
   }else if(playback!=null){
    while(!playback.isDone()&&live(j)&&!Thread.currentThread().isInterrupted())LockSupport.parkNanos(10_000_000L);
-   if(!live(j)){local().clear();queue.finish(j);return false;}
+   if(!live(j)){clearIfCurrent(j);return false;}
    queue.finish(j);
   }
   return live(j);
@@ -141,8 +141,10 @@ final class SpeechController implements AutoCloseable {
    if(playing)finishPart(j,network,playback,deadline);
   }finally{previewPlaying=false;}
  }
+ synchronized short[] networkFrame(Route expected){if(route!=expected)return null;return networkFrame();}
  synchronized short[] networkFrame(){if(previewPlaying||!eligible()||!route.connected())return null;VoiceQueue.Packet packet=queue.packet();if(packet==null)return null;if(packet.startPcm()!=null&&settings.get().monitor)local().play(packet.startPcm());return packet.frame();}
  synchronized LocalMonitor local(){if(monitor==null)monitor=new LocalMonitor();return monitor;}
+ private synchronized void clearIfCurrent(VoiceQueue.Job job){if(queue.valid(job))clear();}
  synchronized void clear(){queue.clear();LocalMonitor m=monitor;if(m!=null)m.clear();}
  public void close(){pendingPreload.set(null);worldActive=false;clear();try{work.execute(this::releaseEngine);}catch(RejectedExecutionException ignored){}work.shutdown();LocalMonitor m=monitor;if(m!=null)m.close();}
 }

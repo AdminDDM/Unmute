@@ -121,5 +121,15 @@
   "unmute.voice_only.reset": "По умолчанию (%%)",
   "unmute.voice_only.unavailable": "Unmute: сообщение не отправлено — озвучка недоступна.",
   "unmute.voice_only.no_text": "Unmute: введите текст после префикса.",
-  "unmute.voice_only.invalid": "1–8 символов, без пробелов и /."
+  "unmute.voice_only.invalid": "1–8 символов, без пробелов и /.",
+  "unmute.transport.title": "Голосовой чат",
+  "unmute.transport.button": "Голосовой чат",
+  "unmute.transport.auto": "Авто",
+  "unmute.transport.simple": "Simple Voice Chat",
+  "unmute.transport.plasmo": "Plasmo Voice",
+  "unmute.transport.none": "Нет",
+  "unmute.transport.current": "Голосовой чат: %s",
+  "unmute.transport.active": "Активен: %s",
+  "unmute.transport.target": "Канал Plasmo: %s",
+  "unmute.transport.mute": "Отключите микрофон для озвучки."
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "unmute",
-  "version": "0.1.0-alpha.15",
+  "version": "0.1.0-alpha.16",
   "name": "Unmute",
-  "description": "Speak through text using Simple Voice Chat, with offline Russian, English and custom voice models.",
+  "description": "Speak through text using Simple Voice Chat or Plasmo Voice, with offline Russian, English and custom voice models.",
   "authors": [
     "rolano"
   ],
@@ -28,7 +28,8 @@
   "suggests": {
     "voicechat": "*",
     "modmenu": "*",
-    "video_circles": "*"
+    "video_circles": "*",
+    "plasmovoice": "*"
   },
   "mixins": [
     "unmute.mixins.json"

@@ -121,5 +121,15 @@
   "unmute.voice_only.reset": "Default (%%)",
   "unmute.voice_only.unavailable": "Unmute: message not sent — voice is unavailable.",
   "unmute.voice_only.no_text": "Unmute: enter text after the prefix.",
-  "unmute.voice_only.invalid": "Use 1–8 characters, no spaces or /."
+  "unmute.voice_only.invalid": "Use 1–8 characters, no spaces or /.",
+  "unmute.transport.title": "Voice chat",
+  "unmute.transport.button": "Voice chat",
+  "unmute.transport.auto": "Auto",
+  "unmute.transport.simple": "Simple Voice Chat",
+  "unmute.transport.plasmo": "Plasmo Voice",
+  "unmute.transport.none": "None",
+  "unmute.transport.current": "Voice chat: %s",
+  "unmute.transport.active": "Active: %s",
+  "unmute.transport.target": "Plasmo channel: %s",
+  "unmute.transport.mute": "Mute your mic to use text-to-speech."
 }
