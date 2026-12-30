@@ -1,0 +1,13 @@
+Unmute prerecorded voice examples
+Text: Привет, дорогой игрок! Спасибо тебе за скачивание этого мода
+Both recordings are original synthesis of the supplied text using the same offline
+models and default per-model controls as Unmute 0.1.0-alpha.11.
+
+Fast: Dialogs-RU VITS2, Ilya Shigabeev and Ilya Latyshev (Langswap);
+https://huggingface.co/frappuccino/dialogs-ru-vits2
+Output is distributed under the applicable OpenRAIL terms; see Dialogues-OpenRAIL.md.
+Vosk: Vosk TTS 0.9, Alpha Cephei; https://github.com/alphacep/vosk-tts
+See Vosk-TTS-Apache-2.0.txt.
+
+Only these small Ogg Vorbis recordings, not model weights or inference runtime,
+are included with the mod. They are local UI previews and do not send voice chat.

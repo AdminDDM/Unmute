@@ -24,10 +24,11 @@ final class UnmuteScreen extends Screen {
   slider(left,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);y+=step;
   slider(left,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));btn(right,y,w,bool("preload",s.preload),()->{s.preload=!s.preload;UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});y+=step;
   btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});y+=step;
-  btn(left,y,w,c("commands"),()->minecraft.setScreen(new CommandScreen(this)));btn(right,y,w,c(UnmuteClient.selectedPack().ready()?"preview":"pack.install"),()->{if(!UnmuteClient.selectedPack().ready())minecraft.setScreen(new PackScreen(this,s.model()));else{UnmuteClient.controller.clear();UnmuteClient.controller.submit("Привет! Ты где сейчас? Я возле портала.",true);}});
+  btn(left,y,w,c("commands"),()->minecraft.setScreen(new CommandScreen(this)));btn(right,y,w,c("preview"),()->VoicePreview.play(minecraft,s.model()));
   btn(width/2-100,height-rowHeight()-4,200,Component.translatable("gui.done"),this::onClose);
  }
  @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,9,0xffffffff); }
  Screen parentScreen(){return parent;}
+ @Override public void removed(){VoicePreview.stop(minecraft);super.removed();}
  @Override public void onClose(){UnmuteClient.save();minecraft.setScreen(parent);}
 }

@@ -1,0 +1,8 @@
+{
+  "preview/dialogs": {
+    "sounds": [{"name": "unmute:preview/dialogs", "preload": true}]
+  },
+  "preview/vosk": {
+    "sounds": [{"name": "unmute:preview/vosk", "preload": true}]
+  }
+}

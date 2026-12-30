@@ -8,5 +8,8 @@ enum VoiceModel {
  String labelKey(){return "voice."+key;}
  String detailKey(){return "voice."+key+".detail";}
  String licenseKey(){return "voice."+key+".license";}
+ String diskKey(){return "voice."+key+".disk";}
+ String installSpaceKey(){return "voice."+key+".install-space";}
+ String previewPath(){return "preview/"+key;}
  boolean supported(){return true;}
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.12
+
+- Preview both Russian voice choices directly in the model chooser without installing any model. The same prerecorded examples are accessible from settings; examples use local Minecraft UI audio, not the microphone or speech engine.
+- Show consistent quality and latency summaries, approximate installed sizes (~500 MB Fast, ~1 GB Balanced), and larger temporary disk space required during installation.
+
 ## 0.1.0-alpha.11
 
 - Add a voice model initialization indicator above the hotbar.

@@ -17,7 +17,7 @@ final class PackScreen extends Screen {
     PackScreen(Screen p){this(p,UnmuteClient.settings.model());}
     PackScreen(Screen p,VoiceModel m){super(Component.translatable("unmute.pack.title"));parent=p;model=m;pack=UnmuteClient.PACKS.get(m);}
     @Override protected void init(){
-        int x=width/2-110,y=height/2-5;
+        int x=width/2-110,y=height/2+5;
         installButton=addRenderableWidget(Button.builder(Component.translatable("unmute.pack.install"),b->start()).bounds(x,y,220,20).build());
         laterButton=addRenderableWidget(Button.builder(Component.translatable("unmute.pack.later"),b->onClose()).bounds(x,y+26,220,20).build());
         buttons(!installing.get());installButton.active=installButton.active&&pack.downloadable();
@@ -45,19 +45,21 @@ final class PackScreen extends Screen {
     @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float delta){
         super.extractRenderState(graphics,mouseX,mouseY,delta);
         int middle=height/2;
-        graphics.centeredText(font,title,width/2,middle-65,0xffffffff);
-        graphics.centeredText(font,Component.translatable("unmute."+model.labelKey()),width/2,middle-48,0xffdddddd);
-        graphics.centeredText(font,Component.translatable("unmute."+model.licenseKey()),width/2,middle-35,0xffaaaaaa);
-        graphics.centeredText(font,Component.translatable("unmute.model.pack-size",(long)Math.ceil((pack.modelBytes()+pack.runtimeBytes())/1048576d)),width/2,middle-22,0xffaaaaaa);
+        graphics.centeredText(font,title,width/2,middle-72,0xffffffff);
+        graphics.centeredText(font,Component.translatable("unmute."+model.labelKey()),width/2,middle-56,0xffdddddd);
+        graphics.centeredText(font,Component.translatable("unmute."+model.detailKey()),width/2,middle-43,0xffaaaaaa);
+        graphics.centeredText(font,Component.translatable("unmute."+model.licenseKey()),width/2,middle-30,0xffaaaaaa);
+        graphics.centeredText(font,Component.translatable("unmute."+model.diskKey()),width/2,middle-17,0xffaaaaaa);
+        graphics.centeredText(font,Component.translatable("unmute."+model.installSpaceKey()),width/2,middle-7,0xffaaaaaa);
         String stage=state;
         long total=stage.equals("runtime")?pack.runtimeBytes():stage.equals("model")?pack.modelBytes():0;
         if(total>0){
             int percent=(int)Math.clamp(received*100/total,0,100);
-            graphics.centeredText(font,Component.translatable("unmute.pack."+stage,percent),width/2,middle+52,0xffffffff);
-            int x=width/2-100,y=middle+65;
+            graphics.centeredText(font,Component.translatable("unmute.pack."+stage,percent),width/2,middle+57,0xffffffff);
+            int x=width/2-100,y=middle+69;
             graphics.fill(x,y,x+200,y+5,0xff424242);
             graphics.fill(x,y,x+percent*2,y+5,0xff50aab0);
-        }else if(!stage.isEmpty())graphics.centeredText(font,Component.translatable("unmute.pack."+stage),width/2,middle+52,0xffffffff);
+        }else if(!stage.isEmpty())graphics.centeredText(font,Component.translatable("unmute.pack."+stage),width/2,middle+57,0xffffffff);
     }
     @Override public void onClose(){
         if(installing.get())return;
