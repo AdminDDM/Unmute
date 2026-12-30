@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.14
+
+- Tint the primary Model selector using the vanilla button sprites in a muted red palette; keep text, interaction and narration unchanged.
+- Compact the custom Piper and Kokoro settings grids without rows containing empty control slots. Built-in layouts remain unchanged.
+
 ## 0.1.0-alpha.13
 
 - Add local Piper and sherpa-onnx Kokoro model import in the existing language selector, grouped by language.

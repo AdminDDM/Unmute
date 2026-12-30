@@ -17,13 +17,27 @@ final class UnmuteScreen extends Screen {
  private void slider(int x,int y,int w,String label,double lo,double hi,double val,DoubleConsumer consumer){addRenderableWidget(new AbstractSliderButton(x,y,w,rowHeight(),Component.empty(),(val-lo)/(hi-lo)){
   {updateMessage();} protected void updateMessage(){setMessage(c(label,String.format(Locale.ROOT,label.equals("queue")?"%.0f":label.equals("pitch")?"%+.1f":"%.2f",label.equals("pitch")?Math.round((lo+value*(hi-lo))*2)/2.0:lo+value*(hi-lo))));}protected void applyValue(){consumer.accept(lo+value*(hi-lo));UnmuteClient.save();}});}
  @Override protected void init(){int w=Math.min(152,(width-24)/2),left=width/2-w-3,right=width/2+3,y=24,step=rowHeight()+2;
-  btn(left,y,2*w+6,c("model.current",UnmuteClient.modelLabel(s.model())),()->minecraft.setScreen(new LanguageSelectScreen(this)));y+=step;
+  addRenderableWidget(new ModelButton(left,y,2*w+6,rowHeight(),c("model.current",UnmuteClient.modelLabel(s.model())),b->minecraft.setScreen(new LanguageSelectScreen(this))));y+=step;
   btn(left,y,w,bool("enabled",s.enabled),()->{s.enabled=!s.enabled;UnmuteClient.controller.clear();UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});
   btn(right,y,w,bool("monitor",s.monitor),()->{s.monitor=!s.monitor;UnmuteClient.controller.clear();UnmuteClient.save();rebuild();});y+=step;
   slider(left,y,w,"pitch",-6,6,s.pitch,v->s.pitch=(float)(Math.round(v*2)/2.0));slider(right,y,w,"speed",.5,2,s.speed,v->s.speed=(float)v);y+=step;
-  slider(left,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);if(!s.model().custom()||UnmuteClient.selectedPack() instanceof CustomModelPack p&&p.info.format()==CustomFormat.PIPER)slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);y+=step;
-  slider(left,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));if(!s.model().custom())btn(right,y,w,bool("preload",s.preload),()->{s.preload=!s.preload;UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});y+=step;
-  if(!s.model().custom())btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});y+=step;
+  boolean custom=s.model().custom(),piper=custom&&UnmuteClient.selectedPack() instanceof CustomModelPack p&&p.info.format()==CustomFormat.PIPER;
+  slider(left,y,w,"volume",0,1,s.volume,v->s.volume=(float)v);
+  if(!custom||piper)slider(right,y,w,"variation",0,1.5,s.variation,v->s.variation=(float)v);
+  else slider(right,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));
+  y+=step;
+  if(!custom){
+   slider(left,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));
+   btn(right,y,w,bool("preload",s.preload),()->{s.preload=!s.preload;UnmuteClient.controller.prewarm();UnmuteClient.save();rebuild();});y+=step;
+   btn(left,y,w,bool("stress",s.autoStress),()->{s.autoStress=!s.autoStress;UnmuteClient.save();rebuild();});
+   btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});
+  }else if(piper){
+   slider(left,y,w,"queue",1,20,s.queueLimit,v->s.queueLimit=(int)Math.round(v));
+   btn(right,y,w,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});
+  }else{
+   btn(left,y,2*w+6,bool("normalize",s.normalize),()->{s.normalize=!s.normalize;UnmuteClient.save();rebuild();});
+  }
+  y+=step;
   btn(left,y,w,c("commands"),()->minecraft.setScreen(new CommandScreen(this)));btn(right,y,w,c("preview"),()->{if(s.model().custom())UnmuteClient.controller.submit(CustomModelPack.sample(((CustomModelPack)UnmuteClient.selectedPack()).info.language()),true);else VoicePreview.play(minecraft,s.model());});
   btn(width/2-100,height-rowHeight()-4,200,Component.translatable("gui.done"),this::onClose);
  }

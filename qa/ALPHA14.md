@@ -1,0 +1,6 @@
+# Alpha.14 — model selector and compact layout
+- User confirmed alpha.13 Windows GUI opens, Piper Irina imports and its actual voice preview speaks. Built-in preview silence was caused by the user's disabled game sounds, not a confirmed mod defect.
+- Only the full-width Model selector uses a red-tinted vanilla nine-sliced sprite. The normal sprite's measured median RGB is (111,62,62); hover (117,75,75). The text uses the original widget renderer; mouse/keyboard activation and narration are unchanged.
+- Piper: Pitch/Speed, Volume/Variation, Queue/Normalize; Kokoro: Pitch/Speed, Volume/Queue, full-width Normalize. Both retain Enabled/Monitor, Commands/Preview and Done. No hidden control leaves a half-empty row. Built-in settings retain their existing placement and capabilities.
+- Compiled the two changed Java classes with Java 25 against Minecraft 26.1.2 and Fabric Loader. ModelButtonCheck validates the normal, highlighted, disabled and alpha tint states. Actual source sprite colors were evaluated. Remaining classes and voice assets were carried forward byte-for-byte from verified alpha.13.
+- Full graphical Minecraft rendering was not tested on the cloud display. Ask the tester to inspect the model button color and compact grid with a custom Piper and Kokoro voice.
