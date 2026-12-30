@@ -2,6 +2,7 @@ package io.github.adminddm.unmute;
 
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 import java.util.concurrent.locks.LockSupport;
 
@@ -11,39 +12,60 @@ final class SpeechController implements AutoCloseable {
  private final VoiceQueue queue=new VoiceQueue();
  private final ExecutorService work=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"Unmute synthesis");t.setDaemon(true);t.setPriority(Thread.NORM_PRIORITY-1);return t;});
  private final AtomicBoolean scheduled=new AtomicBoolean(),preloading=new AtomicBoolean();
+ private final AtomicReference<VoiceModel> pendingPreload=new AtomicReference<>();
  private volatile boolean worldActive;
  private volatile Route route=NONE;
  private volatile boolean previewPlaying=false;
  private final java.util.function.Function<VoiceModel,ModelPack> packs; private final VoicePacks registry; private final Supplier<Settings> settings;
+ @FunctionalInterface interface EngineFactory { SpeechEngine open(ModelPack pack)throws Exception; }
+ private final EngineFactory engineFactory;
  private volatile LocalMonitor monitor;
  private volatile SpeechEngine engine;private volatile VoiceModel activeEngine,warmedEngine,loadingEngine;
- SpeechController(VoicePacks packs,Supplier<Settings> settings){this.registry=packs;this.packs=packs::get;this.settings=settings;}
- SpeechController(ModelPack pack,Supplier<Settings> settings){this.registry=null;this.packs=ignored->pack;this.settings=settings;}
+ SpeechController(VoicePacks packs,Supplier<Settings> settings){this.registry=packs;this.packs=packs::get;this.settings=settings;this.engineFactory=EngineLoader::open;}
+ SpeechController(ModelPack pack,Supplier<Settings> settings){this(ignored->pack,settings,EngineLoader::open);}
+ SpeechController(java.util.function.Function<VoiceModel,ModelPack> packs,Supplier<Settings> settings,EngineFactory factory){this.registry=null;this.packs=packs;this.settings=settings;this.engineFactory=factory;}
  private void releaseEngine(){if(engine!=null){try{engine.close();}catch(Exception|LinkageError e){UnmuteClient.LOG.warn("Error releasing voice model",e);}finally{engine=null;activeEngine=null;warmedEngine=null;}}}
  /** Read by the HUD; a stale loading model must never appear after switching or leaving a world. */
- VoiceModel loadingModel(){VoiceModel model=loadingEngine;return worldActive&&model!=null&&model==settings.get().model()?model:null;}
+ VoiceModel loadingModel(){
+  if(!worldActive)return null;
+  Settings s=settings.get();VoiceModel selected=s.model();
+  if(s.enabled&&s.preload&&pendingPreload.get()==selected)return selected;
+  return loadingEngine==selected?selected:null;
+ }
  private void initializeEngine(ModelPack pack,boolean warm)throws Exception{
   if(engine!=null&&!warm)return;
   loadingEngine=pack.model();
   try{
-   if(engine==null){engine=EngineLoader.open(pack);activeEngine=pack.model();}
+   if(engine==null){engine=engineFactory.open(pack);activeEngine=pack.model();}
    if(warm){engine.warmup();warmedEngine=pack.model();}
   }finally{loadingEngine=null;}
  }
  void selectModel(){clear();try{work.execute(()->{if(activeEngine!=settings.get().model())releaseEngine();});}catch(RejectedExecutionException ignored){}prewarm();}
 
- void worldActive(boolean active){worldActive=active;if(active)prewarm();else{clear();if(settings.get().preload)try{work.execute(()->{if(!worldActive)releaseEngine();});}catch(RejectedExecutionException ignored){}}}
+ void worldActive(boolean active){worldActive=active;if(active)prewarm();else{pendingPreload.set(null);clear();if(settings.get().preload)try{work.execute(()->{if(!worldActive)releaseEngine();});}catch(RejectedExecutionException ignored){}}}
  private boolean canPreload(VoiceModel model){Settings s=settings.get();return worldActive&&s.enabled&&s.preload&&!model.custom()&&!model.piper()&&model==s.model()&&packs.apply(model).ready();}
  void prewarm(){
-  VoiceModel model=settings.get().model();if(!canPreload(model)||warmedEngine==model||!preloading.compareAndSet(false,true))return;
+  VoiceModel selected=settings.get().model();
+  if(!canPreload(selected)||warmedEngine==selected){pendingPreload.set(null);return;}
+  // Publish the requested model immediately, including while an older load occupies
+  // the single inference worker. Repeated selections replace, rather than queue, requests.
+  pendingPreload.set(selected);
+  if(!preloading.compareAndSet(false,true))return;
   try{work.execute(()->{
-   try{if(!canPreload(model)||warmedEngine==model)return;
-    if(activeEngine!=model)releaseEngine();
-    initializeEngine(packs.apply(model),true);
-    if(!canPreload(model)&&!queue.hasPending())releaseEngine();
-   }catch(Exception|LinkageError e){if(canPreload(model))UnmuteClient.LOG.warn("Could not preload voice model",e);releaseEngine();}
-   finally{preloading.set(false);if(settings.get().model()!=model)prewarm();}
-  });}catch(RejectedExecutionException ignored){preloading.set(false);}
+   VoiceModel target=pendingPreload.get();
+   try{
+    if(target==null||!canPreload(target)||warmedEngine==target)return;
+    if(activeEngine!=target)releaseEngine();
+    initializeEngine(packs.apply(target),true);
+    if(!canPreload(target)&&!queue.hasPending())releaseEngine();
+   }catch(Exception|LinkageError e){if(target!=null&&canPreload(target))UnmuteClient.LOG.warn("Could not preload voice model",e);releaseEngine();}
+   finally{
+    if(target!=null)pendingPreload.compareAndSet(target,null);
+    preloading.set(false);
+    // A user switch during a blocked load is a new request, not a stale completion.
+    if(pendingPreload.get()!=null||settings.get().model()!=target)prewarm();
+   }
+  });}catch(RejectedExecutionException ignored){preloading.set(false);pendingPreload.compareAndSet(selected,null);}
  }
 
  CompletableFuture<Boolean> removePack(VoiceModel model){
@@ -51,6 +73,7 @@ final class SpeechController implements AutoCloseable {
   if(registry==null||!registry.contains(model)||!pack.beginRemove()){result.complete(false);return result;}
   // Mark the pack unavailable before clearing queues, so no new synthesis can start from it.
   if(model.samePack(settings.get().model())||model.samePack(activeEngine))clear();
+  VoiceModel pending=pendingPreload.get();if(model.samePack(pending))pendingPreload.compareAndSet(pending,null);
   
   try{work.execute(()->{
     Throwable failure=null;
@@ -121,5 +144,5 @@ final class SpeechController implements AutoCloseable {
  synchronized short[] networkFrame(){if(previewPlaying||!eligible()||!route.connected())return null;VoiceQueue.Packet packet=queue.packet();if(packet==null)return null;if(packet.startPcm()!=null&&settings.get().monitor)local().play(packet.startPcm());return packet.frame();}
  synchronized LocalMonitor local(){if(monitor==null)monitor=new LocalMonitor();return monitor;}
  synchronized void clear(){queue.clear();LocalMonitor m=monitor;if(m!=null)m.clear();}
- public void close(){clear();try{work.execute(this::releaseEngine);}catch(RejectedExecutionException ignored){}work.shutdown();LocalMonitor m=monitor;if(m!=null)m.close();}
+ public void close(){pendingPreload.set(null);worldActive=false;clear();try{work.execute(this::releaseEngine);}catch(RejectedExecutionException ignored){}work.shutdown();LocalMonitor m=monitor;if(m!=null)m.close();}
 }

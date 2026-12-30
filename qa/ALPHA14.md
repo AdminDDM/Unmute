@@ -14,3 +14,5 @@
 - VoicePreviewCheck: 47/47 checks using the Minecraft 26.1.2 Vorbis decoder and recorded local SoundManager calls; all eight assets are valid 48 kHz mono Ogg files. Preview does not require the model. The real graphical Minecraft UI and Windows native runtime were not exercised in this cloud run.
 - Precomputed conditioning generated offline with the pinned speech encoder from VCTK enhanced recordings, 3.96 MB total in the JAR. Shared downloaded Chatterbox graphs/tokenizer/runtime total about 439 MB; no speech encoder download and no duplicate model.
 - User-chosen voices: #1 LJSpeech, #2 Joe, #16 George (p315), #17 Michael (p360), #19 (p229) and #22 (p236). English preview text: "Hello, dear player! Thank you for downloading this mod."
+
+- HUD switch regression: 12 assertions, repeated 20 times with delayed mock engine loads. Latest requested model is shown immediately; rapid switches skip stale queued loads, and leaving the world hides the notice. Native synthesis and GUI rendering remain separate tests.
