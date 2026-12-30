@@ -112,5 +112,14 @@
   "unmute.voice.en_balanced_michael.disk": "Model on disk: ~440 MB (four-voice pack)",
   "unmute.voice.en_balanced_michael.install-space": "Free space: ~490 MB",
   "unmute.delete.shared": "All four English Balanced voices will be removed.",
-  "unmute.page": "Page %s / %s"
+  "unmute.page": "Page %s / %s",
+  "unmute.voice_only.title": "Voice-only prefix",
+  "unmute.voice_only.prefix": "Prefix: %s",
+  "unmute.voice_only.help": "Only voice is sent. No chat message.",
+  "unmute.voice_only.empty": "Leave blank to disable. Default: %%",
+  "unmute.voice_only.example": "Example: %s Hello!",
+  "unmute.voice_only.reset": "Default (%%)",
+  "unmute.voice_only.unavailable": "Unmute: message not sent — voice is unavailable.",
+  "unmute.voice_only.no_text": "Unmute: enter text after the prefix.",
+  "unmute.voice_only.invalid": "Use 1–8 characters, no spaces or /."
 }

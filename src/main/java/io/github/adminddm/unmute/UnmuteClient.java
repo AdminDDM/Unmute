@@ -45,6 +45,9 @@ public final class UnmuteClient implements ClientModInitializer {
    if(model==null||mc.player==null)return;
    graphics.centeredText(mc.font,Component.translatable("unmute.hud.loading",modelLabel(model)),graphics.guiWidth()/2,Math.max(4,graphics.guiHeight()-82),0xffffffff);
   });
+  // Fallback for non-ChatScreen callers of the vanilla sendChat path. ALLOW_CHAT
+  // is fired before signing/sending the chat packet, and CHAT is not fired if false.
+  ClientSendMessageEvents.ALLOW_CHAT.register(text->!interceptVoiceOnly(text));
   ClientSendMessageEvents.CHAT.register(text->controller.submit(text,false));
   ClientSendMessageEvents.COMMAND.register(command->controller.submit(settings.commandText(command),false));
   ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->controller.worldActive(false));
@@ -64,6 +67,15 @@ public final class UnmuteClient implements ClientModInitializer {
   // not yet have added mod translations to its active language. Refresh them once, not every tick.
   if(!Language.getInstance().has("unmute.language.choose"))client.getLanguageManager().onResourceManagerReload(client.getResourceManager());
   if(client.screen instanceof TitleScreen screen)client.setScreen(!settings.setupDone?new LanguageSelectScreen(screen):settings.model().custom()?new LanguageSelectScreen(screen):new PackScreen(screen,settings.model()));
+ }
+ /** Called before the GUI adds the message to local recent-chat history. */
+ public static boolean interceptVoiceOnly(String raw){
+  Settings s=settings;SpeechController speech=controller;
+  if(s==null)return false;
+  return VoiceOnlyChat.intercept(raw,s.voiceOnlyPrefix,text->speech!=null&&speech.submit(text,false),key->{
+   Minecraft mc=Minecraft.getInstance();
+   if(mc.player!=null)mc.gui.setOverlayMessage(Component.translatable(key),false);
+  });
  }
  static Component modelLabel(VoiceModel model){return model.custom()?Component.literal(model.title):Component.translatable("unmute."+model.labelKey());}
  static void save(){settings.save(FILE);}

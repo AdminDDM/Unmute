@@ -112,5 +112,14 @@
   "unmute.voice.en_balanced_michael.disk": "На диске: ~440 МБ (пакет из 4 голосов)",
   "unmute.voice.en_balanced_michael.install-space": "Свободное место: ~490 МБ",
   "unmute.delete.shared": "Будут удалены все четыре английских голоса Balanced.",
-  "unmute.page": "Страница %s / %s"
+  "unmute.page": "Страница %s / %s",
+  "unmute.voice_only.title": "Префикс только для голоса",
+  "unmute.voice_only.prefix": "Префикс: %s",
+  "unmute.voice_only.help": "Только голос. Без сообщения в чат.",
+  "unmute.voice_only.empty": "Оставьте пустым для отключения. По умолчанию: %%",
+  "unmute.voice_only.example": "Пример: %s Привет!",
+  "unmute.voice_only.reset": "По умолчанию (%%)",
+  "unmute.voice_only.unavailable": "Unmute: сообщение не отправлено — озвучка недоступна.",
+  "unmute.voice_only.no_text": "Unmute: введите текст после префикса.",
+  "unmute.voice_only.invalid": "1–8 символов, без пробелов и /."
 }

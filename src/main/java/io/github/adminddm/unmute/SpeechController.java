@@ -86,7 +86,7 @@ final class SpeechController implements AutoCloseable {
  }
  void setRoute(Route r){route=r;clear();}
  boolean eligible(){Settings s=settings.get();Route r=route;return s.enabled&&(!r.connected()?s.monitor:!r.disabled()&&r.muted());}
- void submit(String raw,boolean preview){Settings s=settings.get();VoiceModel model=s.model();ModelPack pack=packs.apply(model);if(raw.isBlank()||pack.model()!=model||!pack.ready()||(!preview&&!eligible()))return;if(raw.codePointCount(0,raw.length())>256)raw=raw.substring(0,raw.offsetByCodePoints(0,256));queue.add(raw,s.voice(),model,s.queueLimit,preview);schedule();}
+ boolean submit(String raw,boolean preview){Settings s=settings.get();VoiceModel model=s.model();ModelPack pack=packs.apply(model);if(raw.isBlank()||pack.model()!=model||!pack.ready()||(!preview&&!eligible()))return false;if(raw.codePointCount(0,raw.length())>256)raw=raw.substring(0,raw.offsetByCodePoints(0,256));queue.add(raw,s.voice(),model,s.queueLimit,preview);schedule();return true;}
  void schedule(){if(scheduled.compareAndSet(false,true))try{work.execute(this::drain);}catch(RejectedExecutionException closed){scheduled.set(false);}}
  private void drain(){try{VoiceQueue.Job j;while((j=queue.next())!=null){if(!queue.valid(j)||j.model()!=settings.get().model()||(!j.preview()&&!eligible()))continue;
    ModelPack pack=packs.apply(j.model());if(pack.model()!=j.model()||!pack.ready())continue;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.15
+
+- Add a configurable voice-only prefix (default %). Intercept before the vanilla recent-chat history and packet send; synthesize the text locally and send only normal voice audio. Matching text never falls back to public chat if voice is unavailable. Blank prefix disables this feature.
+- Display the selected voice language code in the settings Model button and clarify English Balanced delay and shared package size.
+
 ## 0.1.0-alpha.14.1
 
 - Fix a Windows native ONNX Runtime version mismatch by running English Balanced in a persistent independent Java worker. No new model download is needed.

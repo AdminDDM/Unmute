@@ -77,6 +77,16 @@ Requires Java 25 and Gradle 9.8.2 (Fabric Loom 1.19.7). Run `./gradlew build` to
 
 The Dialogs-RU upstream checkpoint is pinned. Its export replaces complex iSTFT with an equivalent real-valued overlap-add operator and verifies numerical parity, and dynamic text lengths. Local synthesis uses ONNX Runtime with two intra-op threads outside the game thread, with native arena allocation and shape-memory caching disabled to reduce retained memory. For short messages and strings of tiny syllables the model derives a temporary alignment output from the unchanged, verified v1 graph, uses a vowel-ending context anchor and preserves the target’s punctuation and post-word pause. Messages without sentence-ending punctuation receive a final period for synthesis only; explicit questions and exclamations are preserved. Tiny consecutive syllables receive individual prosodic boundaries to make them more distinct. The local monitor plays the complete PCM instead of restarting on individual network frames; cosine boundary fades, 200 ms leading and 250 ms trailing silence protect the speech. The voice model may still mispronounce uncommon words, isolated sounds and stresses. Built-in models generate speech in memory. Custom native engines use temporary WAV files which are deleted after each utterance. ONNX telemetry is disabled. Normal Minecraft chat length is supported; exceptionally long command text is capped at 256 Unicode characters to bound the work.
 
+## Voice-only chat
+
+Type `% hello` into the normal chat input. Unmute consumes the message on the
+client, before vanilla adds it to recent-chat history or sends a chat packet,
+and synthesizes only `hello`. Other players hear the normal permitted Simple
+Voice Chat audio, including the usual group and mute rules; no prefixed text is
+sent by Unmute to the server's text chat or commands. Audio may still be recorded
+or transcribed by other parties. If voice is unavailable, the text is not sent
+as a fallback. Configure the prefix via Settings → Prefix; leave blank to disable.
+
 ## In-game settings
 
 See [Alpha.12 QA](qa/ALPHA12.md) for the model selector and preview checks, and [Alpha.11 QA](qa/ALPHA11.md) for previous game and recorder checks.

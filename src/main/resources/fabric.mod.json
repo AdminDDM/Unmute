@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "unmute",
-  "version": "0.1.0-alpha.14.1",
+  "version": "0.1.0-alpha.15",
   "name": "Unmute",
   "description": "Speak through text using Simple Voice Chat, with offline Russian, English and custom voice models.",
   "authors": [

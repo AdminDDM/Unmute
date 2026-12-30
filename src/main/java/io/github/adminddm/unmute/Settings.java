@@ -13,6 +13,7 @@ public final class Settings {
     transient boolean retiredSelection;
     boolean enabled = true, monitor = true, autoStress = true, normalize = true, preload = false, setupDone = false;
     int queueLimit = 3;
+    String voiceOnlyPrefix = "%";
     float speed = .8f, volume = 0.9f, variation = .30f, pitch = 2f;
     Map<String,Integer> commands = new LinkedHashMap<>();
     VoiceModel model = VoiceModel.DIALOGS;
@@ -65,6 +66,8 @@ public final class Settings {
         if(modelProfiles==null)modelProfiles=new LinkedHashMap<>();
         modelProfiles.entrySet().removeIf(e->e.getKey()==null||e.getValue()==null);
         queueLimit = Math.clamp(queueLimit, 1, 20);
+        if(voiceOnlyPrefix==null)voiceOnlyPrefix="%";
+        else if(!VoiceOnlyChat.validPrefix(voiceOnlyPrefix))voiceOnlyPrefix="";
         ModelProfile defaults=defaults(model);
         speed = sane(speed, defaults.speed(), .5f, 2f); volume = sane(volume,defaults.volume(),0f,1f); variation = sane(variation,defaults.variation(),0f,1.5f); pitch=sane(pitch,defaults.pitch(),-6f,6f);
         if(commands == null) commands=new LinkedHashMap<>();
