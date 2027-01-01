@@ -93,3 +93,6 @@ All seven 26.x releases are recorded in both author dashboards. Both description
 - Actual dedicated Fabric server and two graphical clients: SVC → PV → disabled → SVC, decoded PCM exclusively on selected route, prefix absent from server chat, PASS without QA workaround. Standalone voice mods reported no physical microphone on this test host, but the receiver successfully received both streams.
 - Seven actual in-game UI screenshots, two keybindings, preview active sound and custom file-drop PASS. Native OS selection and Windows/macOS physical-device behavior are not tested.
 - Additional offline no-voice-backend monitor check on **both 1.21.4 and 1.21.11**: 71 frames each through actual OpenAL, monitor-off request rejected and disabled synthesis rejected.
+- [Modrinth private draft](https://modrinth.com/mod/unmute/version/hOinCvkq), no review submission.
+- [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10788049), upload confirmed, processing.
+- Both author dashboards now contain nine builds and describe exact supported game/Java versions. Modrinth stays private; CurseForge is pending moderator approval.
