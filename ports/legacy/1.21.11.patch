@@ -1,0 +1,423 @@
+--- a/src/main/java/io/github/adminddm/unmute/CommandScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/CommandScreen.java
+@@ -1,5 +1,5 @@
+ package io.github.adminddm.unmute;
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.*;
+ import net.minecraft.network.chat.Component;
+@@ -15,6 +15,6 @@
+   int bottom=height-60;command=addRenderableWidget(new EditBox(font,left,bottom,154,20,Component.translatable("unmute.command.name")));command.setMaxLength(64);command.setHint(Component.literal("msg"));skip=addRenderableWidget(new EditBox(font,left+158,bottom,42,20,Component.translatable("unmute.command.skip")));skip.setValue("0");skip.setMaxLength(2);
+   addRenderableWidget(Button.builder(Component.translatable("unmute.command.add"),b->{String k=Settings.canonical(command.getValue());try{if(!k.matches("[a-z0-9_:.\\-]+")||Settings.sensitive(k))throw new IllegalArgumentException();int val=skip.getValue().isBlank()?0:Integer.parseInt(skip.getValue());UnmuteClient.settings.commands.put(k,Math.clamp(val,0,50));UnmuteClient.save();error="";rebuild();}catch(Exception e){error="unmute.command.invalid";}}).bounds(left+204,bottom,96,20).build());
+   addRenderableWidget(Button.builder(Component.literal("<"),b->{page--;rebuild();}).bounds(left,height-25,40,20).build());addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(left+45,height-25,210,20).build());addRenderableWidget(Button.builder(Component.literal(">"),b->{page++;rebuild();}).bounds(left+260,height-25,40,20).build());}
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,8,0xffffffff);g.centeredText(font,Component.translatable("unmute.command.warning"),width/2,20,0xffe6bc79);g.text(font,Component.translatable("unmute.command.name"),width/2-150,height-73,0xffffffff);g.text(font,Component.translatable("unmute.command.skip"),width/2+8,height-73,0xffffffff);if(!error.isEmpty())g.centeredText(font,Component.translatable(error),width/2,height-36,0xffff8888);}
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){super.render(g,mx,my,delta);g.drawCenteredString(font,title,width/2,8,0xffffffff);g.drawCenteredString(font,Component.translatable("unmute.command.warning"),width/2,20,0xffe6bc79);g.drawString(font,Component.translatable("unmute.command.name"),width/2-150,height-73,0xffffffff);g.drawString(font,Component.translatable("unmute.command.skip"),width/2+8,height-73,0xffffffff);if(!error.isEmpty())g.drawCenteredString(font,Component.translatable(error),width/2,height-36,0xffff8888);}
+  @Override public void onClose(){UnmuteClient.save();minecraft.setScreen(parent);}
+ }
+--- a/src/main/java/io/github/adminddm/unmute/CustomImportScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/CustomImportScreen.java
+@@ -1,6 +1,6 @@
+ package io.github.adminddm.unmute;
+ 
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.components.*;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.network.chat.Component;
+@@ -76,12 +76,12 @@
+      }catch(Exception|LinkageError e){UnmuteClient.LOG.warn("Custom voice import failed: {}",e.toString());minecraft.execute(()->{busy=false;error="unmute.custom.failed";if(minecraft.screen==this){start.active=back.active=true;}});}
+    },"Unmute custom voice import");worker.setDaemon(true);worker.start();
+  }
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
+-   super.extractRenderState(g,mx,my,delta);g.centeredText(font,format==null?title:Component.literal(format.toString()),width/2,8,0xffffffff);
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){
++   super.render(g,mx,my,delta);g.drawCenteredString(font,format==null?title:Component.literal(format.toString()),width/2,8,0xffffffff);
+    if(format!=null){
+-     if(busy){long bytes=UnmuteClient.PACKS.runtime(format).bytes();int percent=bytes==0?0:(int)Math.min(100,received*100/bytes);g.centeredText(font,received>0&&percent<100?c("progress",percent):c("testing"),width/2,height-63,0xffffffff);}
+-     else if(!error.isEmpty())g.centeredText(font,Component.translatable(error),width/2,height-63,0xffff8888);
+-     else{CustomRuntime rt=UnmuteClient.PACKS.runtime(format);g.centeredText(font,rt.ready()?c("runtime_ready"):c("runtime_size",(rt.bytes()+999999)/1000000),width/2,height-63,0xffbbbbbb);}
++     if(busy){long bytes=UnmuteClient.PACKS.runtime(format).bytes();int percent=bytes==0?0:(int)Math.min(100,received*100/bytes);g.drawCenteredString(font,received>0&&percent<100?c("progress",percent):c("testing"),width/2,height-63,0xffffffff);}
++     else if(!error.isEmpty())g.drawCenteredString(font,Component.translatable(error),width/2,height-63,0xffff8888);
++     else{CustomRuntime rt=UnmuteClient.PACKS.runtime(format);g.drawCenteredString(font,rt.ready()?c("runtime_ready"):c("runtime_size",(rt.bytes()+999999)/1000000),width/2,height-63,0xffbbbbbb);}
+    }
+  }
+  @Override public void onClose(){if(!busy)minecraft.setScreen(parent);}
+--- a/src/main/java/io/github/adminddm/unmute/CustomLanguageScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/CustomLanguageScreen.java
+@@ -1,7 +1,7 @@
+ package io.github.adminddm.unmute;
+ 
+ import java.util.*;
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.network.chat.Component;
+@@ -36,8 +36,8 @@
+    addRenderableWidget(Button.builder(Component.translatable("gui.back"),b->onClose()).bounds(x+32,height-24,w-64,20).build());
+    addRenderableWidget(Button.builder(Component.literal(">"),b->{page++;rebuild();}).bounds(x+w-28,height-24,28,20).build());
+  }
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,language==null?title:Component.literal(language),width/2,8,0xffffffff);
+-   if(language==null&&UnmuteClient.PACKS.custom().isEmpty())g.centeredText(font,c("empty"),width/2,height/2-14,0xffaaaaaa);
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){super.render(g,mx,my,delta);g.drawCenteredString(font,language==null?title:Component.literal(language),width/2,8,0xffffffff);
++   if(language==null&&UnmuteClient.PACKS.custom().isEmpty())g.drawCenteredString(font,c("empty"),width/2,height/2-14,0xffaaaaaa);
+  }
+  @Override public void onClose(){minecraft.setScreen(language==null?parent:new CustomLanguageScreen(parent));}
+ }
+--- a/src/main/java/io/github/adminddm/unmute/DeletePackScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/DeletePackScreen.java
+@@ -1,6 +1,6 @@
+ package io.github.adminddm.unmute;
+ 
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.network.chat.Component;
+@@ -25,13 +25,13 @@
+             else {failed=true;UnmuteClient.LOG.warn("Could not fully delete voice pack {}",model,error);if(minecraft.screen==this)delete.active=cancel.active=true;}
+         }));
+     }
+-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
+-        super.extractRenderState(g,mx,my,delta);int y=height/2;
+-        g.centeredText(font,title,width/2,y-58,0xffffffff);
+-        g.centeredText(font,Component.translatable("unmute.delete.description",UnmuteClient.modelLabel(model)),width/2,y-42,0xffdddddd);
+-        g.centeredText(font,Component.translatable(model.chatterbox()?"unmute.delete.shared":"unmute.delete.warning"),width/2,y-27,0xffaaaaaa);
+-        if(busy)g.centeredText(font,Component.translatable("unmute.delete.running"),width/2,y-7,0xffffffff);
+-        else if(failed)g.centeredText(font,Component.translatable("unmute.delete.failed"),width/2,y-7,0xffff8080);
++    @Override public void render(GuiGraphics g,int mx,int my,float delta){
++        super.render(g,mx,my,delta);int y=height/2;
++        g.drawCenteredString(font,title,width/2,y-58,0xffffffff);
++        g.drawCenteredString(font,Component.translatable("unmute.delete.description",UnmuteClient.modelLabel(model)),width/2,y-42,0xffdddddd);
++        g.drawCenteredString(font,Component.translatable(model.chatterbox()?"unmute.delete.shared":"unmute.delete.warning"),width/2,y-27,0xffaaaaaa);
++        if(busy)g.drawCenteredString(font,Component.translatable("unmute.delete.running"),width/2,y-7,0xffffffff);
++        else if(failed)g.drawCenteredString(font,Component.translatable("unmute.delete.failed"),width/2,y-7,0xffff8080);
+     }
+     @Override public void onClose(){if(!busy)minecraft.setScreen(parent);}
+ }
+--- a/src/main/java/io/github/adminddm/unmute/LanguageSelectScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/LanguageSelectScreen.java
+@@ -1,6 +1,6 @@
+ package io.github.adminddm.unmute;
+ 
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.network.chat.Component;
+@@ -17,6 +17,6 @@
+         addRenderableWidget(Button.builder(Component.translatable("gui.back"),b->onClose()).bounds((width-w)/2,height-24,w,20).build());
+     }
+     Screen parentScreen(){return parent;}
+-    @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,10,0xffffffff);}
++    @Override public void render(GuiGraphics g,int mx,int my,float delta){super.render(g,mx,my,delta);g.drawCenteredString(font,title,width/2,10,0xffffffff);}
+     @Override public void onClose(){UnmuteClient.settings.setupDone=true;UnmuteClient.save();minecraft.setScreen(parent);}
+ }
+--- a/src/main/java/io/github/adminddm/unmute/ModelButton.java
++++ b/src/main/java/io/github/adminddm/unmute/ModelButton.java
+@@ -1,6 +1,6 @@
+ package io.github.adminddm.unmute;
+ 
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.client.renderer.RenderPipelines;
+ import net.minecraft.network.chat.Component;
+@@ -20,10 +20,10 @@
+         int rgb=!active?0xaaaaaa:highlighted?0xffa5a5:0xff8f8f;
+         return (Math.round(Math.clamp(alpha,0f,1f)*255f)<<24)|rgb;
+     }
+-    @Override protected void extractContents(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float delta) {
++    @Override protected void renderContents(GuiGraphics graphics,int mouseX,int mouseY,float delta) {
+         boolean highlighted=isHoveredOrFocused();
+         graphics.blitSprite(RenderPipelines.GUI_TEXTURED,!active?DISABLED:highlighted?HOVER:NORMAL,
+             getX(),getY(),getWidth(),getHeight(),tint(active,highlighted,alpha));
+-        extractDefaultLabel(graphics.textRendererForWidget(this,GuiGraphicsExtractor.HoveredTextEffects.NONE));
++        renderDefaultLabel(graphics.textRendererForWidget(this,GuiGraphics.HoveredTextEffects.NONE));
+     }
+ }
+--- a/src/main/java/io/github/adminddm/unmute/ModelSelectScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/ModelSelectScreen.java
+@@ -1,5 +1,5 @@
+ package io.github.adminddm.unmute;
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.client.gui.components.Tooltip;
+@@ -49,14 +49,14 @@
+    }
+    addRenderableWidget(Button.builder(Component.translatable("gui.back"),b->onClose()).bounds(width/2-100,height-24,200,20).build());
+  }
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
+-   super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,8,0xffffffff);
+-   if(pages()>1)g.centeredText(font,Component.translatable("unmute.page",page+1,pages()),width/2,height-42,0xffeeeeee);
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){
++   super.render(g,mx,my,delta);g.drawCenteredString(font,title,width/2,8,0xffffffff);
++   if(pages()>1)g.drawCenteredString(font,Component.translatable("unmute.page",page+1,pages()),width/2,height-42,0xffeeeeee);
+    int y=rowStart();for(VoiceModel model:visibleModels()){
+-     g.centeredText(font,Component.translatable("unmute."+model.detailKey()),width/2,y+22,0xffbbbbbb);
++     g.drawCenteredString(font,Component.translatable("unmute."+model.detailKey()),width/2,y+22,0xffbbbbbb);
+      Component info=Component.translatable(status(model,UnmuteClient.PACKS.get(model))).copy()
+        .append(" · ").append(Component.translatable("unmute."+model.diskKey()));
+-     g.centeredText(font,info,width/2,y+32,0xffaaaaaa);y+=rowStep();
++     g.drawCenteredString(font,info,width/2,y+32,0xffaaaaaa);y+=rowStep();
+    }
+  }
+  Screen parentScreen(){Screen p=parent instanceof LanguageSelectScreen l?l.parentScreen():parent;return p instanceof UnmuteScreen u?u.parentScreen():p;}
+--- a/src/main/java/io/github/adminddm/unmute/PackScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/PackScreen.java
+@@ -1,6 +1,6 @@
+ package io.github.adminddm.unmute;
+ 
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.network.chat.Component;
+@@ -42,24 +42,24 @@
+         },"Unmute voice pack installer");
+         worker.setDaemon(true);worker.start();
+     }
+-    @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float delta){
+-        super.extractRenderState(graphics,mouseX,mouseY,delta);
++    @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float delta){
++        super.render(graphics,mouseX,mouseY,delta);
+         int middle=height/2;
+-        graphics.centeredText(font,title,width/2,middle-72,0xffffffff);
+-        graphics.centeredText(font,Component.translatable("unmute."+model.labelKey()),width/2,middle-56,0xffdddddd);
+-        graphics.centeredText(font,Component.translatable("unmute."+model.detailKey()),width/2,middle-43,0xffaaaaaa);
+-        graphics.centeredText(font,Component.translatable("unmute."+model.licenseKey()),width/2,middle-30,0xffaaaaaa);
+-        graphics.centeredText(font,Component.translatable("unmute."+model.diskKey()),width/2,middle-17,0xffaaaaaa);
+-        graphics.centeredText(font,Component.translatable("unmute."+model.installSpaceKey()),width/2,middle-7,0xffaaaaaa);
++        graphics.drawCenteredString(font,title,width/2,middle-72,0xffffffff);
++        graphics.drawCenteredString(font,Component.translatable("unmute."+model.labelKey()),width/2,middle-56,0xffdddddd);
++        graphics.drawCenteredString(font,Component.translatable("unmute."+model.detailKey()),width/2,middle-43,0xffaaaaaa);
++        graphics.drawCenteredString(font,Component.translatable("unmute."+model.licenseKey()),width/2,middle-30,0xffaaaaaa);
++        graphics.drawCenteredString(font,Component.translatable("unmute."+model.diskKey()),width/2,middle-17,0xffaaaaaa);
++        graphics.drawCenteredString(font,Component.translatable("unmute."+model.installSpaceKey()),width/2,middle-7,0xffaaaaaa);
+         String stage=state;
+         long total=stage.equals("runtime")?pack.runtimeBytes():stage.equals("model")?pack.modelBytes():0;
+         if(total>0){
+             int percent=(int)Math.clamp(received*100/total,0,100);
+-            graphics.centeredText(font,Component.translatable("unmute.pack."+stage,percent),width/2,middle+57,0xffffffff);
++            graphics.drawCenteredString(font,Component.translatable("unmute.pack."+stage,percent),width/2,middle+57,0xffffffff);
+             int x=width/2-100,y=middle+69;
+             graphics.fill(x,y,x+200,y+5,0xff424242);
+             graphics.fill(x,y,x+percent*2,y+5,0xff50aab0);
+-        }else if(!stage.isEmpty())graphics.centeredText(font,Component.translatable("unmute.pack."+stage),width/2,middle+57,0xffffffff);
++        }else if(!stage.isEmpty())graphics.drawCenteredString(font,Component.translatable("unmute.pack."+stage),width/2,middle+57,0xffffffff);
+     }
+     @Override public void onClose(){
+         if(installing.get())return;
+--- a/src/main/java/io/github/adminddm/unmute/UnmuteClient.java
++++ b/src/main/java/io/github/adminddm/unmute/UnmuteClient.java
+@@ -6,7 +6,7 @@
+ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
++import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+ import net.minecraft.network.chat.Component;
+@@ -46,7 +46,7 @@
+    Minecraft mc=Minecraft.getInstance();
+    VoiceModel model=controller.loadingModel();
+    if(model==null||mc.player==null)return;
+-   graphics.centeredText(mc.font,Component.translatable("unmute.hud.loading",modelLabel(model)),graphics.guiWidth()/2,Math.max(4,graphics.guiHeight()-82),0xffffffff);
++   graphics.drawCenteredString(mc.font,Component.translatable("unmute.hud.loading",modelLabel(model)),graphics.guiWidth()/2,Math.max(4,graphics.guiHeight()-82),0xffffffff);
+   });
+   // Fallback for non-ChatScreen callers of the vanilla sendChat path. ALLOW_CHAT
+   // is fired before signing/sending the chat packet, and CHAT is not fired if false.
+@@ -57,8 +57,8 @@
+   ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->{controller.clear();controller.worldActive(true);});
+   ClientLifecycleEvents.CLIENT_STOPPING.register(client->controller.close());
+   KeyMapping.Category category=KeyMapping.Category.register(Identifier.fromNamespaceAndPath("unmute","controls"));
+-  KeyMapping toggle=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.toggle",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
+-  KeyMapping menu=KeyMappingHelper.registerKeyMapping(new KeyMapping("key.unmute.settings",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
++  KeyMapping toggle=KeyBindingHelper.registerKeyBinding(new KeyMapping("key.unmute.toggle",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
++  KeyMapping menu=KeyBindingHelper.registerKeyBinding(new KeyMapping("key.unmute.settings",InputConstants.Type.KEYSYM,InputConstants.UNKNOWN.getValue(),category));
+   // Fabric's ordinary key mapping dispatch. No speech generation or audio polling occurs on game ticks.
+   ClientTickEvents.END_CLIENT_TICK.register(client->{refreshTransport();while(toggle.consumeClick()){settings.enabled=!settings.enabled;controller.clear();controller.prewarm();save();}while(menu.consumeClick()){client.setScreen(new UnmuteScreen(client.screen));}showSetupWhenLoaded(client);});
+  }
+--- a/src/main/java/io/github/adminddm/unmute/UnmuteScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/UnmuteScreen.java
+@@ -1,5 +1,5 @@
+ package io.github.adminddm.unmute;
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.*;
+ import net.minecraft.network.chat.Component;
+@@ -53,7 +53,7 @@
+   btn(left,height-rowHeight()-4,w,c("transport.button"),()->minecraft.setScreen(new VoiceTransportScreen(this)));
+   btn(right,height-rowHeight()-4,w,Component.translatable("gui.done"),this::onClose);
+  }
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,9,0xffffffff); }
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){super.render(g,mx,my,delta);g.drawCenteredString(font,title,width/2,9,0xffffffff); }
+  Screen parentScreen(){return parent;}
+  @Override public void removed(){VoicePreview.stop(minecraft);super.removed();}
+  @Override public void onClose(){UnmuteClient.save();minecraft.setScreen(parent);}
+--- a/src/main/java/io/github/adminddm/unmute/VoicePrefixScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/VoicePrefixScreen.java
+@@ -1,5 +1,5 @@
+ package io.github.adminddm.unmute;
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.client.gui.components.EditBox;
+@@ -15,12 +15,12 @@
+   done=addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(x,height-24,w,20).build());
+   input.setResponder(value->done.active=VoiceOnlyChat.validPrefix(value));done.active=VoiceOnlyChat.validPrefix(input.getValue());
+  }
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
+-  super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,8,0xffffffff);
+-  g.centeredText(font,Component.translatable("unmute.voice_only.help"),width/2,height/2-50,0xffdddddd);
+-  g.centeredText(font,Component.translatable("unmute.voice_only.empty"),width/2,height/2-38,0xffbbbbbb);
+-  if(!VoiceOnlyChat.validPrefix(input.getValue()))g.centeredText(font,Component.translatable("unmute.voice_only.invalid"),width/2,height/2+26,0xffff8888);
+-  else if(!input.getValue().isEmpty())g.centeredText(font,Component.translatable("unmute.voice_only.example",input.getValue()),width/2,height/2+26,0xffbbbbbb);
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){
++  super.render(g,mx,my,delta);g.drawCenteredString(font,title,width/2,8,0xffffffff);
++  g.drawCenteredString(font,Component.translatable("unmute.voice_only.help"),width/2,height/2-50,0xffdddddd);
++  g.drawCenteredString(font,Component.translatable("unmute.voice_only.empty"),width/2,height/2-38,0xffbbbbbb);
++  if(!VoiceOnlyChat.validPrefix(input.getValue()))g.drawCenteredString(font,Component.translatable("unmute.voice_only.invalid"),width/2,height/2+26,0xffff8888);
++  else if(!input.getValue().isEmpty())g.drawCenteredString(font,Component.translatable("unmute.voice_only.example",input.getValue()),width/2,height/2+26,0xffbbbbbb);
+  }
+  @Override public void onClose(){
+   if(input!=null&&VoiceOnlyChat.validPrefix(input.getValue()))UnmuteClient.settings.voiceOnlyPrefix=input.getValue();
+--- a/src/main/java/io/github/adminddm/unmute/VoiceTransportScreen.java
++++ b/src/main/java/io/github/adminddm/unmute/VoiceTransportScreen.java
+@@ -1,5 +1,5 @@
+ package io.github.adminddm.unmute;
+-import net.minecraft.client.gui.GuiGraphicsExtractor;
++import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.network.chat.Component;
+@@ -29,12 +29,12 @@
+   }
+   addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(x,height-24,w,20).build());
+  }
+- @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
+-  super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,8,0xffffffff);
+-  g.centeredText(font,Component.translatable("unmute.transport.active",Component.translatable(activeKey())),width/2,height/2-42,0xffeeeeee);
++ @Override public void render(GuiGraphics g,int mx,int my,float delta){
++  super.render(g,mx,my,delta);g.drawCenteredString(font,title,width/2,8,0xffffffff);
++  g.drawCenteredString(font,Component.translatable("unmute.transport.active",Component.translatable(activeKey())),width/2,height/2-42,0xffeeeeee);
+   if(UnmuteClient.TRANSPORTS.plasmoInstalled()){
+-   g.centeredText(font,Component.translatable("unmute.transport.pv_input"),width/2,height/2+23,0xffbbbbbb);
+-   g.centeredText(font,Component.translatable("unmute.transport.pv_mic"),width/2,height/2+35,0xffbbbbbb);
++   g.drawCenteredString(font,Component.translatable("unmute.transport.pv_input"),width/2,height/2+23,0xffbbbbbb);
++   g.drawCenteredString(font,Component.translatable("unmute.transport.pv_mic"),width/2,height/2+35,0xffbbbbbb);
+   }
+  }
+  @Override public void onClose(){UnmuteClient.save();minecraft.setScreen(parent);}
+--- a/src/main/java/io/github/adminddm/unmute/VoskEngine.java
++++ b/src/main/java/io/github/adminddm/unmute/VoskEngine.java
+@@ -5,9 +5,9 @@
+ import com.google.gson.JsonParser;
+ 
+ import java.io.IOException;
+-import java.lang.foreign.Arena;
+-import java.lang.foreign.MemorySegment;
+-import java.lang.foreign.ValueLayout;
++import java.nio.ByteBuffer;
++
++
+ import java.nio.channels.FileChannel;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+@@ -341,20 +341,33 @@
+         dictionary.close();
+     }
+ 
+-    /** The official 0.9 lexicon is sorted UTF-8 by word. Memory mapping and
++    /** The official 0.9 lexicon is sorted UTF-8 by word. A bounded page cache and
+      * binary search keep 2,066,712 dictionary rows out of the Java heap.
+      * For multiple entries choose highest probability, matching Vosk. */
+     private static final class Dictionary implements AutoCloseable {
+-        private final Arena arena;private final MemorySegment bytes;private final int size;
++        // A small bounded page cache keeps the lexicon off-heap without requiring Java 22 FFM.
++        private final FileChannel channel; private final int size;
++        private static final int PAGE=65536;
++        private final java.util.LinkedHashMap<Integer,byte[]> cache=new java.util.LinkedHashMap<>(16,0.75f,true);
+         Dictionary(Path path)throws IOException{
+-            arena=Arena.ofShared();
+-            try(FileChannel ch=FileChannel.open(path,StandardOpenOption.READ)){
+-                if(ch.size()>Integer.MAX_VALUE||ch.size()==0)throw new IOException("Invalid Vosk dictionary size");
+-                size=(int)ch.size();bytes=ch.map(FileChannel.MapMode.READ_ONLY,0,size,arena);
+-            }catch(IOException|RuntimeException e){arena.close();throw e;}
+-        }
+-        @Override public void close(){if(arena.scope().isAlive())arena.close();}
+-        private byte at(int i){return bytes.get(ValueLayout.JAVA_BYTE,i);}
++            channel=FileChannel.open(path,StandardOpenOption.READ);
++            try {
++                long n=channel.size(); if(n>Integer.MAX_VALUE||n==0)throw new IOException("Invalid Vosk dictionary size");
++                size=(int)n;
++            }catch(IOException|RuntimeException e){channel.close();throw e;}
++        }
++        @Override public synchronized void close(){cache.clear();try{channel.close();}catch(IOException ignored){}}
++        private byte at(int i){
++            int page=i/PAGE; byte[] b=cache.get(page);
++            if(b==null){
++                int pos=page*PAGE;
++                b=new byte[Math.min(PAGE,size-pos)]; ByteBuffer buf=ByteBuffer.wrap(b);
++                try{while(buf.hasRemaining()){int n=channel.read(buf,(long)pos+buf.position());if(n<0)throw new IOException("Truncated Vosk dictionary");}}
++                catch(IOException e){throw new java.io.UncheckedIOException(e);}
++                cache.put(page,b);if(cache.size()>8)cache.remove(cache.keySet().iterator().next());
++            }
++            return b[i%PAGE];
++        }
+         private int lineStart(int p){
+             while(p>0&&at(p-1)!='\n')p--;return p;
+         }
+@@ -372,7 +385,7 @@
+             }
+             return Integer.compare(len,word.length);
+         }
+-        String lookup(String word){
++        synchronized String lookup(String word){
+             byte[] key=word.getBytes(StandardCharsets.UTF_8);
+             int lo=0,hi=size;
+             while(lo<hi){
+@@ -384,7 +397,7 @@
+             String best=null;float bestProbability=0;
+             while(lo<size&&compare(lo,key)==0){
+                 int sep=wordEnd(lo),end=lineEnd(lo);
+-                byte[] line=bytes.asSlice(sep,end-sep).toArray(ValueLayout.JAVA_BYTE);
++                byte[] line=new byte[end-sep];for(int i=sep;i<end;i++)line[i-sep]=at(i);
+                 String[] parts=new String(line,StandardCharsets.UTF_8).strip().split("\\s+",2);
+                 if(parts.length==2)try{
+                     float probability=Float.parseFloat(parts[0]);
+--- a/src/main/java/io/github/adminddm/unmute/mixin/ChatScreenMixin.java
++++ b/src/main/java/io/github/adminddm/unmute/mixin/ChatScreenMixin.java
+@@ -9,7 +9,7 @@
+  * packet, or calls ClientPacketListener.sendChat. Only synthesized voice is sent. */
+ @Mixin(value=ChatScreen.class,priority=2000,remap=false)
+ public abstract class ChatScreenMixin {
+- @Inject(method="handleChatInput",at=@At("HEAD"),cancellable=true,remap=false)
++ @Inject(method="method_44056",at=@At("HEAD"),cancellable=true,remap=false)
+  private void unmute$voiceOnly(String message,boolean remember,CallbackInfo ci){
+   String normalized=((ChatScreen)(Object)this).normalizeChatMessage(message);
+   if(UnmuteClient.interceptVoiceOnly(normalized))ci.cancel();
+--- a/src/main/resources/fabric.mod.json
++++ b/src/main/resources/fabric.mod.json
+@@ -21,8 +21,8 @@
+   },
+   "depends": {
+     "fabricloader": ">=0.20.1",
+-    "minecraft": "26.1.2",
+-    "java": ">=25",
++    "minecraft": "1.21.11",
++    "java": ">=21",
+     "fabric-api": "*"
+   },
+   "suggests": {
+--- a/src/main/resources/unmute.mixins.json
++++ b/src/main/resources/unmute.mixins.json
+@@ -1 +1 @@
+-{"required":true,"package":"io.github.adminddm.unmute.mixin","compatibilityLevel":"JAVA_25","plugin":"io.github.adminddm.unmute.mixin.OptionalMixins","client":["MicThreadMixin","ChatScreenMixin","PvCaptureMixin","PvActivationMixin","PvEncodedMixin"],"injectors":{"defaultRequire":1}}
++{"required":true,"package":"io.github.adminddm.unmute.mixin","compatibilityLevel":"JAVA_21","plugin":"io.github.adminddm.unmute.mixin.OptionalMixins","client":["MicThreadMixin","ChatScreenMixin","PvCaptureMixin","PvActivationMixin","PvEncodedMixin"],"injectors":{"defaultRequire":1}}
