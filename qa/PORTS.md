@@ -10,6 +10,7 @@ Baseline: RC.2 (26.1.2) with the Plasmo input-device correction; see [RELEASE-QA
 | 26.2 | 0.161.2+26.2 | 2.6.22 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
 | 26.3 | 0.170.0+26.3 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
 | 26.4 | 0.170.1+26.4.1 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS with QA-only upstream chat-thread workaround |
+| 26.4.1 | 0.170.1+26.4.1 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS with QA-only upstream chat-thread workaround |
 
 Release test environment: Linux, Java 25. Physical microphones and Windows/macOS have not been tested; SVC group isolation was validated on 26.1.2, Plasmo group endpoint checked in fixtures. Each version must have its own evidence recorded. The 26.1.1 client was compiled from source and all production class files are byte-for-byte identical to RC.2 on 26.1.2 (only the exact game version in fabric.mod.json differs).
 
@@ -54,3 +55,13 @@ Actual graphical Minecraft client opened the Unmute settings, language/model sel
 - Important upstream limitation: on a Linux receiver without a physical microphone, standalone Simple Voice Chat 2.6.28+26.4.1 crashes while rendering its own microphone error on a worker thread. For the repeat network QA, a **test-only** mixin schedules only that warning on the Minecraft thread. The production Unmute JAR contains no QA code and the mixin does not touch voice capture, packets, decode, permissions or playback. The repeat with real graphical clients and dedicated server passed both routes, exclusivity, disabled and prefix privacy. Actual Windows/macOS or OS file-picker selection remains unverified.
 - [Modrinth private draft](https://modrinth.com/mod/unmute/version/hEp96hPu), no review submission.
 - [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10787757), upload confirmed.
+
+### 26.4.1 port
+
+- SHA256 50ab8e38a6b08f0f8ab67a9b9d8de32729a3ccd6497ba906e5f0edcffa0c405e
+- Compiled against actual 26.4.1; production class files are byte-for-byte identical to the tested 26.4 port, only fabric.mod.json exact game version differs. Independent 28 startup checks, 38 + 65 fixture checks, 38 + 75 actual-model capture checks and actual two-client network QA passed; QA-only display-thread workaround is isolated from production.
+- Seven UI screens, two key registrations, local preview active sound and file-drop passed on actual graphical Minecraft 26.4.1.
+- [Modrinth private draft](https://modrinth.com/mod/unmute/version/j1C5z8S7), no review submission.
+- [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10787803), upload confirmed.
+
+All seven 26.x releases are recorded in both author dashboards. Both descriptions list these versions and the observed SVC/PV compatibility and caveats; both galleries contain three real 26.1.2 screenshots. Modrinth remains private and has never been submitted for review. CurseForge is pending moderator approval.
