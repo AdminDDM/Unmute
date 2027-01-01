@@ -77,3 +77,6 @@ All seven 26.x releases are recorded in both author dashboards. Both description
 - 38 SVC / 65 PV fixture checks; 38 SVC / 75 PV actual-model checks, all 8 builtin plus 2 custom models. Vosk's Java 21 dictionary page cache produced audible PCM on both routes (first frame ~14.4/15.6 s in the tested environment).
 - Actual dedicated Fabric server and two graphical clients: SVC → PV → disabled → SVC, decoded PCM exclusively on selected route, prefix absent from server chat, PASS without QA workaround. Standalone SVC reported its own no-microphone warning on this input-less test computer; receiver remained connected and received audio.
 - Seven actual in-game UI screenshots, two keybindings, preview active sound and custom file-drop PASS. Native OS selection and physical Windows/macOS devices remain unverified.
+- [Modrinth private draft](https://modrinth.com/mod/unmute/version/fTkTK8LN), no review submission.
+- [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10787957), upload confirmed, processing.
+- Both author dashboards now have eight builds and the descriptions list the tested 1.21.11 / Java 21 combination. Modrinth stays private.
