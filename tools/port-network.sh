@@ -16,7 +16,7 @@ for r in server sender receiver;do
  for file in server.properties eula.txt options.txt;do if [ -f "$ROOT/run-dual/$r/$file" ];then cp "$ROOT/run-dual/$r/$file" "$RUN/$r/";fi;done
  rm -f "$RUN/$r/mods/"*.jar
  for mod in "$BASE/mods/"*.jar;do case "$mod" in *modmenu*) continue;;esac;ln "$mod" "$RUN/$r/mods/";done
- cp "$ROOT/build/qa-dual.jar" "$RUN/$r/mods/qa-dual.jar"
+ if [[ -f "$BASE/qa-dual.jar" ]];then cp "$BASE/qa-dual.jar" "$RUN/$r/mods/qa-dual.jar";else cp "$ROOT/build/qa-dual.jar" "$RUN/$r/mods/qa-dual.jar";fi
 done
 cp "$BASE"/unmute-*.jar "$RUN/sender/mods/"
 mkdir -p "$RUN/sender/unmute";ln -sfn "$ROOT/.tools/modelqa/voicepacks" "$RUN/sender/unmute/voicepacks"

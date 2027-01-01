@@ -54,7 +54,42 @@ for k,(s,p) in mods.items():
 classes=base/'classes';classes.mkdir(exist_ok=True)
 libs=list((game/'libraries').rglob('*.jar'))+list((root/'.tools/deps/loader').glob('*.jar'))
 cp=os.pathsep.join(map(str,[root/'.tools/modelqa/voicepacks/runtime/onnxruntime-1.27.0.jar',game/'client.jar',*(p for s,p in mods.values()),*libs,*list((base/'nested').rglob('*.jar'))]))
-subprocess.run([str(J/'javac'),'--release',str(java),'-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(classes),*map(str,(root/'src/main/java').rglob('*.java'))],check=True)
+source=root/'src/main/java'
+# Detect the GUI split directly from the official target jar; do not infer it from version numbers.
+gui_api=subprocess.check_output([str(J/'javap'),'-classpath',str(game/'client.jar'),'net.minecraft.client.gui.Gui'],text=True)
+new_gui='net.minecraft.client.gui.screens.Screen screen();' in gui_api and 'void setScreen(' in gui_api
+if new_gui:
+ source=base/'port-src'
+ shutil.copytree(root/'src/main/java',source,dirs_exist_ok=True)
+ for f in source.rglob('*.java'):
+  t=f.read_text()
+  for name in ('minecraft','client'):
+   t=t.replace(name+'.setScreen(',name+'.gui.setScreen(').replace(name+'.screen',name+'.gui.screen()')
+  t=t.replace('mc.gui.setOverlayMessage(','mc.gui.hud.setOverlayMessage(')
+  f.write_text(t)
+# SDL replaces GLFW/TinyFileDialogs in Minecraft 26.3; its file dialog is asynchronous.
+key_api=subprocess.check_output([str(J/'javap'),'-classpath',str(game/'client.jar'),'com.mojang.blaze3d.platform.InputConstants$Type'],text=True)
+if 'KEYSYM;' not in key_api:
+ f=source/'io/github/adminddm/unmute/UnmuteClient.java'
+ f.write_text(f.read_text().replace('InputConstants.Type.KEYSYM,',''))
+if not any('lwjgl-tinyfd' in str(x) for x in libs):
+ folder=source/'io/github/adminddm/unmute'
+ f=folder/'CustomImportScreen.java';t=f.read_text().replace('import org.lwjgl.util.tinyfd.TinyFileDialogs;','')
+ start=t.index(' private void browse(');end=t.index(' private void guessLanguage(',start)
+ old=t[start:end]
+ selected=old[old.index('     if(selected!=null)'):old.index('   }catch(Exception|LinkageError')]
+ t=t[:start]+' private void browse(EditBox target,boolean directory){\n   if(busy)return;\n   try{\n     if(!SdlFilePicker.open(minecraft,directory,target.getValue(),selected->minecraft.execute(()->{\n       if(minecraft.gui.screen()!=this||busy)return;\n       try{\n'+selected+'       }catch(Exception e){error="unmute.custom.path_hint";}\n     })))error="unmute.custom.path_hint";\n   }catch(Exception|LinkageError e){error="unmute.custom.path_hint";}\n }\n'+t[end:]
+ f.write_text(t);shutil.copy(root/'ports/sdl/SdlFilePicker.java',folder/'SdlFilePicker.java')
+subprocess.run([str(J/'javac'),'--release',str(java),'-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(classes),*map(str,source.rglob('*.java'))],check=True)
+# Rebuild the live-network harness against the target's actual API.
+testsrc=base/'dual-src';shutil.copytree(root/'qa/release/dual/src',testsrc,dirs_exist_ok=True)
+if new_gui:
+ for f in testsrc.rglob('*.java'):
+  t=f.read_text().replace('c.screen','c.gui.screen()');f.write_text(t)
+testclasses=base/'dual-classes';testclasses.mkdir(exist_ok=True)
+subprocess.run([str(J/'javac'),'--release',str(java),'-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(testclasses),*map(str,testsrc.rglob('*.java'))],check=True)
+shutil.copy(root/'qa/release/dual/resources/fabric.mod.json',testclasses/'fabric.mod.json')
+subprocess.run([str(J/'jar'),'cf',str(base/'qa-dual.jar'),'-C',str(testclasses),'.'],check=True)
 res=root/'src/main/resources'
 meta=json.loads((res/'fabric.mod.json').read_text());meta['depends']['minecraft']=v
 out=base/f'unmute-{meta["version"]}-mc{v}.jar'
