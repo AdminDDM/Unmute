@@ -131,5 +131,7 @@
   "unmute.transport.current": "Voice chat: %s",
   "unmute.transport.active": "Active: %s",
   "unmute.transport.target": "Plasmo channel: %s",
-  "unmute.transport.mute": "Mute your mic to use text-to-speech."
+  "unmute.transport.mute": "Mute your mic to use text-to-speech.",
+  "unmute.transport.pv_input": "Plasmo: enable Disable input device",
+  "unmute.transport.pv_mic": "Keep microphone mute off."
 }

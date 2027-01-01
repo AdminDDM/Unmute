@@ -12,9 +12,11 @@ import javax.sound.sampled.AudioFormat;
 import java.util.*;
 
 /** Adapter feeding the normal Plasmo Voice capture/activation/encoder path.
- * Only our generated frame may pass the LOCAL microphone mute gate. Global
- * disable, server mute, permissions, distance and activation checks remain. */
-@Addon(id="unmute",name="Unmute",version="0.1.0-rc.1",authors={"rolano"},scope=AddonLoaderScope.CLIENT)
+ * Plasmo servers reject audio when the client's normal microphone mute is on.
+ * Use its separate Disable Input Device setting to suppress hardware capture
+ * without falsifying the server-visible microphone state. Global mute,
+ * disable, permissions, distance and activation checks remain intact. */
+@Addon(id="unmute",name="Unmute",version="0.1.0-rc.2",authors={"rolano"},scope=AddonLoaderScope.CLIENT)
 public final class PlasmoBridge implements AddonInitializer{
  @InjectPlasmoVoice private PlasmoVoiceClient client;
  private static volatile PlasmoBridge instance;
@@ -23,7 +25,7 @@ public final class PlasmoBridge implements AddonInitializer{
  private PvSilentInput clock;
  private final SpeechController.Route route=new SpeechController.Route(){
   public boolean connected(){return client!=null&&client.getUdpClientManager().isConnected()&&client.getServerInfo().isPresent();}
-  public boolean muted(){return client!=null&&(client.getConfig().getVoice().getMicrophoneDisabled().value()||client.getConfig().getVoice().getDisableInputDevice().value());}
+  public boolean muted(){return client!=null&&client.getConfig().getVoice().getDisableInputDevice().value()&&!client.getConfig().getVoice().getMicrophoneDisabled().value();}
   public boolean disabled(){return client==null||client.getConfig().getVoice().getDisabled().value()||client.getAudioCapture().isServerMuted()||target().filter(a->!a.isDisabled()).isEmpty();}
   public boolean recordingAllowed(){return !connected()||!disabled();}
  };
@@ -53,7 +55,7 @@ public final class PlasmoBridge implements AddonInitializer{
  private boolean canSend(){return selected()&&route.connected()&&route.muted()&&!route.disabled();}
  // Called from capture.run only, not from initialization or shutdown; no device manager changes.
  public static Optional<InputDevice> input(Optional<InputDevice> actual){
-  PlasmoBridge b=instance;if(actual.isPresent()&&actual.get().isOpen()||b==null||!b.canSend())return actual;
+  PlasmoBridge b=instance;if(b==null||!b.canSend())return actual;
   Optional<ServerInfo> server=b.client.getServerInfo();
   if(server.isEmpty())return actual;
   AudioFormat format=server.get().getVoiceInfo().createFormat(b.client.getConfig().getVoice().getStereoCapture().value());
@@ -86,8 +88,8 @@ public final class PlasmoBridge implements AddonInitializer{
  }
  public static Object localMute(Object value){
   PlasmoBridge b=instance;if(b==null||!b.selected())return value;
-  // Only a synthetic frame can lift local mic mute. When the input device is
-  // intentionally disabled, non-synthetic frames must still be muted.
+  // Only a synthetic frame is allowed while hardware input is disabled.
+  // Never lift the user's actual microphone mute (the server also enforces it).
   if(FRAME.get()!=null&&b.canSend())return Boolean.FALSE;
   if(b.client.getConfig().getVoice().getDisableInputDevice().value())return Boolean.TRUE;
   return value;

@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "unmuteqa-dual", "name": "Unmute QA Dual", "version": "1.0", "environment": "*", "entrypoints": {"client": ["io.github.adminddm.unmuteqa.DualClient"], "voicechat": ["io.github.adminddm.unmuteqa.VoiceHarness"], "server": ["io.github.adminddm.unmuteqa.DualServer"]}, "depends": {"fabricloader": "*", "fabric-api": "*", "voicechat": "*", "plasmovoice": "*"}}

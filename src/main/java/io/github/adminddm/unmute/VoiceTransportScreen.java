@@ -32,7 +32,10 @@ final class VoiceTransportScreen extends Screen{
  @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta){
   super.extractRenderState(g,mx,my,delta);g.centeredText(font,title,width/2,8,0xffffffff);
   g.centeredText(font,Component.translatable("unmute.transport.active",Component.translatable(activeKey())),width/2,height/2-42,0xffeeeeee);
-  if(UnmuteClient.TRANSPORTS.plasmoInstalled())g.centeredText(font,Component.translatable("unmute.transport.mute"),width/2,height/2+23,0xffbbbbbb);
+  if(UnmuteClient.TRANSPORTS.plasmoInstalled()){
+   g.centeredText(font,Component.translatable("unmute.transport.pv_input"),width/2,height/2+23,0xffbbbbbb);
+   g.centeredText(font,Component.translatable("unmute.transport.pv_mic"),width/2,height/2+35,0xffbbbbbb);
+  }
  }
  @Override public void onClose(){UnmuteClient.save();minecraft.setScreen(parent);}
 }

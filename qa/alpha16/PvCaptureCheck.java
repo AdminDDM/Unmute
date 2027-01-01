@@ -86,7 +86,7 @@ public final class PvCaptureCheck {
    case "getParentActivation"->Optional.of(proximity);case "getActivations"->active;case "getActivationByName"->active.stream().filter(x->x.getName().equals(a[0])).findFirst();default->zero(m);
   });
   VoiceClientConfig cfg=alloc(VoiceClientConfig.class);VoiceClientConfig.Voice cfgVoice=new VoiceClientConfig.Voice();
-  cfgVoice.getMicrophoneDisabled().set(true);cfgVoice.getDisabled().set(false);cfgVoice.getDisableInputDevice().set(false);cfgVoice.getStereoCapture().set(stereo);cfg.setVoice(cfgVoice);if(stereo){set(proximity,"stereoSupported",true);set(group,"stereoSupported",true);}
+  cfgVoice.getMicrophoneDisabled().set(false);cfgVoice.getDisabled().set(false);cfgVoice.getDisableInputDevice().set(true);cfgVoice.getStereoCapture().set(stereo);cfg.setVoice(cfgVoice);if(stereo){set(proximity,"stereoSupported",true);set(group,"stereoSupported",true);}
   BlockingQueue<PlayerAudioPacket> packets=new LinkedBlockingQueue<>();
   BlockingQueue<PlayerAudioEndPacket> ends=new LinkedBlockingQueue<>();
   VoicePlayerInfo local=new VoicePlayerInfo(UUID.randomUUID(),"test",false,false,true);
@@ -151,7 +151,9 @@ public final class PvCaptureCheck {
    check(packets.stream().allMatch(p->p.getActivationId().equals(group.getId())),"closed group never sends proximity");
    packets.clear();local.setMuted(true);check(!sc.submit("server muted",false),"server mute blocks synthesized speech");Thread.sleep(150);check(packets.isEmpty(),"no packet during server mute");
    local.setMuted(false);cfgVoice.getDisabled().set(true);check(!sc.submit("disabled",false),"voice disable blocks speech");Thread.sleep(150);check(packets.isEmpty(),"no packet while disabled");
-   cfgVoice.getDisabled().set(false);s.plasmoActivation="missing";check(!sc.submit("missing target",false),"missing private target does not fall back");
+   cfgVoice.getDisabled().set(false);cfgVoice.getMicrophoneDisabled().set(true);check(!sc.submit("microphone muted",false),"client mute is honored");Thread.sleep(150);check(packets.isEmpty(),"no packets when client microphone muted");
+   cfgVoice.getMicrophoneDisabled().set(false);cfgVoice.getDisableInputDevice().set(false);check(!sc.submit("hardware input enabled",false),"hardware input must be disabled");Thread.sleep(150);check(packets.isEmpty(),"no synthesized packets while hardware input is enabled");
+   cfgVoice.getDisableInputDevice().set(true);s.plasmoActivation="missing";check(!sc.submit("missing target",false),"missing private target does not fall back");
    Thread.sleep(100);check(packets.isEmpty(),"no fallback packet");
    System.out.println("PV_CAPTURE_PASS "+n);
   }finally{nativeLoop.interrupt();nativeLoop.join(1500);sc.close();bridge.onAddonShutdown();if(decoder!=null)decoder.close();}

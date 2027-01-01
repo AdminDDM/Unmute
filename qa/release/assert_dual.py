@@ -1,0 +1,23 @@
+from pathlib import Path
+import re
+r=Path('qa')
+s=(r/'dual-sender.log').read_text().splitlines(); srv=(r/'dual-server.log').read_text().splitlines(); rx=(r/'dual-receiver.log').read_text().splitlines()
+def ts(l):
+ m=re.search(r'\[(\d\d):(\d\d):(\d\d)\]',l)
+ return int(m[1])*3600+int(m[2])*60+int(m[3])
+def mark(tag):return ts(next(l for l in s if tag in l))
+a,b,c,d=map(mark,['DUAL_SEND_SVC','DUAL_SEND_PV_PRIVATE','DUAL_SEND_DISABLED','DUAL_SEND_SVC_AGAIN'])
+def present(lines,tag,start,end):return any(tag in l and start<=ts(l)<end for l in lines)
+assert present(rx,'UNMUTE_QA_RECEIVE',a,b)
+assert not present(rx,'DUAL_PV_RECEIVED',a,b)
+assert present(rx,'DUAL_PV_RECEIVED',b,c)
+assert present(srv,'DUAL_SERVER_PV_IN',b,c)
+assert present(srv,'DUAL_SERVER_PV_OUT',b,c)
+assert not present(rx,'UNMUTE_QA_RECEIVE',b,c)
+assert not present(rx,'DUAL_PV_RECEIVED',c,d)
+assert not present(rx,'UNMUTE_QA_RECEIVE',c,d)
+assert present(rx,'UNMUTE_QA_RECEIVE',d,d+12)
+assert not present(rx,'DUAL_PV_RECEIVED',d,d+12)
+assert not any('QA voice only' in l for l in srv)
+assert not any('Unmute failed to synthesize' in l or 'DUAL_ERROR' in l for l in s)
+print('DUAL_NETWORK_PASS: real SVC -> real Plasmo -> disabled -> real SVC, exclusive decoded PCM at receiver; private prefix not logged on server.')
