@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** SVC 2.6.28 exits its microphone thread entirely when no device can open.
+/** Compatible SVC builds exit its microphone thread entirely when no device can open.
  * Supply silence only in that case, preserving its normal 20 ms frames, mute/disable checks,
  * encoder, group routing and server moderation. Never activate real recording. */
 @Mixin(value=MicThread.class,remap=false)

@@ -14,7 +14,7 @@ import java.util.*;
 /** Adapter feeding the normal Plasmo Voice capture/activation/encoder path.
  * Only our generated frame may pass the LOCAL microphone mute gate. Global
  * disable, server mute, permissions, distance and activation checks remain. */
-@Addon(id="unmute",name="Unmute",version="0.1.0-alpha.16",authors={"rolano"},scope=AddonLoaderScope.CLIENT)
+@Addon(id="unmute",name="Unmute",version="0.1.0-rc.1",authors={"rolano"},scope=AddonLoaderScope.CLIENT)
 public final class PlasmoBridge implements AddonInitializer{
  @InjectPlasmoVoice private PlasmoVoiceClient client;
  private static volatile PlasmoBridge instance;
