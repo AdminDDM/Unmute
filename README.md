@@ -4,11 +4,11 @@
 
 Unmute turns your outgoing Minecraft chat messages into speech through Simple Voice Chat or Plasmo Voice. Built for players who communicate by typing rather than speaking. The Russian and English voice packs and optional imported Piper/Kokoro voices run locally with no account, cloud API, or subscription.
 
-**Development target:** Minecraft Java 26.1.2, Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Java 25. Mod Menu is optional. Release candidate tests and their limits are recorded in [Release QA](qa/RELEASE-QA.md). Simple Voice Chat 2.6.15–2.6.28 passed actual Fabric loading and merge-route checks; Plasmo Voice 2.1.9, 2.1.10, 2.1.13–2.1.17 and 2.2.0–2.2.2 passed actual capture fixture tests. No Windows/macOS or arbitrary future release compatibility is guaranteed.
+**Development target:** Minecraft Java 26.1.2, Fabric Loader 0.20.1, Fabric API 0.155.5+26.1.2, Java 25. Mod Menu is optional. Release candidate tests and their limits are recorded in [Release QA](qa/RELEASE-QA.md). See the [Fabric port compatibility matrix](qa/PORTS.md) for additional builds. Simple Voice Chat 2.6.15–2.6.28 passed actual Fabric loading and merge-route checks; Plasmo Voice 2.1.9, 2.1.10, 2.1.13–2.1.17 and 2.2.0–2.2.2 passed actual capture fixture tests. No Windows/macOS or arbitrary future release compatibility is guaranteed.
 
 ## Installation
 
-1. Install Fabric for Minecraft 26.1.2 and Fabric API.
+1. Install Fabric and Fabric API for a tested Minecraft version (see the [compatibility matrix](qa/PORTS.md)).
 2. Put the matching Unmute JAR in the client’s `mods` folder, alongside Simple Voice Chat or Plasmo Voice if you want multiplayer speech (and optionally Mod Menu).
 3. Launch Minecraft, choose the speech language and install a model when prompted, finish your chosen voice chat setup. For Simple Voice Chat, mute the microphone. For Plasmo Voice, enable **Disable input device** but leave the ordinary microphone mute off.
 
