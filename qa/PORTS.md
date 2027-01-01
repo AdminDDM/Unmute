@@ -12,8 +12,9 @@ Baseline: RC.2 (26.1.2) with the Plasmo input-device correction; see [RELEASE-QA
 | 26.4 | 0.170.1+26.4.1 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS with QA-only upstream chat-thread workaround |
 | 26.4.1 | 0.170.1+26.4.1 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS with QA-only upstream chat-thread workaround |
 | 1.21.11 | 0.141.7+1.21.11 | 2.6.22 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
+| 1.21.4 | 0.119.4+1.21.4 | 2.6.22 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
 
-Release test environment: Linux, Java 25 (26.x) and Java 21 (1.21.11). Physical microphones and Windows/macOS have not been tested; SVC group isolation was validated on 26.1.2, Plasmo group endpoint checked in fixtures. Each version must have its own evidence recorded. The 26.1.1 client was compiled from source and all production class files are byte-for-byte identical to RC.2 on 26.1.2 (only the exact game version in fabric.mod.json differs).
+Release test environment: Linux, Java 25 (26.x) and Java 21 (1.21.11 and 1.21.4). Physical microphones and Windows/macOS have not been tested; SVC group isolation was validated on 26.1.2, Plasmo group endpoint checked in fixtures. Each version must have its own evidence recorded. The 26.1.1 client was compiled from source and all production class files are byte-for-byte identical to RC.2 on 26.1.2 (only the exact game version in fabric.mod.json differs).
 
 ### 26.1.1 release files
 
@@ -80,3 +81,15 @@ All seven 26.x releases are recorded in both author dashboards. Both description
 - [Modrinth private draft](https://modrinth.com/mod/unmute/version/fTkTK8LN), no review submission.
 - [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10787957), upload confirmed, processing.
 - Both author dashboards now have eight builds and the descriptions list the tested 1.21.11 / Java 21 combination. Modrinth stays private.
+
+
+### 1.21.4 port (Java 21)
+
+- SHA256 54118325fdacd79b919ffe4df8885305684b1f895ffa672bed95eaa2d12aa3dc
+- Source backport and reproducible offline compile/remap workflow in [ports/legacy](../ports/legacy/README.md). Uses 1.21.4 ResourceLocation, RenderType, widget rendering, string keybinding category, and Fabric HUD rendering callback. Same 512 KiB bounded lexicon page cache and unchanged voice models as 1.21.11.
+- 92 production classes, class-file major 65 (Java 21); no game, dependency or QA classes.
+- Four actual client configurations, 28 checks. Real Simple Voice Chat 2.6.22 and Plasmo Voice 2.2.2 capture hooks loaded; private-prefix cancellation before history passed.
+- 38 SVC / 65 PV fixture checks; 38 SVC / 75 PV actual-model checks, all 8 builtin plus 2 custom models. Vosk's first audible frame was ~15.9/13.7 s in the tested environment.
+- Actual dedicated Fabric server and two graphical clients: SVC → PV → disabled → SVC, decoded PCM exclusively on selected route, prefix absent from server chat, PASS without QA workaround. Standalone voice mods reported no physical microphone on this test host, but the receiver successfully received both streams.
+- Seven actual in-game UI screenshots, two keybindings, preview active sound and custom file-drop PASS. Native OS selection and Windows/macOS physical-device behavior are not tested.
+- Additional offline no-voice-backend monitor check on **both 1.21.4 and 1.21.11**: 71 frames each through actual OpenAL, monitor-off request rejected and disabled synthesis rejected.
