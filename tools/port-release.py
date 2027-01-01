@@ -80,6 +80,18 @@ if not any('lwjgl-tinyfd' in str(x) for x in libs):
  selected=old[old.index('     if(selected!=null)'):old.index('   }catch(Exception|LinkageError')]
  t=t[:start]+' private void browse(EditBox target,boolean directory){\n   if(busy)return;\n   try{\n     if(!SdlFilePicker.open(minecraft,directory,target.getValue(),selected->minecraft.execute(()->{\n       if(minecraft.gui.screen()!=this||busy)return;\n       try{\n'+selected+'       }catch(Exception e){error="unmute.custom.path_hint";}\n     })))error="unmute.custom.path_hint";\n   }catch(Exception|LinkageError e){error="unmute.custom.path_hint";}\n }\n'+t[end:]
  f.write_text(t);shutil.copy(root/'ports/sdl/SdlFilePicker.java',folder/'SdlFilePicker.java')
+# 26.4 extraction API carries mouse/delta data in GuiGraphicsExtractor itself.
+screen_api=subprocess.check_output([str(J/'javap'),'-classpath',str(game/'client.jar'),'net.minecraft.client.gui.screens.Screen'],text=True)
+if 'extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);' in screen_api:
+ import re
+ for f in source.rglob('*.java'):
+  t=f.read_text()
+  t=re.sub(r'(extractRenderState|extractContents)\(GuiGraphicsExtractor (\w+),int \w+,int \w+,float \w+\)',r'\1(GuiGraphicsExtractor \2)',t)
+  t=re.sub(r'super\.extractRenderState\((\w+),\w+,\w+,\w+\)',r'super.extractRenderState(\1)',t)
+  t=t.replace('import net.minecraft.client.renderer.RenderPipelines;','import net.minecraft.client.gui.GuiPipeline;').replace('RenderPipelines.GUI_TEXTURED','GuiPipeline.TEXTURED').replace('isHoveredOrFocused()','(isHovered()||isFocused())')
+  t=t.replace('(graphics,delta)->{','graphics->{')
+  t=t.replace('SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(','SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvent.createVariableRangeEvent(').replace('model.previewPath())),1f,1f);','model.previewPath()))),1f,1f);')
+  f.write_text(t)
 subprocess.run([str(J/'javac'),'--release',str(java),'-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(classes),*map(str,source.rglob('*.java'))],check=True)
 # Rebuild the live-network harness against the target's actual API.
 testsrc=base/'dual-src';shutil.copytree(root/'qa/release/dual/src',testsrc,dirs_exist_ok=True)

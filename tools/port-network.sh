@@ -21,6 +21,8 @@ done
 cp "$BASE"/unmute-*.jar "$RUN/sender/mods/"
 mkdir -p "$RUN/sender/unmute";ln -sfn "$ROOT/.tools/modelqa/voicepacks" "$RUN/sender/unmute/voicepacks"
 export LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null
+# SDL 3 requires EGL on the dummy Xorg QA display (GLX visual unavailable).
+if [[ -d "$BASE/game/libraries/org/lwjgl/lwjgl-sdl" ]];then export SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK=1 SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER=0;fi
 PIDS=()
 cleanup(){ for pid in "${PIDS[@]}";do kill "$pid" 2>/dev/null || true;done; }
 trap cleanup EXIT

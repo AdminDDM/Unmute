@@ -23,7 +23,10 @@ trap 'kill "$xp" 2>/dev/null || true' EXIT
 sleep 2
 cd "$RUN"
 export DISPLAY=127.0.0.1:$d LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null
+# SDL 3 requires EGL on the dummy Xorg QA display (GLX visual unavailable).
+if [[ -d "$BASE/game/libraries/org/lwjgl/lwjgl-sdl" ]];then export SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK=1 SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER=0;fi
 assetindex=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["assetIndex"]["id"])' "$BASE/game/manifest.json")
 CL="$BASE/game/client.jar:$(find "$BASE/game/libraries" "$ROOT/.tools/deps/loader" -name '*.jar' | paste -sd: -)"
-timeout 120 "$J/java" -Xmx1400m -XX:ActiveProcessorCount=3 --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -Dfabric.gameJarPath="$BASE/game/client.jar" -Dorg.lwjgl.system.SharedLibraryExtractPath="$RUN/natives" -Djava.io.tmpdir="$RUN/tmp" -Dminecraft.launcher.brand=UnmuteQA -Dminecraft.launcher.version=1 -cp "$CL" net.fabricmc.loader.impl.launch.knot.KnotClient --username QA --uuid 77777777-7777-7777-7777-777777777777 --version "$V" --gameDir "$RUN" --assetsDir "$ROOT/.tools/game/assets" --assetIndex "$assetindex" --accessToken 0 --clientId 0 --xuid 0 --versionType release --width 1000 --height 700 >"$RUN/client.log" 2>&1
+timeout 120 "$J/java" -Xmx1400m -XX:ActiveProcessorCount=3 --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -Dunmute.qa.uiCustomOnly="${UI_CUSTOM_ONLY:-false}" -Dunmute.qa.sampleModel="$ROOT/.tools/modelqa/custom/irina.onnx" -Dfabric.gameJarPath="$BASE/game/client.jar" -Dorg.lwjgl.system.SharedLibraryExtractPath="$RUN/natives" -Djava.io.tmpdir="$RUN/tmp" -Dminecraft.launcher.brand=UnmuteQA -Dminecraft.launcher.version=1 -cp "$CL" net.fabricmc.loader.impl.launch.knot.KnotClient --username QA --uuid 77777777-7777-7777-7777-777777777777 --version "$V" --gameDir "$RUN" --assetsDir "$ROOT/.tools/game/assets" --assetIndex "$assetindex" --accessToken 0 --clientId 0 --xuid 0 --versionType release --width 1000 --height 700 >"$RUN/client.log" 2>&1
 grep 'UI_' "$RUN/client.log"
+! grep -q UI_ERROR "$RUN/client.log"
