@@ -36,7 +36,7 @@ public final class UiHarness implements ClientModInitializer {
    if(names[shot/2].equals("ModelSelectScreen")){
     var cls=Class.forName("io.github.adminddm.unmute.VoicePreview");var model=Class.forName("io.github.adminddm.unmute.VoiceModel");
     var play=cls.getDeclaredMethod("play",Minecraft.class,model);play.setAccessible(true);
-    play.invoke(null,mc,Enum.valueOf((Class)model,"DIALOGS"));
+    var selected=model.getDeclaredField("DIALOGS");selected.setAccessible(true);play.invoke(null,mc,selected.get(null));
     var playing=cls.getDeclaredField("playing");playing.setAccessible(true);preview=(net.minecraft.client.resources.sounds.SoundInstance)playing.get(null);previewTicks=0;
    }
    if(names[shot/2].equals("CustomImportScreen")){

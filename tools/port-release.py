@@ -99,8 +99,13 @@ if new_gui:
  for f in testsrc.rglob('*.java'):
   t=f.read_text().replace('c.screen','c.gui.screen()');f.write_text(t)
 testclasses=base/'dual-classes';testclasses.mkdir(exist_ok=True)
-subprocess.run([str(J/'javac'),'--release',str(java),'-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(testclasses),*map(str,testsrc.rglob('*.java'))],check=True)
-shutil.copy(root/'qa/release/dual/resources/fabric.mod.json',testclasses/'fabric.mod.json')
+test_files=[f for f in testsrc.rglob('*.java') if f.name!='ReceiverChatThreadMixin.java' or 'extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);' in screen_api]
+subprocess.run([str(J/'javac'),'--release',str(java),'-proc:none','-encoding','UTF-8','-cp',cp,'-d',str(testclasses),*map(str,test_files)],check=True)
+testmeta=json.loads((root/'qa/release/dual/resources/fabric.mod.json').read_text())
+if 'extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);' in screen_api:
+ testmeta['mixins']=['unmuteqa.dual.mixins.json'];shutil.copy(root/'qa/release/dual/resources/unmuteqa.dual.mixins.json',testclasses/'unmuteqa.dual.mixins.json')
+(testclasses/'fabric.mod.json').write_text(json.dumps(testmeta))
+
 subprocess.run([str(J/'jar'),'cf',str(base/'qa-dual.jar'),'-C',str(testclasses),'.'],check=True)
 res=root/'src/main/resources'
 meta=json.loads((res/'fabric.mod.json').read_text());meta['depends']['minecraft']=v

@@ -1,0 +1,1 @@
+{"required":true,"package":"io.github.adminddm.unmuteqa.mixin","compatibilityLevel":"JAVA_25","client":["ReceiverChatThreadMixin"],"injectors":{"defaultRequire":1}}

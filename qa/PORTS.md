@@ -9,6 +9,7 @@ Baseline: RC.2 (26.1.2) with the Plasmo input-device correction; see [RELEASE-QA
 | 26.1 | 0.155.5+26.1.2 | 2.6.22 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
 | 26.2 | 0.161.2+26.2 | 2.6.22 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
 | 26.3 | 0.170.0+26.3 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS (two graphical clients, exclusive decoded PCM) |
+| 26.4 | 0.170.1+26.4.1 | 2.6.28 | 2.2.2 | 28 PASS | 38 SVC / 65 PV fixture checks PASS; 38 SVC / 75 PV with all 10 actual models | PASS with QA-only upstream chat-thread workaround |
 
 Release test environment: Linux, Java 25. Physical microphones and Windows/macOS have not been tested; SVC group isolation was validated on 26.1.2, Plasmo group endpoint checked in fixtures. Each version must have its own evidence recorded. The 26.1.1 client was compiled from source and all production class files are byte-for-byte identical to RC.2 on 26.1.2 (only the exact game version in fabric.mod.json differs).
 
@@ -45,3 +46,11 @@ Actual graphical Minecraft client opened the Unmute settings, language/model sel
 - Initial graphical test failed on the QA dummy Xorg display (GLX visual missing); SDL EGL software rendering resolved it. Two actual graphical clients then passed live SVC 2.6.28 / PV 2.2.2 switching with exclusive PCM and the private prefix never in server chat. All ten actual models passed both client capture checks.
 - [Modrinth private draft](https://modrinth.com/mod/unmute/version/i7FG9eIk), no review submission.
 - [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10787630), upload confirmed.
+
+### 26.4 port
+
+- SHA256 149d6e75f9200dd7e798a218a422e085c45c15ea4707d4ceddd4146f8b5bd6db
+- Updated GUI extraction, widget tint pipeline, HUD callback, and local preview SoundEvent holder API. All seven screens, both key registrations, local preview (active sound), custom path drop, and all ten real models passed.
+- Important upstream limitation: on a Linux receiver without a physical microphone, standalone Simple Voice Chat 2.6.28+26.4.1 crashes while rendering its own microphone error on a worker thread. For the repeat network QA, a **test-only** mixin schedules only that warning on the Minecraft thread. The production Unmute JAR contains no QA code and the mixin does not touch voice capture, packets, decode, permissions or playback. The repeat with real graphical clients and dedicated server passed both routes, exclusivity, disabled and prefix privacy. Actual Windows/macOS or OS file-picker selection remains unverified.
+- [Modrinth private draft](https://modrinth.com/mod/unmute/version/hEp96hPu), no review submission.
+- [CurseForge beta](https://authors.curseforge.com/#/projects/1925672/files/10787757), upload confirmed.
