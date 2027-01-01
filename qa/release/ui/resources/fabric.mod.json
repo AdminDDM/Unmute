@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"unmuteqa-ui","name":"Unmute UI QA","version":"1.0","environment":"client","entrypoints":{"client":["io.github.adminddm.unmuteqa.UiHarness"]},"depends":{"fabricloader":"*","fabric-api":"*","unmute":"*"}}
